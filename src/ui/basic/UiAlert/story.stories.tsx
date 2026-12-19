@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { fn } from "storybook/test"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
 import UiAlert, { options } from "./UiAlert"
 
@@ -31,7 +31,7 @@ const meta: Meta<typeof UiAlert> = {
   decorators: [
     (Story) => (
       <div
-        className={robotoRegular.className}
+        className={roboto.className}
         style={{ backgroundColor: "#fff", padding: "10px" }}
       >
         <Story />

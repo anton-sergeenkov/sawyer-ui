@@ -1,0 +1,54 @@
+# Usage
+
+### Public
+
+```ts
+import { UiMenuDropdown } from "sawyer-ui"
+import type { IUiMenuDropdownItem } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiMenuDropdown from "../../menu/UiMenuDropdown"
+```
+
+### Usage
+
+- Кнопка-пилюля с выпадающим меню: стандартный `Menu` Mantine, пункты — `Menu.Item`
+- Вид кнопки общий с `UiLinkButton` (`ui/shared/pill`)
+- Меню закрывается по клику на пункт, клику мимо и Esc, пункты переключаются стрелками
+- Пункты — внешние ссылки, открываются в новой вкладке; `disabled` — пункт без ссылки
+- Меню рендерится в портал (`body`): шрифт берётся с `<html>`, поэтому класс шрифта
+  подключается на `<html>`, а не на обёртке страницы
+
+Пропсы:
+
+- `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px
+- `variant` — `filled` | `outline`, по умолчанию `filled`: заливка или рамка
+- `theme` — `light` | `dark`, по умолчанию `dark`: светлая кнопка (для тёмного фона) или тёмная
+- `icon` — `React.ReactNode`: иконка перед названием. Нет — без иконки
+- `position` — `bottom-start` | `bottom-end`, по умолчанию `bottom-start`: меню по левому или правому краю кнопки
+- `list` — `IUiMenuDropdownItem[]`: пункты с полями `title`, `path`, `icon?`, `disabled?`
+
+Значок пункта `icon`: `pdf` или `doc` — тип файла по ссылке.
+
+```tsx
+import { UiMenuDropdown } from "sawyer-ui"
+import { DownloadSimple } from "@phosphor-icons/react"
+
+const DownloadCv = () => (
+  <UiMenuDropdown
+    title="CV"
+    size="sm"
+    variant="filled"
+    theme="light"
+    icon={<DownloadSimple weight="bold" />}
+    position="bottom-end"
+    list={[
+      { title: "English version", path: "/cv-en.pdf", icon: "pdf" },
+      { title: "Russian version", path: "/cv-ru.docx", icon: "doc" },
+    ]}
+  />
+)
+```

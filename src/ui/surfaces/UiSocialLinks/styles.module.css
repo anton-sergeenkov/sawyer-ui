@@ -3,14 +3,21 @@
 }
 
 .link {
-  display: block;
+  display: grid;
+  place-items: center;
   width: 40px;
   height: 40px;
   margin-right: 10px;
+  /* Иконка icon (Phosphor — 1em) */
+  font-size: 20px;
+  color: var(--color-black-lighter);
   /* background-image: url(./img/telegram.svg); */
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center center;
+  /* Картинка img — и под рамкой: иначе квадрат картинки меньше круга
+     и скругление срезает его стороны */
+  background-origin: border-box;
   border-radius: 50%;
   opacity: 0.9;
   transition: 0.7s;
@@ -23,4 +30,37 @@
 .link:hover {
   border: 1px solid var(--color-gray-80);
   opacity: 0.8;
+}
+
+/***************************************************
+THEME
+/***************************************************/
+
+/* light — белые иконки в тонких светлых кругах, для тёмного фона.
+   Иконка Phosphor — 1em: размер задаёт font-size ссылки */
+.item--light .link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 20px;
+  color: var(--color-white);
+  opacity: 1;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.item--light .link:last-child {
+  margin-right: 0;
+}
+.item--light .link:hover {
+  border-color: var(--color-white);
+  background-color: var(--color-white-opacity-1);
+  opacity: 1;
+}
+.item--light .link:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
 }

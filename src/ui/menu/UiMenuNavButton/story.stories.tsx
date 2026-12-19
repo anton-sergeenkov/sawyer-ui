@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { ArrowCircleDown } from "@phosphor-icons/react"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
 import UiMenuNavButton, { options } from "./UiMenuNavButton"
 
@@ -32,7 +32,7 @@ const meta: Meta<typeof UiMenuNavButton> = {
   decorators: [
     (Story) => (
       <div
-        className={robotoRegular.className}
+        className={roboto.className}
         style={{ backgroundColor: "#fff", padding: "10px", width: "200px" }}
       >
         <Story />

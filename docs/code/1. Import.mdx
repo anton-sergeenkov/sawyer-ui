@@ -6,12 +6,12 @@
 
 ```ts
 import { UiProvider } from "sawyer-ui"
-import { robotoRegular } from "sawyer-ui/fonts"
+import { roboto } from "sawyer-ui/fonts"
 import "sawyer-ui/styles.css"
 ```
 
 ```
-<html lang="en" className={robotoRegular.className}>
+<html lang="en" className={roboto.className}>
   <body>
     <UiProvider>{children}</UiProvider>
   </body>
@@ -30,12 +30,19 @@ import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 
 ## Fonts
 
-Шрифты Roboto (next/font) — отдельная точка входа `sawyer-ui/fonts` без "use client",
+Шрифты Roboto и Nunito Sans (next/font) — отдельная точка входа `sawyer-ui/fonts` без "use client",
 поэтому их можно импортировать и в серверных компонентах (app/layout.tsx)
+
+- `roboto` — Roboto 300, 400, 500, 700; `nunitoSans` — Nunito Sans 400, 600, 700, 800.
+  Подключаются на `<html>`: класс задаёт только font-family, насыщенность — из CSS
+- `robotoThin`, `robotoLight`, `robotoRegular` — одна насыщенность (100, 300, 400):
+  класс задаёт и font-family, и font-weight
+- `nunitoSans` не предзагружается (preload: false): файл скачивается, только когда
+  текст набран этим шрифтом
 
 ```ts
 // Public
-import { robotoThin, robotoLight, robotoRegular } from "sawyer-ui/fonts"
+import { roboto, nunitoSans, robotoThin, robotoLight, robotoRegular } from "sawyer-ui/fonts"
 // Internal
 import { robotoLight } from "../../../fonts"
 ```

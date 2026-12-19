@@ -13,3 +13,34 @@ import type { IUiSocialLinksList } from "sawyer-ui"
 import UiSocialLinks from "../../surfaces/UiSocialLinks"
 import type { IUiSocialLinksList } from "../../surfaces/UiSocialLinks"
 ```
+
+### Usage
+
+- `theme="basic"` (по умолчанию) — картинки `img` фоном серых кругов, для светлого фона
+- `theme="light"` — белые иконки в тонких светлых кругах, для тёмного фона
+- Пункт задаёт `img` (картинка) и/или `icon` (иконка React, перекрашивается через
+  `currentColor`). Если заданы оба, `basic` показывает `img`, `light` — `icon`.
+  Для `theme="light"` нужен `icon`: в картинку цвет не передаётся, она остаётся как есть
+
+```tsx
+import { UiSocialLinks } from "sawyer-ui"
+import { GithubLogo, TelegramLogo } from "@phosphor-icons/react"
+
+const Socials = () => (
+  <UiSocialLinks
+    theme="light"
+    list={[
+      {
+        icon: <TelegramLogo weight="fill" />,
+        title: "Telegram",
+        link: "https://t.me/...",
+      },
+      {
+        icon: <GithubLogo weight="fill" />,
+        title: "GitHub",
+        link: "https://github.com/...",
+      },
+    ]}
+  />
+)
+```

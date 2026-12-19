@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
 import UiMenuItemGroup, { options } from "./UiMenuItemGroup"
 import { options as optionsMenuNavButton } from "../UiMenuNavButton/UiMenuNavButton"
@@ -43,7 +43,7 @@ const meta: Meta<typeof UiMenuItemGroup> = {
   decorators: [
     (Story) => (
       <div
-        className={robotoRegular.className}
+        className={roboto.className}
         style={{ backgroundColor: "#fff", padding: "10px", width: "200px" }}
       >
         <Story />

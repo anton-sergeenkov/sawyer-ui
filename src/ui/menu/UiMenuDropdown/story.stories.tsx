@@ -1,0 +1,124 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import { DownloadSimple } from "@phosphor-icons/react"
+
+import { roboto } from "../../../fonts"
+
+import UiMenuDropdown, { options } from "./UiMenuDropdown"
+import type { IUiMenuDropdownItem } from "./UiMenuDropdown"
+
+const items: IUiMenuDropdownItem[] = [
+  { title: "English version", path: "/cv-en.pdf", icon: "pdf" },
+  { title: "Russian version", path: "/cv-ru.pdf", icon: "pdf" },
+]
+
+const meta: Meta<typeof UiMenuDropdown> = {
+  title: "Menu/UiMenuDropdown",
+  component: UiMenuDropdown,
+  tags: ["autodocs"],
+  argTypes: {
+    size: {
+      options: options.size,
+      control: { type: "radio" },
+    },
+    variant: {
+      options: options.variant,
+      control: { type: "radio" },
+    },
+    theme: {
+      options: options.theme,
+      control: { type: "radio" },
+    },
+    position: {
+      options: options.position,
+      control: { type: "radio" },
+    },
+    icon: {
+      control: false,
+    },
+  },
+  args: {
+    title: "Download CV",
+    list: items,
+    size: "md",
+    variant: "filled",
+    theme: "dark",
+    position: "bottom-start",
+  },
+  decorators: [
+    // Светлая кнопка — на тёмном фоне, тёмная — на белом
+    (Story, context) => (
+      <div
+        className={roboto.className}
+        style={{
+          backgroundColor: context.args.theme === "light" ? "#0b0d22" : "#fff",
+          padding: "20px",
+          minHeight: "160px",
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof UiMenuDropdown>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Basic: Story = {
+  args: {},
+}
+
+export const WithIcon: Story = {
+  args: {
+    icon: <DownloadSimple weight="bold" />,
+  },
+}
+
+// Кнопка в шапке: маленькая, светлая, меню по правому краю
+export const LightFilledSmall: Story = {
+  args: {
+    title: "CV",
+    size: "sm",
+    variant: "filled",
+    theme: "light",
+    icon: <DownloadSimple weight="bold" />,
+    position: "bottom-end",
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
+
+export const LightOutline: Story = {
+  args: {
+    variant: "outline",
+    theme: "light",
+    icon: <DownloadSimple weight="bold" />,
+  },
+}
+
+export const DarkOutline: Story = {
+  args: {
+    variant: "outline",
+    theme: "dark",
+    icon: <DownloadSimple weight="bold" />,
+  },
+}
+
+// Значки пунктов: pdf, doc и пункт без значка
+export const ItemIcons: Story = {
+  args: {
+    title: "Documents",
+    list: [
+      { title: "Resume", path: "/resume.pdf", icon: "pdf" },
+      { title: "Cover letter", path: "/cover-letter.doc", icon: "doc" },
+      { title: "Portfolio", path: "https://example.com" },
+      { title: "Archive", path: "/archive.pdf", icon: "pdf", disabled: true },
+    ],
+  },
+}

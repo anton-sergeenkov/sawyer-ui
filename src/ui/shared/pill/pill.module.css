@@ -1,0 +1,101 @@
+/***************************************************
+PILL
+Кнопка-пилюля: <a> в UiLinkButton, <button> в UiMenuDropdown
+/***************************************************/
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  /* Roboto рисует 700 (ближайшее загруженное начертание), Nunito Sans — 800 */
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.pill:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/* Иконки Phosphor — 1em: размер задаёт font-size обёртки */
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/***************************************************
+SIZE
+/***************************************************/
+.size--sm {
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.size--sm .icon {
+  font-size: 15px;
+}
+
+.size--md {
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.size--md .icon {
+  font-size: 19px;
+}
+
+/***************************************************
+THEME + VARIANT
+light — светлая кнопка для тёмного фона,
+dark — тёмная кнопка для светлого фона
+/***************************************************/
+.item--light.variant--filled {
+  border-color: var(--color-white);
+  color: var(--color-black-lighter);
+  background-color: var(--color-white);
+}
+.item--light.variant--filled:hover {
+  border-color: var(--color-gray-30);
+  background-color: var(--color-gray-30);
+}
+
+.item--light.variant--outline {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: var(--color-white);
+  background-color: transparent;
+}
+.item--light.variant--outline:hover {
+  border-color: var(--color-white);
+  background-color: var(--color-white-opacity-1);
+}
+
+.item--dark.variant--filled {
+  border-color: var(--color-black-lighter);
+  color: var(--color-white);
+  background-color: var(--color-black-lighter);
+}
+.item--dark.variant--filled:hover {
+  border-color: #3f3f3f;
+  background-color: #3f3f3f;
+}
+
+.item--dark.variant--outline {
+  border-color: rgba(43, 43, 43, 0.7);
+  color: var(--color-black-lighter);
+  background-color: transparent;
+}
+.item--dark.variant--outline:hover {
+  border-color: var(--color-black-lighter);
+  background-color: var(--color-black-opacity-1);
+}

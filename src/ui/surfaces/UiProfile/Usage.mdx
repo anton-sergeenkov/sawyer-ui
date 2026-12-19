@@ -1,0 +1,40 @@
+# Usage
+
+### Public
+
+```ts
+import { UiProfile } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiProfile from "../../surfaces/UiProfile"
+```
+
+### Usage
+
+- Аватар 40px с именем и подписью, например автор сайта в футере
+- Под аватаром светлый градиент: он виден, если у картинки прозрачный фон
+
+Пропсы:
+
+- `img` — `IStaticImageData` или `string`: импорт картинки или адрес. Нет — без аватара
+- `title` — имя
+- `subtitle` — подпись под именем, необязательна
+- `theme` — `light` | `dark`, по умолчанию `dark`: белый текст (для тёмного фона) или тёмный
+
+```tsx
+import { UiProfile } from "sawyer-ui"
+
+import avatar from "./img/avatar.png"
+
+const Author = () => (
+  <UiProfile
+    img={avatar}
+    title="Anton Sergeenkov"
+    subtitle="React & Vue Frontend Developer"
+    theme="light"
+  />
+)
+```

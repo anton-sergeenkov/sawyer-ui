@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
 import UiLayoutSection, { options } from "./UiLayoutSection"
 
@@ -28,7 +28,7 @@ const meta: Meta<typeof UiLayoutSection> = {
   decorators: [
     (Story) => (
       <div
-        className={robotoRegular.className}
+        className={roboto.className}
         style={{ backgroundColor: "#fff", padding: "10px" }}
       >
         <Story />

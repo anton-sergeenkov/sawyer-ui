@@ -1,0 +1,53 @@
+# Usage
+
+### Public
+
+```ts
+import { UiLinkButton } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiLinkButton from "../../basic/UiLinkButton"
+```
+
+### Usage
+
+- Ссылка `<a>` в виде кнопки-пилюли. Вид общий с кнопкой `UiMenuDropdown` (`ui/shared/pill`)
+- По умолчанию открывается в новой вкладке (`target="_blank"`, как у `UiLink`)
+
+Пропсы:
+
+- `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px
+- `variant` — `filled` | `outline`, по умолчанию `filled`: заливка или рамка
+- `theme` — `light` | `dark`, по умолчанию `dark`: светлая кнопка (для тёмного фона) или тёмная
+- `icon` — `React.ReactNode`: иконка перед текстом. Нет — без иконки
+- `target` — `string`, по умолчанию `_blank`: где открыть ссылку
+
+```tsx
+import { UiLinkButton } from "sawyer-ui"
+import { GithubLogo, TelegramLogo } from "@phosphor-icons/react"
+
+const Links = () => (
+  <>
+    <UiLinkButton
+      href="https://github.com/anton-sergeenkov"
+      size="sm"
+      variant="outline"
+      theme="light"
+      icon={<GithubLogo weight="fill" />}
+    >
+      GitHub
+    </UiLinkButton>
+
+    <UiLinkButton
+      href="https://t.me/anton_sergeenkov"
+      theme="light"
+      icon={<TelegramLogo weight="fill" />}
+    >
+      Message on Telegram
+    </UiLinkButton>
+  </>
+)
+```

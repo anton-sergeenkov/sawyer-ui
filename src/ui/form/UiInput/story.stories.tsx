@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { useArgs } from "storybook/preview-api"
 import { fn } from "storybook/test"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
 import UiInput from "./UiInput"
 
@@ -40,7 +40,7 @@ const meta: Meta<typeof UiInput> = {
   decorators: [
     (Story) => (
       <div
-        className={robotoRegular.className}
+        className={roboto.className}
         style={{ backgroundColor: "#fff", padding: "10px" }}
       >
         <Story />

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
 import UiTextGradient, { options } from "./UiTextGradient"
 
@@ -26,7 +26,7 @@ const meta: Meta<typeof UiTextGradient> = {
   decorators: [
     (Story) => (
       <div
-        className={robotoRegular.className}
+        className={roboto.className}
         style={{ backgroundColor: "#f5f8f7", padding: "10px" }}
       >
         <Story />

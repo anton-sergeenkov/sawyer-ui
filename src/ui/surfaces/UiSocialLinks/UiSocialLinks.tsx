@@ -1,37 +1,63 @@
 import cn from "classnames"
+
+import { checkTheme } from "../../../utils"
 import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
 
-// TODO: Interface
+export const options = {
+  theme: ["basic", "light"],
+}
+
+// basic — картинки img в серых кругах (для светлого фона),
+// light — белые иконки icon в тонких светлых кругах (для тёмного фона)
+type TTheme = "basic" | "light"
+
+// Пункт задаёт img (картинка, фоном круга) и/или icon (иконка React,
+// перекрашивается через currentColor, например <GithubLogo weight="fill" />).
+// Если заданы оба, тема basic показывает img, тема light — icon
 export interface IUiSocialLinksList {
-  img: IStaticImageData
+  img?: IStaticImageData
+  icon?: React.ReactNode
   title: string
   link: string
 }
 
 interface IProps {
   list: IUiSocialLinksList[]
+  theme?: TTheme
   className?: string
 }
 
 const UiSocialLinks: React.FC<IProps> = (props) => {
-  const { list, className } = props
+  const { list, theme = "basic", className } = props
+
+  const stylesTheme = checkTheme(theme, styles)
 
   return (
-    <div className={cn(styles.container, className)}>
-      {list.map((element, index) => (
-        <a
-          key={index}
-          href={element.link}
-          title={element.title}
-          target="_blank"
-          className={styles.link}
-          style={{
-            backgroundImage: `url(${element.img.src})`,
-          }}
-        ></a>
-      ))}
+    <div className={cn(styles.container, stylesTheme, className)}>
+      {list.map((element, index) => {
+        const isIcon = !!element.icon && (theme === "light" || !element.img)
+
+        return (
+          <a
+            key={index}
+            href={element.link}
+            title={element.title}
+            aria-label={element.title}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.link}
+            style={
+              element.img && !isIcon
+                ? { backgroundImage: `url(${element.img.src})` }
+                : undefined
+            }
+          >
+            {isIcon && element.icon}
+          </a>
+        )
+      })}
     </div>
   )
 }

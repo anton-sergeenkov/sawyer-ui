@@ -27,11 +27,11 @@ npm install sawyer-ui@latest
 ```tsx
 // app/layout.tsx (Next.js, App Router)
 import { UiProvider } from "sawyer-ui"
-import { robotoRegular } from "sawyer-ui/fonts"
+import { roboto } from "sawyer-ui/fonts"
 import "sawyer-ui/styles.css"
 
 const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <html lang="en" className={robotoRegular.className}>
+  <html lang="en" className={roboto.className}>
     <body>
       <UiProvider>{children}</UiProvider>
     </body>
@@ -67,13 +67,26 @@ import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 
 ## Шрифты
 
-Шрифты Roboto (latin и cyrillic) подключаются через `next/font/google` и экспортируются из отдельной точки входа `sawyer-ui/fonts`:
+Шрифты Roboto и Nunito Sans (latin и cyrillic) подключаются через `next/font/google` и экспортируются из отдельной точки входа `sawyer-ui/fonts`:
+
+| Экспорт         | Шрифт       | Насыщенности       | Что задаёт класс              |
+| --------------- | ----------- | ------------------ | ----------------------------- |
+| `roboto`        | Roboto      | 300, 400, 500, 700 | `font-family`                 |
+| `robotoThin`    | Roboto      | 100                | `font-family` и `font-weight` |
+| `robotoLight`   | Roboto      | 300                | `font-family` и `font-weight` |
+| `robotoRegular` | Roboto      | 400                | `font-family` и `font-weight` |
+| `nunitoSans`    | Nunito Sans | 400, 600, 700, 800 | `font-family`                 |
+
+Семейство с несколькими насыщенностями (`roboto`, `nunitoSans`) подключается на `<html>`: класс задаёт только `font-family`, а насыщенность берётся из CSS, и `font-weight: 500` или `700` рисуется настоящим начертанием. Шрифты с одной насыщенностью (`robotoThin`, `robotoLight`, `robotoRegular`) — для точечного применения: их класс задаёт и семейство, и `font-weight`.
+
+`nunitoSans` не предзагружается: компоненты пакета импортируют `sawyer-ui/fonts`, а `next/font` предзагружает все объявленные там шрифты на каждой странице. Файл Nunito Sans скачивается, только когда текст набран этим шрифтом.
 
 ```ts
-import { robotoThin, robotoLight, robotoRegular } from "sawyer-ui/fonts" // 100, 300, 400
+import { roboto, nunitoSans, robotoThin } from "sawyer-ui/fonts"
 ```
 
 ```tsx
+<html lang="en" className={roboto.className}> // или nunitoSans.className
 <span className={robotoThin.className}>Text</span>
 ```
 

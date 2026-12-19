@@ -12,6 +12,7 @@ export { default as UiProvider } from "./provider/UiProvider"
 // Basic
 export { default as UiChips } from "./ui/basic/UiChips"
 export { default as UiLink } from "./ui/basic/UiLink"
+export { default as UiLinkButton } from "./ui/basic/UiLinkButton"
 export { default as UiModal } from "./ui/basic/UiModal"
 export { default as UiTypography } from "./ui/basic/UiTypography"
 export { default as UiTextGradient } from "./ui/basic/UiTextGradient"
@@ -32,12 +33,14 @@ export { default as UiLayoutSection } from "./ui/layout/UiLayoutSection"
 export { default as UiLayoutPaper } from "./ui/layout/UiLayoutPaper"
 export { default as UiLayoutHeader } from "./ui/layout/UiLayoutHeader"
 // Menu
+export { default as UiMenuDropdown } from "./ui/menu/UiMenuDropdown"
 export { default as UiMenuItemGroup } from "./ui/menu/UiMenuItemGroup"
 export { default as UiMenuItemHash } from "./ui/menu/UiMenuItemHash"
 export { default as UiMenuItemRoutes } from "./ui/menu/UiMenuItemRoutes"
 export { default as UiMenuNavButton } from "./ui/menu/UiMenuNavButton"
 // Surfaces
 export { default as UiOptions } from "./ui/surfaces/UiOptions"
+export { default as UiProfile } from "./ui/surfaces/UiProfile"
 export { default as UiSocialLinks } from "./ui/surfaces/UiSocialLinks"
 
 // Hooks
@@ -49,6 +52,10 @@ export type { IUiSocialLinksList } from "./ui/surfaces/UiSocialLinks"
 export type { IUiSelectItem } from "./ui/form/UiSelect"
 export type { IUiTableData } from "./ui/basic/UiTable"
 export type { IUiTabsData } from "./ui/basic/UiTabs"
+export type {
+  IUiMenuDropdownItem,
+  TUiMenuDropdownItemIcon,
+} from "./ui/menu/UiMenuDropdown"
 export type {
   IStaticImageData,
   IMenuItem,

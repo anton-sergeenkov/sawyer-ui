@@ -1,26 +1,36 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import {
+  GithubLogo,
+  InstagramLogo,
+  LinkedinLogo,
+  TelegramLogo,
+} from "@phosphor-icons/react"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
-import UiSocialLinks from "./UiSocialLinks"
+import UiSocialLinks, { options } from "./UiSocialLinks"
 
 import coverInstagram from "../../../../resources/img/social/instagram.svg"
 import coverLinkedin from "../../../../resources/img/social/linkedin.svg"
 import coverTelegram from "../../../../resources/img/social/telegram.svg"
 
+// У пунктов и img, и icon: тема basic показывает img, тема light — icon
 const items = [
   {
     img: coverInstagram,
+    icon: <InstagramLogo weight="fill" />,
     title: "Instagram",
     link: "https://www.instagram.com/",
   },
   {
     img: coverLinkedin,
+    icon: <LinkedinLogo weight="fill" />,
     title: "Linkedin",
     link: "https://www.linkedin.com/",
   },
   {
     img: coverTelegram,
+    icon: <TelegramLogo weight="fill" />,
     title: "Telegram",
     link: "https://web.telegram.org/",
   },
@@ -30,14 +40,25 @@ const meta: Meta<typeof UiSocialLinks> = {
   title: "Surfaces/UiSocialLinks",
   component: UiSocialLinks,
   tags: ["autodocs"],
+  argTypes: {
+    theme: {
+      options: options.theme,
+      control: { type: "radio" },
+    },
+  },
   args: {
     list: items,
+    theme: "basic",
   },
   decorators: [
-    (Story) => (
+    // Тема light — на тёмном фоне
+    (Story, context) => (
       <div
-        className={robotoRegular.className}
-        style={{ backgroundColor: "#fff", padding: "10px" }}
+        className={roboto.className}
+        style={{
+          backgroundColor: context.args.theme === "light" ? "#0b0d22" : "#fff",
+          padding: "10px",
+        }}
       >
         <Story />
       </div>
@@ -51,4 +72,33 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+// Белые иконки в тонких кругах — пункты задают icon вместо img
+export const Light: Story = {
+  args: {
+    theme: "light",
+    list: [
+      {
+        icon: <LinkedinLogo weight="fill" />,
+        title: "LinkedIn",
+        link: "https://www.linkedin.com/",
+      },
+      {
+        icon: <TelegramLogo weight="fill" />,
+        title: "Telegram",
+        link: "https://web.telegram.org/",
+      },
+      {
+        icon: <GithubLogo weight="fill" />,
+        title: "GitHub",
+        link: "https://github.com/",
+      },
+      {
+        icon: <InstagramLogo weight="fill" />,
+        title: "Instagram",
+        link: "https://www.instagram.com/",
+      },
+    ],
+  },
 }

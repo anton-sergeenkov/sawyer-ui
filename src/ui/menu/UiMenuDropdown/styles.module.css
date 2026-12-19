@@ -1,0 +1,60 @@
+/***************************************************
+CHEVRON
+Вид кнопки — общие стили пилюли (ui/shared/pill)
+/***************************************************/
+
+/* 0.875em от шрифта кнопки: 12px у sm, 14px у md */
+.chevron {
+  flex-shrink: 0;
+  margin-right: -4px;
+  font-size: 0.875em;
+  transition: transform 0.15s;
+}
+/* data-expanded ставит Mantine на кнопку, пока меню открыто */
+[data-expanded] > .chevron {
+  transform: rotate(180deg);
+}
+
+/***************************************************
+DROPDOWN
+Классы Mantine Menu (dropdown, item, itemSection)
+/***************************************************/
+.dropdown {
+  min-width: 220px;
+  padding: 6px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow:
+    0 0 0 1px rgba(11, 13, 34, 0.06),
+    0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.item {
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-black-lighter);
+}
+/* data-hovered — и наведение мышью, и выбор стрелками */
+.item[data-hovered] {
+  background-color: var(--color-gray-10);
+}
+
+.itemSection {
+  margin: 0;
+}
+
+.badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--color-gray-80);
+  background-color: var(--color-gray-30);
+}

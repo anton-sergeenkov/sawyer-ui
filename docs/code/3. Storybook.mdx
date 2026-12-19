@@ -12,7 +12,7 @@
 ```tsx
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 
-import { robotoRegular } from "../../../fonts"
+import { roboto } from "../../../fonts"
 
 import UiComponent, { options } from "./UiComponent"
 
@@ -35,7 +35,7 @@ const meta: Meta<typeof UiComponent> = {
   decorators: [
     (Story) => (
       <div
-        className={robotoRegular.className}
+        className={roboto.className}
         style={{ backgroundColor: "#fff", padding: "10px" }}
       >
         <Story />

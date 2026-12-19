@@ -1,0 +1,46 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Видно под картинкой с прозрачным фоном */
+  background-image: radial-gradient(circle at 30% 20%, #fff, #d9e3ff);
+}
+
+.text {
+  min-width: 0;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* THEME */
+
+.item--light .title {
+  color: var(--color-white);
+}
+.item--light .subtitle {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.item--dark .title {
+  color: var(--color-black-lighter);
+}
+.item--dark .subtitle {
+  color: var(--color-gray-80);
+}
