@@ -120,11 +120,20 @@ import { ArrowCircleDown } from "@phosphor-icons/react"
 ## Разработка
 
 ```bash
-npm i                 # установка зависимостей
-npm run storybook     # Storybook для Next.js (@storybook/nextjs-vite) на http://localhost:6006
-npm run build         # сборка пакета в dist: index.js, fonts.js, styles.css и типы
-npm run lint          # ESLint
-npm run deploy        # сборка Storybook и публикация на GitHub Pages
+npm i             # установка зависимостей
+npm run storybook # Storybook для Next.js (@storybook/nextjs-vite) на http://localhost:6006
+npm run build     # сборка пакета в dist: index.js, fonts.js, styles.css и типы
+npm run lint      # ESLint
+npm run deploy    # сборка Storybook и публикация на GitHub Pages
 ```
 
 Публикация новой версии: увеличить `version` в `package.json` и выполнить `npm publish` — перед публикацией автоматически запустится `npm run build`.
+
+## Публикация новой версии библиотеки
+
+```bash
+npm version patch # повысить версию (patch | minor | major)
+npm login # вход в аккаунт
+npm publish # публикация проекта
+npm install net-ui@latest # установка последней версии в приложение
+```
