@@ -3,9 +3,10 @@
 ## Публикация и установка пакета
 
 ```bash
-npm login
-npm publish
-npm install sawyer-ui@latest
+npm version patch # повысить версию (patch | minor | major)
+npm login # вход в аккаунт
+npm publish # публикация проекта
+npm install sawyer-ui@latest # установка последней версии в приложение
 ```
 
 ## Ссылки
@@ -130,12 +131,3 @@ npm run deploy    # сборка Storybook и публикация на GitHub P
 ```
 
 Публикация новой версии: увеличить `version` в `package.json` и выполнить `npm publish` — перед публикацией автоматически запустится `npm run build`.
-
-## Публикация новой версии библиотеки
-
-```bash
-npm version patch # повысить версию (patch | minor | major)
-npm login # вход в аккаунт
-npm publish # публикация проекта
-npm install sawyer-ui@latest # установка последней версии в приложение
-```
