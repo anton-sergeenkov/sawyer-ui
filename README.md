@@ -69,17 +69,19 @@ import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 
 Шрифты Roboto и Nunito Sans (latin и cyrillic) подключаются через `next/font/google` и экспортируются из отдельной точки входа `sawyer-ui/fonts`:
 
-| Экспорт         | Шрифт       | Насыщенности       | Что задаёт класс              |
-| --------------- | ----------- | ------------------ | ----------------------------- |
-| `roboto`        | Roboto      | 300, 400, 500, 700 | `font-family`                 |
-| `robotoThin`    | Roboto      | 100                | `font-family` и `font-weight` |
-| `robotoLight`   | Roboto      | 300                | `font-family` и `font-weight` |
-| `robotoRegular` | Roboto      | 400                | `font-family` и `font-weight` |
-| `nunitoSans`    | Nunito Sans | 400, 600, 700, 800 | `font-family`                 |
+| Экспорт         | Шрифт       | Насыщенности            | Что задаёт класс              |
+| --------------- | ----------- | ----------------------- | ----------------------------- |
+| `roboto`        | Roboto      | 300, 400, 500, 700      | `font-family`                 |
+| `robotoThin`    | Roboto      | 100                     | `font-family` и `font-weight` |
+| `robotoLight`   | Roboto      | 300                     | `font-family` и `font-weight` |
+| `robotoRegular` | Roboto      | 400                     | `font-family` и `font-weight` |
+| `nunitoSans`    | Nunito Sans | 300, 400, 600, 700, 800 | `font-family`                 |
 
 Семейство с несколькими насыщенностями (`roboto`, `nunitoSans`) подключается на `<html>`: класс задаёт только `font-family`, а насыщенность берётся из CSS, и `font-weight: 500` или `700` рисуется настоящим начертанием. Шрифты с одной насыщенностью (`robotoThin`, `robotoLight`, `robotoRegular`) — для точечного применения: их класс задаёт и семейство, и `font-weight`.
 
-`nunitoSans` не предзагружается: компоненты пакета импортируют `sawyer-ui/fonts`, а `next/font` предзагружает все объявленные там шрифты на каждой странице. Файл Nunito Sans скачивается, только когда текст набран этим шрифтом.
+Компоненты пакета шрифт не задают: семейство наследуется от класса на `<html>`, а насыщенность (300, 400, 700…) задают стили компонентов. Поэтому один и тот же компонент набирается Roboto или Nunito Sans — в зависимости от класса на `<html>`.
+
+Шрифты не предзагружаются (`preload: false`): `next/font` предзагружает все объявленные в `sawyer-ui/fonts` шрифты, как только приложение импортирует оттуда хотя бы один, и сайт на Nunito Sans скачивал бы ещё и все файлы Roboto. Без предзагрузки браузер скачивает только файлы, которыми набран текст.
 
 ```ts
 import { roboto, nunitoSans, robotoThin } from "sawyer-ui/fonts"
@@ -135,5 +137,5 @@ npm run deploy    # сборка Storybook и публикация на GitHub P
 npm version patch # повысить версию (patch | minor | major)
 npm login # вход в аккаунт
 npm publish # публикация проекта
-npm install net-ui@latest # установка последней версии в приложение
+npm install sawyer-ui@latest # установка последней версии в приложение
 ```

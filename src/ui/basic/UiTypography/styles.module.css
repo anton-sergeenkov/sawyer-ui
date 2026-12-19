@@ -1,8 +1,10 @@
 /***************************************************
 TAGS
 /***************************************************/
+/* Насыщенность задаётся здесь, семейство шрифта — от приложения (класс на <html>) */
 .h1 {
   font-size: 25px;
+  font-weight: 300;
   text-align: left;
   margin-top: 0;
   margin-bottom: var(--spacing-blocks);
@@ -10,6 +12,7 @@ TAGS
 
 .h2 {
   font-size: 22px;
+  font-weight: 300;
   margin-top: 0;
   margin-bottom: var(--spacing-blocks);
 }
@@ -19,7 +22,7 @@ TAGS
   text-align: left;
   margin-top: 0;
   margin-bottom: var(--spacing-blocks);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .p {

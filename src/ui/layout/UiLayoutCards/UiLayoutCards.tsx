@@ -4,7 +4,6 @@ import UiLink from "../../basic/UiLink"
 import type { TTheme as TThemeUiLink } from "../../basic/UiLink"
 import UiOptions from "../../surfaces/UiOptions"
 import type { IStaticImageData } from "../../../types/common"
-import { robotoLight } from "../../../fonts"
 
 import styles from "./styles.module.css"
 
@@ -67,9 +66,7 @@ const UiLayoutCards: React.FC<IProps> = (props) => {
 
           <div className={styles.gridContent}>
             <h3 className={styles.header}>{element.title}</h3>
-            <div className={cn(robotoLight.className, styles.description)}>
-              {element.description}
-            </div>
+            <div className={styles.description}>{element.description}</div>
 
             {element.links.map((itemLink, indexLink) => (
               <div key={indexLink}>

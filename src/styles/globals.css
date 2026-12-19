@@ -1,7 +1,7 @@
 /*
   Базовые глобальные стили для приложения на sawyer-ui.
   Шрифт (font-family) здесь не задаётся: приложение подключает его из sawyer-ui/fonts
-  (например, roboto.className на <html>), компоненты его наследуют.
+  (roboto.className или nunitoSans.className на <html>), компоненты его наследуют.
 */
 
 html {

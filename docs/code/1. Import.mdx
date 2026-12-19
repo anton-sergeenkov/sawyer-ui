@@ -33,18 +33,20 @@ import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 Шрифты Roboto и Nunito Sans (next/font) — отдельная точка входа `sawyer-ui/fonts` без "use client",
 поэтому их можно импортировать и в серверных компонентах (app/layout.tsx)
 
-- `roboto` — Roboto 300, 400, 500, 700; `nunitoSans` — Nunito Sans 400, 600, 700, 800.
+- `roboto` — Roboto 300, 400, 500, 700; `nunitoSans` — Nunito Sans 300, 400, 600, 700, 800.
   Подключаются на `<html>`: класс задаёт только font-family, насыщенность — из CSS
 - `robotoThin`, `robotoLight`, `robotoRegular` — одна насыщенность (100, 300, 400):
   класс задаёт и font-family, и font-weight
-- `nunitoSans` не предзагружается (preload: false): файл скачивается, только когда
+- Компоненты пакета шрифт не задают: семейство наследуется от класса на `<html>`,
+  насыщенность задают стили компонентов
+- Шрифты не предзагружаются (preload: false): файл скачивается, только когда
   текст набран этим шрифтом
 
 ```ts
 // Public
 import { roboto, nunitoSans, robotoThin, robotoLight, robotoRegular } from "sawyer-ui/fonts"
-// Internal
-import { robotoLight } from "../../../fonts"
+// Internal (истории Storybook)
+import { roboto } from "../../../fonts"
 ```
 
 ```

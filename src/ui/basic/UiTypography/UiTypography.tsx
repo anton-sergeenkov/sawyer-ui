@@ -1,5 +1,4 @@
 import cn from "classnames"
-import { robotoLight } from "../../../fonts"
 
 import styles from "./styles.module.css"
 
@@ -24,33 +23,14 @@ const UiTypography: React.FC<IProps> = (props) => {
   switch (tag) {
     case "h1":
       return (
-        <h1
-          className={cn(
-            styles.h1,
-            robotoLight.className,
-            classNoSpacing,
-            className,
-          )}
-        >
-          {children}
-        </h1>
+        <h1 className={cn(styles.h1, classNoSpacing, className)}>{children}</h1>
       )
 
     case "h2":
       return (
-        <h2
-          className={cn(
-            styles.h2,
-            robotoLight.className,
-            classNoSpacing,
-            className,
-          )}
-        >
-          {children}
-        </h2>
+        <h2 className={cn(styles.h2, classNoSpacing, className)}>{children}</h2>
       )
 
-    // Без robotoLight: насыщенность задаёт .h3 (font-weight: 500), как в UiHeaderSection
     case "h3":
       return (
         <h3 className={cn(styles.h3, classNoSpacing, className)}>{children}</h3>

@@ -3,6 +3,8 @@
   border-radius: var(--border-radius-chip);
   padding: 2px 12px;
   font-size: 14px;
+  /* Светлое начертание; семейство шрифта — от приложения */
+  font-weight: 300;
   margin-right: 5px;
 }
 .item:last-child {

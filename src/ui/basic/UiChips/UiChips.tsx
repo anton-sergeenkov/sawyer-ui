@@ -1,7 +1,6 @@
 import cn from "classnames"
 import { Fragment } from "react"
 import { checkTheme } from "../../../utils"
-import { robotoLight } from "../../../fonts"
 
 import styles from "./styles.module.css"
 
@@ -28,12 +27,7 @@ const UiChips: React.FC<IProps> = (props) => {
       {items.map((element, index) => (
         <Fragment key={index}>
           <span
-            className={cn(
-              styles.item,
-              robotoLight.className,
-              stylesTheme,
-              className,
-            )}
+            className={cn(styles.item, stylesTheme, className)}
             style={{ userSelect: isUserSelect ? "auto" : "none" }}
           >
             {element}

@@ -1,6 +1,5 @@
 import cn from "classnames"
 import { checkTheme } from "../../../utils"
-import { robotoLight } from "../../../fonts"
 
 import styles from "./styles.module.css"
 
@@ -23,14 +22,12 @@ const UiHeaderSection: React.FC<IProps> = (props) => {
 
   if (theme === "dark-filled" || theme === "light-filled") {
     return (
-      <h2 className={cn(styles.headerFilled, robotoLight.className, className)}>
+      <h2 className={cn(styles.headerFilled, className)}>
         <span className={cn(styles.itemFilled, stylesTheme)}>{children}</span>
       </h2>
     )
   }
 
-  // Без robotoLight: насыщенность задаёт .headerBasic (font-weight: 500),
-  // а класс шрифта (font-weight: 300) перебивал бы её в зависимости от порядка CSS
   return (
     <h2 className={cn(styles.headerBasic, className, stylesTheme)}>
       {children}

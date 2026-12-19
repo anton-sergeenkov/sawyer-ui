@@ -29,14 +29,17 @@
   padding: 10px;
   padding-bottom: 5px;
 
+  /* Обычное начертание: до Roboto 700 в пакете заголовок так и рисовался */
   .header {
     margin: 0;
     margin-bottom: 6px;
     font-size: 16px;
+    font-weight: 400;
   }
   .description {
     margin-bottom: 6px;
     font-size: 14px;
+    font-weight: 300;
   }
 }
 
