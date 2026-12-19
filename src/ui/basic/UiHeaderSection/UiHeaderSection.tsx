@@ -11,25 +11,35 @@ type TTheme = "basic" | "dark-filled" | "light-filled"
 
 interface IProps {
   theme?: TTheme
+  /** Текст заголовка в верхнем регистре */
+  isUppercase?: boolean
   className?: string
   children: React.ReactNode
 }
 
 const UiHeaderSection: React.FC<IProps> = (props) => {
-  const { theme = "basic", className, children } = props
+  const { theme = "basic", isUppercase = false, className, children } = props
 
   const stylesTheme = checkTheme(theme, styles)
+  const stylesUppercase = { [styles.uppercase]: isUppercase }
 
   if (theme === "dark-filled" || theme === "light-filled") {
     return (
-      <h2 className={cn(styles.headerFilled, className)}>
+      <h2 className={cn(styles.headerFilled, stylesUppercase, className)}>
         <span className={cn(styles.itemFilled, stylesTheme)}>{children}</span>
       </h2>
     )
   }
 
   return (
-    <h2 className={cn(styles.headerBasic, className, stylesTheme)}>
+    <h2
+      className={cn(
+        styles.headerBasic,
+        stylesUppercase,
+        className,
+        stylesTheme,
+      )}
+    >
       {children}
     </h2>
   )

@@ -16,6 +16,7 @@ const meta: Meta<typeof UiHeaderSection> = {
   },
   args: {
     theme: "basic",
+    isUppercase: false,
     children: "Header Section",
   },
   decorators: [
@@ -43,4 +44,10 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+export const Uppercase: Story = {
+  args: {
+    isUppercase: true,
+  },
 }
