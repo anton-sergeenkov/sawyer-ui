@@ -2,7 +2,7 @@
 .headerFilled {
   display: flex;
   margin: 0;
-  font-weight: 300;
+  font-weight: 500;
   margin-bottom: var(--spacing-blocks);
   user-select: none;
 
@@ -17,7 +17,7 @@
   text-align: left;
   margin-top: 0;
   margin-bottom: var(--spacing-blocks);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .uppercase {
