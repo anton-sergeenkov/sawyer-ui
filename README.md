@@ -1,27 +1,49 @@
-# sawyer-ui
+# UiKit SawyerUi
 
-## Публикация и установка пакета
+## Команды
+
+### Публикация и установка пакета
 
 ```bash
 npm version patch # повысить версию (patch | minor | major)
 npm login # вход в аккаунт
 npm publish # публикация проекта
-npm install sawyer-ui@latest # установка последней версии в приложение
 ```
 
+```bash
+npm install sawyer-ui@latest # установка последней версии в приложение
+npm install sawyer-ui@latest --prefer-online # принудительная проверка реестра
+```
+
+### Разработка
+
+```bash
+npm i             # установка зависимостей
+npm run storybook # Storybook для Next.js (@storybook/nextjs-vite) на http://localhost:6006
+npm run build     # сборка пакета в dist: index.js, fonts.js, styles.css и типы
+npm run lint      # ESLint
+npm run deploy    # сборка Storybook и публикация на GitHub Pages
+```
+
+---
+
 ## Ссылки
+
+### Библиотека
 
 - https://anton-sergeenkov.github.io/sawyer-ui/ - StoryBook для Ui-Kit
 - https://github.com/anton-sergeenkov/sawyer-ui - Репозиторий
 
-## Основные библиотеки
+### Основные зависимости
 
 - https://mantine.dev/ - Mantine UI
 - https://phosphoricons.com/ - Иконки Phosphor
 
 ---
 
-## Подключение
+## Подключение в приложение
+
+### Подключение
 
 Шрифт, стили пакета (CSS-переменные, базовые глобальные стили, стили Mantine и компонентов) и провайдер `UiProvider` подключаются один раз — в корневом layout приложения:
 
@@ -66,7 +88,7 @@ import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 
 Все компоненты пакета клиентские (бандл помечен директивой `"use client"`), поэтому их можно импортировать и в серверных компонентах Next.js.
 
-## Шрифты
+### Шрифты
 
 Шрифты Roboto и Nunito Sans (latin и cyrillic) подключаются через `next/font/google` и экспортируются из отдельной точки входа `sawyer-ui/fonts`:
 
@@ -95,7 +117,7 @@ import { roboto, nunitoSans, robotoThin } from "sawyer-ui/fonts"
 
 `sawyer-ui/fonts` собран без `"use client"`, поэтому шрифты можно использовать и в серверных компонентах, например в `app/layout.tsx`.
 
-## Иконки
+### Иконки
 
 Компоненты используют иконки [Phosphor](https://phosphoricons.com/) (`@phosphor-icons/react`). Иконку можно передать и в проп компонента, например `endIcon` у `UiButton`: для этого приложению нужно установить `@phosphor-icons/react` (или другой набор иконок).
 
@@ -109,7 +131,7 @@ import { ArrowCircleDown } from "@phosphor-icons/react"
 </UiButton>
 ```
 
-## Навигация
+### Навигация
 
 `UiMenuItemRoutes` и `UiMenuItemGroup` с `type="routes"` используют `Link` из `next/link` и `usePathname()` из `next/navigation`: переход по пунктам меню идёт без перезагрузки страницы, активный пункт подсвечивается по текущему пути.
 
@@ -119,15 +141,3 @@ import { ArrowCircleDown } from "@phosphor-icons/react"
   item={{ title: "Stack", path: "/stack" }}
 />
 ```
-
-## Разработка
-
-```bash
-npm i             # установка зависимостей
-npm run storybook # Storybook для Next.js (@storybook/nextjs-vite) на http://localhost:6006
-npm run build     # сборка пакета в dist: index.js, fonts.js, styles.css и типы
-npm run lint      # ESLint
-npm run deploy    # сборка Storybook и публикация на GitHub Pages
-```
-
-Публикация новой версии: увеличить `version` в `package.json` и выполнить `npm publish` — перед публикацией автоматически запустится `npm run build`.
