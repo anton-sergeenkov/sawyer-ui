@@ -12,7 +12,7 @@ const items: IUiMenuDropdownItem[] = [
 ]
 
 const meta: Meta<typeof UiMenuDropdown> = {
-  title: "Menu/UiMenuDropdown",
+  title: "New/UiMenuDropdown",
   component: UiMenuDropdown,
   tags: ["autodocs"],
   argTypes: {

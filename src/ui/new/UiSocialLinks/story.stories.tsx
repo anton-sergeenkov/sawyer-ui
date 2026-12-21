@@ -37,7 +37,7 @@ const items = [
 ]
 
 const meta: Meta<typeof UiSocialLinks> = {
-  title: "Surfaces/UiSocialLinks",
+  title: "New/UiSocialLinks",
   component: UiSocialLinks,
   tags: ["autodocs"],
   argTypes: {

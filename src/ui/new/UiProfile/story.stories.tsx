@@ -7,7 +7,7 @@ import UiProfile, { options } from "./UiProfile"
 import avatar from "../../../../resources/img/avatar.svg"
 
 const meta: Meta<typeof UiProfile> = {
-  title: "Surfaces/UiProfile",
+  title: "New/UiProfile",
   component: UiProfile,
   tags: ["autodocs"],
   argTypes: {

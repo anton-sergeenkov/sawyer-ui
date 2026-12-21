@@ -6,7 +6,7 @@ import { roboto } from "../../../fonts"
 import UiLinkButton, { options } from "./UiLinkButton"
 
 const meta: Meta<typeof UiLinkButton> = {
-  title: "Basic/UiLinkButton",
+  title: "New/UiLinkButton",
   component: UiLinkButton,
   tags: ["autodocs"],
   argTypes: {
