@@ -99,6 +99,21 @@ export const WithoutLink: Story = {
   },
 }
 
+// Без верхней строки: иконка только в центре кода
+export const WithoutTitle: Story = {
+  args: {
+    title: undefined,
+  },
+}
+
+// Ни заголовка, ни ссылки
+export const OnlyCode: Story = {
+  args: {
+    title: undefined,
+    link: undefined,
+  },
+}
+
 // Ряд карточек: колонки задаёт страница, одинаковый вид кодов — minModules
 export const Grid: Story = {
   args: {

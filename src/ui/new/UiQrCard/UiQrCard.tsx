@@ -12,8 +12,10 @@ export interface IUiQrCardLink {
 }
 
 interface IProps {
-  title: string
-  // Иконка у заголовка, например <GithubLogo /> из @phosphor-icons/react
+  // Нет — карточка без верхней строки: ни заголовка, ни иконки рядом с ним
+  title?: string
+  // Иконка у заголовка и в центре кода, например <GithubLogo />
+  // из @phosphor-icons/react
   icon?: React.ReactNode
   // Адрес для QR-кода: код рисует UiQrCode, в центре — icon
   value?: string
@@ -22,14 +24,15 @@ interface IProps {
   minModules?: number
   // Или готовая картинка кода: импорт или адрес файла. Если задана, value не нужен
   img?: IStaticImageData | string
-  // Описание кода для скринридера. Нет — «QR code: <title>»
+  // Описание кода для скринридера. Нет — «QR code: <title>», без title — <value>
   alt?: string
   // Ссылка под кодом, например на профиль
   link?: IUiQrCardLink
   className?: string
 }
 
-// Карточка с QR-кодом: иконка и заголовок, код, под ним — ссылка
+// Карточка с QR-кодом: иконка и заголовок, код, под ним — ссылка.
+// Обязателен только код, заголовок и ссылку можно не передавать
 const UiQrCard: React.FC<IProps> = (props) => {
   const {
     title,
@@ -37,7 +40,7 @@ const UiQrCard: React.FC<IProps> = (props) => {
     value,
     minModules,
     img,
-    alt = `QR code: ${title}`,
+    alt = ["QR code", title || value].filter(Boolean).join(": "),
     link,
     className,
   } = props
@@ -46,14 +49,16 @@ const UiQrCard: React.FC<IProps> = (props) => {
 
   return (
     <article className={cn(styles.container, className)}>
-      <div className={styles.head}>
-        {icon && (
-          <span className={styles.icon} aria-hidden="true">
-            {icon}
-          </span>
-        )}
-        <h3 className={styles.title}>{title}</h3>
-      </div>
+      {title && (
+        <div className={styles.head}>
+          {icon && (
+            <span className={styles.icon} aria-hidden="true">
+              {icon}
+            </span>
+          )}
+          <h3 className={styles.title}>{title}</h3>
+        </div>
+      )}
 
       {src ? (
         <img className={styles.qr} src={src} alt={alt} />
