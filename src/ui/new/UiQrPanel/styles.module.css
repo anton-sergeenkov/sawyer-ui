@@ -1,0 +1,193 @@
+/* Высота панели — четыре пункта списка: 4 × 72px, зазоры и поля, всего 340px.
+   Столько же занимает карточка с кодом (292px) с полями по 24px.
+   Пунктов больше — панель растёт, код остаётся по центру высоты */
+.container {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--color-gray-30);
+  border-radius: var(--border-radius-panel);
+  color: var(--color-black-lighter);
+  background-color: var(--color-white);
+  box-shadow: var(--box-shadow-subtle);
+}
+
+/***************************************************
+LIST
+/***************************************************/
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 20px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.tab:hover {
+  background-color: var(--color-gray-10);
+}
+.tab[data-active] {
+  background-color: var(--color-violet-blue-lighter);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* Иконка Phosphor — 1em */
+.tabIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 24px;
+  transition: color 0.15s;
+}
+.tab[data-active] .tabIcon {
+  color: var(--color-violet-blue-light);
+}
+
+.tabLabel {
+  min-width: 0;
+}
+.tabTitle,
+.tabText {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tabTitle {
+  font-size: 16px;
+  line-height: 24px;
+}
+.tabText {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-gray-80);
+}
+
+/***************************************************
+PANEL
+/***************************************************/
+/* Код прижат к левому краю: поля слева, сверху и снизу одинаковые — 24px */
+.panel {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  min-width: 0;
+  padding: 24px;
+  border-left: 1px solid var(--color-gray-30);
+  background-color: #f6f8fc;
+}
+
+.card {
+  flex-shrink: 0;
+  width: 292px;
+}
+
+.details {
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 40px;
+}
+.text {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-gray-80);
+  overflow-wrap: anywhere;
+}
+.button {
+  margin-top: 24px;
+}
+.arrow {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+/***************************************************
+ADAPTIVE
+/***************************************************/
+@media screen and (max-width: 1100px) {
+  .container {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .panel {
+    gap: 32px;
+  }
+}
+
+/* Список — строкой над кодом: иконка и название */
+@media screen and (max-width: 960px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list {
+    flex-direction: row;
+    padding: 12px;
+  }
+  .tab {
+    flex: 1;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 8px;
+  }
+  .tabText {
+    display: none;
+  }
+  .panel {
+    border-top: 1px solid var(--color-gray-30);
+    border-left: 0;
+  }
+}
+
+/* Только иконки, название и кнопка — под кодом */
+@media screen and (max-width: 640px) {
+  /* Название пункта остаётся для скринридера */
+  .tabIcon + .tabLabel {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .panel {
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 16px 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 320px;
+  }
+  .details {
+    text-align: center;
+  }
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .button {
+    margin-top: 20px;
+  }
+}

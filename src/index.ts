@@ -51,6 +51,7 @@ export { default as UiProfile } from "./ui/new/UiProfile"
 export { default as UiProfileCard } from "./ui/new/UiProfileCard"
 export { default as UiQrCard } from "./ui/new/UiQrCard"
 export { default as UiQrCode } from "./ui/new/UiQrCode"
+export { default as UiQrPanel } from "./ui/new/UiQrPanel"
 export { default as UiSocialLinks } from "./ui/new/UiSocialLinks"
 
 // Hooks
@@ -59,6 +60,7 @@ export { useMobile } from "./hooks"
 // Types
 export type { IUiLayoutCardsItems } from "./ui/layout/UiLayoutCards"
 export type { IUiQrCardLink } from "./ui/new/UiQrCard"
+export type { IUiQrPanelItem } from "./ui/new/UiQrPanel"
 export type { IUiSocialLinksList } from "./ui/new/UiSocialLinks"
 export type { IUiSelectItem } from "./ui/form/UiSelect"
 export type { IUiTableData } from "./ui/basic/UiTable"
