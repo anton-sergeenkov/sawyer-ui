@@ -10,8 +10,7 @@ PILL
   border: 1px solid transparent;
   border-radius: 999px;
   font: inherit;
-  /* Roboto рисует 700 (ближайшее загруженное начертание), Nunito Sans — 800 */
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;

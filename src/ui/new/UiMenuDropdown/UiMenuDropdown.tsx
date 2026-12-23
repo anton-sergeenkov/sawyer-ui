@@ -54,7 +54,7 @@ interface IProps {
   size?: TPillSize
   variant?: TPillVariant
   theme?: TPillTheme
-  // Иконка перед названием, например <DownloadSimple weight="bold" />
+  // Иконка перед названием, например <DownloadSimple />
   icon?: React.ReactNode
   // Выравнивание меню по левому или правому краю кнопки
   position?: TPosition

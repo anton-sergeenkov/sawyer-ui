@@ -76,7 +76,7 @@ export const Basic: Story = {
 
 export const WithIcon: Story = {
   args: {
-    icon: <DownloadSimple weight="bold" />,
+    icon: <DownloadSimple />,
   },
 }
 
@@ -87,7 +87,7 @@ export const LightFilledSmall: Story = {
     size: "sm",
     variant: "filled",
     theme: "light",
-    icon: <DownloadSimple weight="bold" />,
+    icon: <DownloadSimple />,
     position: "bottom-end",
   },
   decorators: [
@@ -103,7 +103,7 @@ export const LightOutline: Story = {
   args: {
     variant: "outline",
     theme: "light",
-    icon: <DownloadSimple weight="bold" />,
+    icon: <DownloadSimple />,
   },
 }
 
@@ -111,7 +111,7 @@ export const DarkOutline: Story = {
   args: {
     variant: "outline",
     theme: "dark",
-    icon: <DownloadSimple weight="bold" />,
+    icon: <DownloadSimple />,
   },
 }
 
@@ -128,7 +128,7 @@ export const BlueOutline: Story = {
   args: {
     variant: "outline",
     theme: "blue",
-    icon: <DownloadSimple weight="bold" />,
+    icon: <DownloadSimple />,
   },
 }
 

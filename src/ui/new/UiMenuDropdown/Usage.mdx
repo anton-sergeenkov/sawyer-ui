@@ -17,6 +17,7 @@ import UiMenuDropdown from "../../new/UiMenuDropdown"
 
 - Кнопка-пилюля с выпадающим меню: стандартный `Menu` Mantine, пункты — `Menu.Item`
 - Вид кнопки общий с `UiLinkButton` (`ui/shared/pill`)
+- Кнопка, пункты и значки — обычного начертания (400). Иконке перед названием `weight="bold"` не нужен
 - Меню закрывается по клику на пункт, клику мимо и Esc, пункты переключаются стрелками
 - Пункты — внешние ссылки или страницы сайта, см. `type`; `disabled` — пункт без ссылки
 - Меню рендерится в портал (`body`): шрифт берётся с `<html>`, поэтому класс шрифта
@@ -49,7 +50,7 @@ const DownloadCv = () => (
     size="sm"
     variant="filled"
     theme="light"
-    icon={<DownloadSimple weight="bold" />}
+    icon={<DownloadSimple />}
     position="bottom-end"
     list={[
       { title: "English version", path: "/cv-en.pdf", endIcon: "pdf" },
