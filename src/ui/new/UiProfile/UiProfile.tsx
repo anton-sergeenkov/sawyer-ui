@@ -34,8 +34,8 @@ const UiProfile: React.FC<IProps> = (props) => {
           className={styles.avatar}
           src={src}
           alt=""
-          width={40}
-          height={40}
+          width={48}
+          height={48}
         />
       )}
       <div className={styles.text}>

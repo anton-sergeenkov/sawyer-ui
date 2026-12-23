@@ -74,7 +74,31 @@ export const Basic: Story = {
   args: {},
 }
 
-// Белые иконки в тонких кругах — пункты задают icon вместо img
+// Тёмные иконки в белых кругах — пункты задают icon вместо img
+export const BasicIcons: Story = {
+  args: {
+    list: [
+      {
+        icon: <TelegramLogo />,
+        title: "Telegram",
+        link: "https://web.telegram.org/",
+      },
+      {
+        icon: <LinkedinLogo />,
+        title: "LinkedIn",
+        link: "https://www.linkedin.com/",
+      },
+      { icon: <GithubLogo />, title: "GitHub", link: "https://github.com/" },
+      {
+        icon: <InstagramLogo />,
+        title: "Instagram",
+        link: "https://www.instagram.com/",
+      },
+    ],
+  },
+}
+
+// Белые иконки в тонких кругах, для тёмного фона
 export const Light: Story = {
   args: {
     theme: "light",

@@ -9,7 +9,7 @@ export const options = {
   theme: ["basic", "light"],
 }
 
-// basic — картинки img в серых кругах (для светлого фона),
+// basic — тёмные иконки icon в белых кругах или картинки img (для светлого фона),
 // light — белые иконки icon в тонких светлых кругах (для тёмного фона)
 type TTheme = "basic" | "light"
 
@@ -47,7 +47,7 @@ const UiSocialLinks: React.FC<IProps> = (props) => {
             aria-label={element.title}
             target="_blank"
             rel="noreferrer"
-            className={styles.link}
+            className={cn(styles.link, isIcon && styles.linkIcon)}
             style={
               element.img && !isIcon
                 ? { backgroundImage: `url(${element.img.src})` }
