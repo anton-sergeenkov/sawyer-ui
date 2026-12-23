@@ -34,7 +34,6 @@ DROPDOWN
   gap: 16px;
   padding: 10px 12px;
   border-radius: 8px;
-  font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--color-black-lighter);
@@ -42,6 +41,11 @@ DROPDOWN
 /* data-hovered — и наведение мышью, и выбор стрелками */
 .item[data-hovered] {
   background-color: var(--color-gray-10);
+}
+
+/* Текущая страница (type="routes") */
+.item[aria-current="page"] {
+  color: var(--color-violet-blue-light);
 }
 
 .itemSection {

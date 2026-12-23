@@ -133,7 +133,7 @@ import { ArrowCircleDown } from "@phosphor-icons/react"
 
 ### Навигация
 
-`UiMenuItemRoutes` и `UiMenuItemGroup` с `type="routes"` используют `Link` из `next/link` и `usePathname()` из `next/navigation`: переход по пунктам меню идёт без перезагрузки страницы, активный пункт подсвечивается по текущему пути.
+`UiMenuItemRoutes` и `UiMenuDropdown` с `type="routes"` используют `Link` из `next/link` и `usePathname()` из `next/navigation`: переход по пунктам меню идёт без перезагрузки страницы, активный пункт подсвечивается по текущему пути.
 
 ```tsx
 <UiMenuItemRoutes

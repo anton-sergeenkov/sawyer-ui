@@ -28,7 +28,7 @@ BUTTON
   white-space: inherit;
 }
 
-/* Иконка справа (стрелка у UiMenuItemGroup).
+/* Иконка справа (endIcon).
    Размер — через font-size: иконки Phosphor по умолчанию 1em */
 .section {
   display: inline-flex;

@@ -101,3 +101,10 @@ export const BlueOutline: Story = {
     theme: "blue",
   },
 }
+
+export const DarkText: Story = {
+  args: {
+    variant: "text",
+    theme: "dark",
+  },
+}

@@ -10,7 +10,7 @@ import type { IUiMenuDropdownItem } from "sawyer-ui"
 ### Internal
 
 ```ts
-import UiMenuDropdown from "../../menu/UiMenuDropdown"
+import UiMenuDropdown from "../../new/UiMenuDropdown"
 ```
 
 ### Usage
@@ -18,14 +18,17 @@ import UiMenuDropdown from "../../menu/UiMenuDropdown"
 - Кнопка-пилюля с выпадающим меню: стандартный `Menu` Mantine, пункты — `Menu.Item`
 - Вид кнопки общий с `UiLinkButton` (`ui/shared/pill`)
 - Меню закрывается по клику на пункт, клику мимо и Esc, пункты переключаются стрелками
-- Пункты — внешние ссылки, открываются в новой вкладке; `disabled` — пункт без ссылки
+- Пункты — внешние ссылки или страницы сайта, см. `type`; `disabled` — пункт без ссылки
 - Меню рендерится в портал (`body`): шрифт берётся с `<html>`, поэтому класс шрифта
   подключается на `<html>`, а не на обёртке страницы
 
 Пропсы:
 
-- `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px
-- `variant` — `filled` | `outline`, по умолчанию `filled`: заливка или рамка
+- `type` — `links` | `routes`, по умолчанию `links`:
+  - `links` — внешние ссылки и файлы, открываются в новой вкладке
+  - `routes` — страницы сайта: переход через `next/link` без перезагрузки, текущая страница (по `usePathname()`) выделена акцентным цветом
+- `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px, шрифт кнопки и пунктов меню 14 / 16px
+- `variant` — `filled` | `outline` | `text`, по умолчанию `filled`: заливка, рамка или без фона (фон появляется при наведении и пока меню открыто)
 - `theme` — `light` | `dark` | `blue`, по умолчанию `dark`: светлая кнопка (для тёмного фона), тёмная или синяя (акцентный цвет, при наведении темнеет)
 - `icon` — `React.ReactNode`: иконка перед названием. Нет — без иконки
 - `position` — `bottom-start` | `bottom-end`, по умолчанию `bottom-start`: меню по левому или правому краю кнопки
@@ -48,6 +51,23 @@ const DownloadCv = () => (
     list={[
       { title: "English version", path: "/cv-en.pdf", icon: "pdf" },
       { title: "Russian version", path: "/cv-ru.docx", icon: "doc" },
+    ]}
+  />
+)
+```
+
+Меню страниц сайта:
+
+```tsx
+const MobileMenu = () => (
+  <UiMenuDropdown
+    title="Menu"
+    type="routes"
+    size="sm"
+    variant="text"
+    list={[
+      { title: "Profile", path: "/" },
+      { title: "Technologies Stack", path: "/stack/" },
     ]}
   />
 )

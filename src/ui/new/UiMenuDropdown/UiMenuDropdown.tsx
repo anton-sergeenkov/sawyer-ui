@@ -1,10 +1,13 @@
 import cn from "classnames"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu } from "@mantine/core"
 import { CaretDown } from "@phosphor-icons/react"
 
 import {
   PILL_DEFAULTS,
   getPillClassName,
+  getPillFontClassName,
   pillIconClassName,
   pillOptions,
 } from "../../shared/pill"
@@ -17,9 +20,13 @@ import styles from "./styles.module.css"
 
 export const options = {
   ...pillOptions,
+  type: ["links", "routes"],
   position: ["bottom-start", "bottom-end"],
   itemIcon: ["pdf", "doc"],
 }
+
+// links — внешние ссылки и файлы, routes — страницы сайта
+type TType = "links" | "routes"
 
 type TPosition = "bottom-start" | "bottom-end"
 
@@ -39,6 +46,7 @@ interface IProps {
   className?: string
   title: string
   list: IUiMenuDropdownItem[]
+  type?: TType
   // Вид кнопки — общий с UiLinkButton (см. ui/shared/pill)
   size?: TPillSize
   variant?: TPillVariant
@@ -54,12 +62,15 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
     className,
     title,
     list,
+    type = "links",
     size = PILL_DEFAULTS.size,
     variant = PILL_DEFAULTS.variant,
     theme = PILL_DEFAULTS.theme,
     icon = null,
     position = "bottom-start",
   } = props
+
+  const pathname = usePathname()
 
   return (
     // Выпадающее меню Mantine: закрывается по клику на пункт, клику мимо и Esc,
@@ -69,7 +80,8 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
       offset={8}
       classNames={{
         dropdown: styles.dropdown,
-        item: styles.item,
+        // Шрифт пунктов — того же размера, что у кнопки
+        item: cn(styles.item, getPillFontClassName(size)),
         itemSection: styles.itemSection,
       }}
     >
@@ -85,25 +97,43 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
       </Menu.Target>
 
       <Menu.Dropdown>
-        {/* Пункты — внешние ссылки, открываются в новой вкладке.
-            У отключённого пункта нет href, поэтому по нему нельзя перейти */}
-        {list.map((element, index) => (
-          <Menu.Item
-            key={index}
-            component="a"
-            href={element.disabled ? undefined : element.path}
-            target="_blank"
-            rel="noreferrer"
-            disabled={!!element.disabled}
-            rightSection={
-              element.icon ? (
-                <span className={styles.badge}>{ITEM_ICONS[element.icon]}</span>
-              ) : undefined
-            }
-          >
-            {element.title}
-          </Menu.Item>
-        ))}
+        {list.map((element, index) => {
+          const isDisabled = !!element.disabled
+          const rightSection = element.icon ? (
+            <span className={styles.badge}>{ITEM_ICONS[element.icon]}</span>
+          ) : undefined
+
+          // Страница сайта: переход без перезагрузки, текущая выделена цветом
+          if (type === "routes" && !isDisabled) {
+            return (
+              <Menu.Item
+                key={index}
+                component={Link}
+                href={element.path}
+                aria-current={pathname === element.path ? "page" : undefined}
+                rightSection={rightSection}
+              >
+                {element.title}
+              </Menu.Item>
+            )
+          }
+
+          // Внешняя ссылка: открывается в новой вкладке.
+          // У отключённого пункта нет href, поэтому по нему нельзя перейти
+          return (
+            <Menu.Item
+              key={index}
+              component="a"
+              href={isDisabled ? undefined : element.path}
+              target="_blank"
+              rel="noreferrer"
+              disabled={isDisabled}
+              rightSection={rightSection}
+            >
+              {element.title}
+            </Menu.Item>
+          )
+        })}
       </Menu.Dropdown>
     </Menu>
   )

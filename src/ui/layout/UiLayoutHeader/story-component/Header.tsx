@@ -1,8 +1,8 @@
 import cn from "classnames"
 
-import UiMenuItemGroup from "../../../menu/UiMenuItemGroup"
 import UiMenuItemRoutes from "../../../menu/UiMenuItemRoutes"
 import UiMenuItemHash from "../../../menu/UiMenuItemHash"
+import UiMenuDropdown from "../../../new/UiMenuDropdown"
 
 import styles from "./Header.module.css"
 
@@ -35,20 +35,22 @@ const Header: React.FC = () => {
     <ul>
       {/* Links (Desktop + Mobile) */}
       <li>
-        <UiMenuItemGroup
+        <UiMenuDropdown
           type="links"
-          theme={THEME_MENU}
+          size="sm"
+          theme="blue"
           list={ROUTES_LINKS}
           title="Links"
-          isAccent
         />
       </li>
 
       {/* Routes (Mobile) */}
       <li className={cn(styles.mobile)}>
-        <UiMenuItemGroup
+        <UiMenuDropdown
           type="routes"
-          theme={THEME_MENU}
+          size="sm"
+          variant="text"
+          theme="dark"
           list={ROUTES}
           title="Menu"
         />

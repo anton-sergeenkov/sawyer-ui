@@ -9,14 +9,14 @@ import styles from "./pill.module.css"
 
 export const pillOptions = {
   size: ["sm", "md"],
-  variant: ["filled", "outline"],
+  variant: ["filled", "outline", "text"],
   theme: ["light", "dark", "blue"],
 }
 
 // sm — 36px, md — 48px
 export type TPillSize = "sm" | "md"
-// filled — заливка, outline — рамка
-export type TPillVariant = "filled" | "outline"
+// filled — заливка, outline — рамка, text — без фона, фон только при наведении
+export type TPillVariant = "filled" | "outline" | "text"
 // light — светлая кнопка (для тёмного фона), dark — тёмная (для светлого),
 // blue — синяя, акцентный цвет (для светлого)
 export type TPillTheme = "light" | "dark" | "blue"
@@ -33,12 +33,17 @@ export const PILL_DEFAULTS: IPillProps = {
   theme: "dark",
 }
 
+// Размер шрифта кнопки. Отдельно — для текста рядом с кнопкой (пункты UiMenuDropdown)
+export const getPillFontClassName = (size: TPillSize): string =>
+  styles[`font--${size}`]
+
 export const getPillClassName = (props: IPillProps): string => {
   const { size, variant, theme } = props
 
   return cn(
     styles.pill,
     styles[`size--${size}`],
+    getPillFontClassName(size),
     styles[`variant--${variant}`],
     checkTheme(theme, styles),
   )

@@ -16,6 +16,10 @@ const meta: Meta<typeof UiMenuDropdown> = {
   component: UiMenuDropdown,
   tags: ["autodocs"],
   argTypes: {
+    type: {
+      options: options.type,
+      control: { type: "radio" },
+    },
     size: {
       options: options.size,
       control: { type: "radio" },
@@ -39,6 +43,7 @@ const meta: Meta<typeof UiMenuDropdown> = {
   args: {
     title: "Download CV",
     list: items,
+    type: "links",
     size: "md",
     variant: "filled",
     theme: "dark",
@@ -124,6 +129,24 @@ export const BlueOutline: Story = {
     variant: "outline",
     theme: "blue",
     icon: <DownloadSimple weight="bold" />,
+  },
+}
+
+// Меню страниц сайта: текущий путь (мок next/navigation) выделен цветом
+export const Routes: Story = {
+  args: {
+    title: "Menu",
+    type: "routes",
+    size: "sm",
+    variant: "text",
+    list: [
+      { title: "Profile", path: "/" },
+      { title: "Technologies Stack", path: "/stack/" },
+      { title: "QR", path: "/qr/" },
+    ],
+  },
+  parameters: {
+    nextjs: { navigation: { pathname: "/stack/" } },
   },
 }
 

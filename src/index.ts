@@ -40,7 +40,6 @@ export { default as UiLayoutPaper } from "./ui/layout/UiLayoutPaper"
 export { default as UiLayoutHeader } from "./ui/layout/UiLayoutHeader"
 // Menu
 export { default as UiMenuDropdown } from "./ui/new/UiMenuDropdown"
-export { default as UiMenuItemGroup } from "./ui/menu/UiMenuItemGroup"
 export { default as UiMenuItemHash } from "./ui/menu/UiMenuItemHash"
 export { default as UiMenuItemRoutes } from "./ui/menu/UiMenuItemRoutes"
 export { default as UiMenuNavButton } from "./ui/menu/UiMenuNavButton"

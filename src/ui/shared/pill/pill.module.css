@@ -39,7 +39,6 @@ SIZE
   gap: 8px;
   height: 36px;
   padding: 0 16px;
-  font-size: 14px;
 }
 .size--sm .icon {
   font-size: 15px;
@@ -49,10 +48,20 @@ SIZE
   gap: 10px;
   height: 48px;
   padding: 0 24px;
-  font-size: 16px;
 }
 .size--md .icon {
   font-size: 19px;
+}
+
+/***************************************************
+FONT SIZE
+Отдельно от размеров кнопки: тем же шрифтом набраны пункты UiMenuDropdown
+/***************************************************/
+.font--sm {
+  font-size: 14px;
+}
+.font--md {
+  font-size: 16px;
 }
 
 /***************************************************
@@ -117,5 +126,33 @@ blue — синяя кнопка для светлого фона, при нав
   background-color: transparent;
 }
 .item--blue.variant--outline:hover {
+  background-color: var(--color-violet-blue-lighter);
+}
+
+/* Без фона и рамки. data-expanded ставит Mantine на кнопку открытого меню */
+.item--light.variant--text {
+  color: var(--color-white);
+  background-color: transparent;
+}
+.item--light.variant--text:hover,
+.item--light.variant--text[data-expanded] {
+  background-color: var(--color-white-opacity-1);
+}
+
+.item--dark.variant--text {
+  color: var(--color-black-lighter);
+  background-color: transparent;
+}
+.item--dark.variant--text:hover,
+.item--dark.variant--text[data-expanded] {
+  background-color: var(--color-gray-30);
+}
+
+.item--blue.variant--text {
+  color: var(--color-violet-blue-light);
+  background-color: transparent;
+}
+.item--blue.variant--text:hover,
+.item--blue.variant--text[data-expanded] {
   background-color: var(--color-violet-blue-lighter);
 }

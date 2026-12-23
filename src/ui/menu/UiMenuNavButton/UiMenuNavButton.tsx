@@ -12,7 +12,7 @@ export const options = {
 export type TTheme = "basic" | "light-blue"
 
 // Остальные атрибуты <button> (ref, id, aria-* и т.п.) передаются кнопке:
-// так кнопка может быть целью выпадающего меню (Menu.Target в UiMenuItemGroup)
+// так кнопка может быть целью выпадающего меню (Menu.Target из Mantine)
 type TButtonAttributes = Omit<
   React.ComponentPropsWithRef<"button">,
   "children" | "className" | "color" | "disabled" | "onClick"

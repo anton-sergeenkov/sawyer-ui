@@ -56,7 +56,7 @@ const THEMES: Record<
 }
 
 // Остальные атрибуты <button> (ref, id, aria-* и т.п.) передаются кнопке:
-// так кнопку можно сделать целью выпадающего меню (Menu.Target в UiMenuItemGroup)
+// так кнопку можно сделать целью выпадающего меню (Menu.Target из Mantine)
 type TButtonAttributes = Omit<
   React.ComponentPropsWithRef<"button">,
   "children" | "className" | "color" | "disabled" | "onClick"
