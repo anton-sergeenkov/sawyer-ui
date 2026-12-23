@@ -89,6 +89,7 @@ export default defineConfig({
         /^@mantine\/(core|hooks)$/,
         /^@phosphor-icons\/react($|\/)/,
         "classnames",
+        "uqr",
       ],
       output: {
         // next/font обрабатывает только вызовы вида const robotoLight = Roboto({...})

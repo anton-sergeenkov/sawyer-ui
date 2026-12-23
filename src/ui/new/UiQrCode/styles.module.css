@@ -1,0 +1,7 @@
+/* Цвет кода — цвет текста, размер — по ширине родителя */
+.container {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--color-black-lighter);
+}

@@ -1,0 +1,82 @@
+/* Снизу 4px: ещё 16px добавляет ссылка, вместе — 20px, как у других сторон */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 20px 4px;
+  border: 1px solid var(--color-gray-30);
+  border-radius: var(--border-radius-card);
+  color: var(--color-black-lighter);
+  background-color: var(--color-white);
+  box-shadow: var(--box-shadow-subtle);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Иконка Phosphor — 1em */
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* Белое поле вокруг кода нужно камере: 24px сверху и снизу, 28px по бокам
+   (вместе с отступом карточки) */
+.qr {
+  display: block;
+  width: calc(100% - 16px);
+  aspect-ratio: 1;
+  margin: 24px 8px;
+  object-fit: contain;
+}
+
+/* Ссылка на всю ширину строки. Прижата к низу: в ряду карточек
+   разной высоты ссылки на одной линии */
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-gray-30);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-gray-80);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.link:hover,
+.link:hover .arrow {
+  color: var(--color-violet-blue-light);
+}
+.link:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/* Длинный текст обрезается многоточием */
+.linkTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--color-black-lighter);
+  transition: color 0.15s;
+}
