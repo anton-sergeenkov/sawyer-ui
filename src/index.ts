@@ -66,7 +66,7 @@ export type { IUiSectionTitleAction } from "./ui/new/UiSectionTitle"
 export type { IUiTabsData } from "./ui/basic/UiTabs"
 export type {
   IUiMenuDropdownItem,
-  TUiMenuDropdownItemIcon,
+  TUiMenuDropdownItemEndIcon,
 } from "./ui/new/UiMenuDropdown"
 export type {
   IStaticImageData,

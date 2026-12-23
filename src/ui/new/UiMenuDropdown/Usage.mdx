@@ -32,9 +32,12 @@ import UiMenuDropdown from "../../new/UiMenuDropdown"
 - `theme` — `light` | `dark` | `blue`, по умолчанию `dark`: светлая кнопка (для тёмного фона), тёмная или синяя (акцентный цвет, при наведении темнеет)
 - `icon` — `React.ReactNode`: иконка перед названием. Нет — без иконки
 - `position` — `bottom-start` | `bottom-end`, по умолчанию `bottom-start`: меню по левому или правому краю кнопки
-- `list` — `IUiMenuDropdownItem[]`: пункты с полями `title`, `path`, `icon?`, `disabled?`
+- `list` — `IUiMenuDropdownItem[]`: пункты с полями `title`, `path`, `startIcon?`, `endIcon?`, `disabled?`
 
-Значок пункта `icon`: `pdf` или `doc` — тип файла по ссылке.
+Иконки пункта:
+
+- `startIcon` — `React.ReactNode`: иконка слева от названия, в цвет текста. Чтобы названия стояли на одной линии, задавайте её всем пунктам или никому
+- `endIcon` — `pdf` | `doc`: значок справа, тип файла по ссылке
 
 ```tsx
 import { UiMenuDropdown } from "sawyer-ui"
@@ -49,16 +52,19 @@ const DownloadCv = () => (
     icon={<DownloadSimple weight="bold" />}
     position="bottom-end"
     list={[
-      { title: "English version", path: "/cv-en.pdf", icon: "pdf" },
-      { title: "Russian version", path: "/cv-ru.docx", icon: "doc" },
+      { title: "English version", path: "/cv-en.pdf", endIcon: "pdf" },
+      { title: "Russian version", path: "/cv-ru.docx", endIcon: "doc" },
     ]}
   />
 )
 ```
 
-Меню страниц сайта:
+Меню страниц сайта, пункты с иконками слева:
 
 ```tsx
+import { UiMenuDropdown } from "sawyer-ui"
+import { Stack, User } from "@phosphor-icons/react"
+
 const MobileMenu = () => (
   <UiMenuDropdown
     title="Menu"
@@ -66,8 +72,8 @@ const MobileMenu = () => (
     size="sm"
     variant="text"
     list={[
-      { title: "Profile", path: "/" },
-      { title: "Technologies Stack", path: "/stack/" },
+      { title: "Profile", path: "/", startIcon: <User /> },
+      { title: "Technologies Stack", path: "/stack/", startIcon: <Stack /> },
     ]}
   />
 )

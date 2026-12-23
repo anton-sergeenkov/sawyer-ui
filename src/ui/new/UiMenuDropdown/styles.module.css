@@ -31,7 +31,6 @@ DROPDOWN
 }
 
 .item {
-  gap: 16px;
   padding: 10px 12px;
   border-radius: 8px;
   font-weight: 700;
@@ -48,8 +47,14 @@ DROPDOWN
   color: var(--color-violet-blue-light);
 }
 
-.itemSection {
-  margin: 0;
+/* Иконка слева: 1.2em — высота строки пункта, цвет — как у текста */
+.itemSection[data-position="left"] {
+  margin: 0 10px 0 0;
+  font-size: 1.2em;
+}
+/* Значок типа файла справа */
+.itemSection[data-position="right"] {
+  margin: 0 0 0 16px;
 }
 
 .badge {

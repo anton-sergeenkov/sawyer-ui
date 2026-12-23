@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-import { DownloadSimple } from "@phosphor-icons/react"
+import { DownloadSimple, QrCode, Stack, User } from "@phosphor-icons/react"
 
 import { roboto } from "../../../fonts"
 
@@ -7,8 +7,8 @@ import UiMenuDropdown, { options } from "./UiMenuDropdown"
 import type { IUiMenuDropdownItem } from "./UiMenuDropdown"
 
 const items: IUiMenuDropdownItem[] = [
-  { title: "English version", path: "/cv-en.pdf", icon: "pdf" },
-  { title: "Russian version", path: "/cv-ru.pdf", icon: "pdf" },
+  { title: "English version", path: "/cv-en.pdf", endIcon: "pdf" },
+  { title: "Russian version", path: "/cv-ru.pdf", endIcon: "pdf" },
 ]
 
 const meta: Meta<typeof UiMenuDropdown> = {
@@ -150,15 +150,38 @@ export const Routes: Story = {
   },
 }
 
+// Иконки слева от названий пунктов
+export const RoutesWithIcons: Story = {
+  args: {
+    title: "Menu",
+    type: "routes",
+    size: "sm",
+    variant: "text",
+    list: [
+      { title: "Profile", path: "/", startIcon: <User /> },
+      { title: "Technologies Stack", path: "/stack/", startIcon: <Stack /> },
+      { title: "QR", path: "/qr/", startIcon: <QrCode /> },
+    ],
+  },
+  parameters: {
+    nextjs: { navigation: { pathname: "/stack/" } },
+  },
+}
+
 // Значки пунктов: pdf, doc и пункт без значка
 export const ItemIcons: Story = {
   args: {
     title: "Documents",
     list: [
-      { title: "Resume", path: "/resume.pdf", icon: "pdf" },
-      { title: "Cover letter", path: "/cover-letter.doc", icon: "doc" },
+      { title: "Resume", path: "/resume.pdf", endIcon: "pdf" },
+      { title: "Cover letter", path: "/cover-letter.doc", endIcon: "doc" },
       { title: "Portfolio", path: "https://example.com" },
-      { title: "Archive", path: "/archive.pdf", icon: "pdf", disabled: true },
+      {
+        title: "Archive",
+        path: "/archive.pdf",
+        endIcon: "pdf",
+        disabled: true,
+      },
     ],
   },
 }

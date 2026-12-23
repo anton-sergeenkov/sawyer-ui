@@ -22,7 +22,7 @@ export const options = {
   ...pillOptions,
   type: ["links", "routes"],
   position: ["bottom-start", "bottom-end"],
-  itemIcon: ["pdf", "doc"],
+  itemEndIcon: ["pdf", "doc"],
 }
 
 // links — внешние ссылки и файлы, routes — страницы сайта
@@ -31,15 +31,18 @@ type TType = "links" | "routes"
 type TPosition = "bottom-start" | "bottom-end"
 
 // Значки пунктов: тип файла по ссылке. Новый вариант — новая строка здесь
-const ITEM_ICONS = {
+const ITEM_END_ICONS = {
   pdf: "PDF",
   doc: "DOC",
 } as const
 
-export type TUiMenuDropdownItemIcon = keyof typeof ITEM_ICONS
+export type TUiMenuDropdownItemEndIcon = keyof typeof ITEM_END_ICONS
 
 export interface IUiMenuDropdownItem extends IMenuItem {
-  icon?: TUiMenuDropdownItemIcon
+  // Иконка слева от названия, например <User />
+  startIcon?: React.ReactNode
+  // Значок типа файла справа
+  endIcon?: TUiMenuDropdownItemEndIcon
 }
 
 interface IProps {
@@ -99,8 +102,10 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
       <Menu.Dropdown>
         {list.map((element, index) => {
           const isDisabled = !!element.disabled
-          const rightSection = element.icon ? (
-            <span className={styles.badge}>{ITEM_ICONS[element.icon]}</span>
+          const rightSection = element.endIcon ? (
+            <span className={styles.badge}>
+              {ITEM_END_ICONS[element.endIcon]}
+            </span>
           ) : undefined
 
           // Страница сайта: переход без перезагрузки, текущая выделена цветом
@@ -111,6 +116,7 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
                 component={Link}
                 href={element.path}
                 aria-current={pathname === element.path ? "page" : undefined}
+                leftSection={element.startIcon}
                 rightSection={rightSection}
               >
                 {element.title}
@@ -128,6 +134,7 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
               target="_blank"
               rel="noreferrer"
               disabled={isDisabled}
+              leftSection={element.startIcon}
               rightSection={rightSection}
             >
               {element.title}

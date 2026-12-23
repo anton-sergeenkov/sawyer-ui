@@ -4,5 +4,5 @@ export { default } from "./UiMenuDropdown"
 export { options }
 export type {
   IUiMenuDropdownItem,
-  TUiMenuDropdownItemIcon,
+  TUiMenuDropdownItemEndIcon,
 } from "./UiMenuDropdown"
