@@ -11,3 +11,27 @@ import { UiLayoutSection } from "sawyer-ui"
 ```ts
 import UiLayoutSection from "../../layout/UiLayoutSection"
 ```
+
+### Usage
+
+- Секция страницы: содержимое по центру, шириной до 1150px. Боковые отступы — токен `--spacing-page`: 25px на телефоне, до 48px на широком экране
+- `background` — фон на всю ширину экрана. Без него секция прозрачная:
+  - `blue-white` — светло-голубой в белый, с сиреневым пятном в правом верхнем углу
+  - `blue-violet` — голубой в фиолетовый
+  - `blue-violet-darker` — тот же переход, насыщеннее
+  - `green-yellow` — жёлто-зелёный в бирюзовый по диагонали
+- `isSpacingX`, `isSpacingY` — отступы по бокам и сверху-снизу, по умолчанию включены
+- `fullWidth` — содержимое на всю ширину экрана
+- Фон для блока со скруглёнными краями — `UiGradientPanel`
+
+Чтобы добавить фон: значение в `options.background` и `TBackground` в `UiLayoutSection.tsx` и класс `.background--название` в `styles.module.css`
+
+```tsx
+import { UiLayoutSection, UiSectionTitle } from "sawyer-ui"
+
+const SectionStack = () => (
+  <UiLayoutSection background="blue-white">
+    <UiSectionTitle eyebrow="Stack" title="All technologies I work with" />
+  </UiLayoutSection>
+)
+```

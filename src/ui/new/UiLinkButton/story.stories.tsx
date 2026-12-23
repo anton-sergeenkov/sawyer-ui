@@ -88,3 +88,16 @@ export const DarkOutline: Story = {
     icon: <GithubLogo weight="fill" />,
   },
 }
+
+export const BlueFilled: Story = {
+  args: {
+    theme: "blue",
+  },
+}
+
+export const BlueOutline: Story = {
+  args: {
+    variant: "outline",
+    theme: "blue",
+  },
+}

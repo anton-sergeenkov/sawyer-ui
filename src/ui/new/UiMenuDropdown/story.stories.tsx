@@ -110,6 +110,23 @@ export const DarkOutline: Story = {
   },
 }
 
+// Синяя, акцентный цвет: например, кнопка в шапке
+export const BlueFilledSmall: Story = {
+  args: {
+    title: "CV",
+    size: "sm",
+    theme: "blue",
+  },
+}
+
+export const BlueOutline: Story = {
+  args: {
+    variant: "outline",
+    theme: "blue",
+    icon: <DownloadSimple weight="bold" />,
+  },
+}
+
 // Значки пунктов: pdf, doc и пункт без значка
 export const ItemIcons: Story = {
   args: {

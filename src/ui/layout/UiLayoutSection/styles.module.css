@@ -26,3 +26,45 @@ THEME
 .item--header-footer {
   margin-bottom: 0;
 }
+
+/***************************************************
+BACKGROUND
+Фон обёртки — на всю ширину экрана
+/***************************************************/
+/* isolation: пятно (::before) с z-index: -1 рисуется над фоном,
+   но под содержимым */
+.background--blue-white {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: var(--bg-gradient-blue-white);
+}
+/* Мягкое сиреневое пятно в правом верхнем углу */
+.background--blue-white::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  right: -120px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    circle,
+    rgba(102, 115, 255, 0.14),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.background--blue-violet {
+  background-image: var(--bg-gradient-blue-violet);
+}
+
+.background--blue-violet-darker {
+  background-image: var(--bg-gradient-blue-violet-darker);
+}
+
+.background--green-yellow {
+  background-image: var(--bg-gradient-green-yellow);
+}

@@ -61,6 +61,7 @@
   --box-shadow-bottom-blue: 0 6px 10px 0 #d5e7f1;
   --box-shadow-raised: 0 12px 32px rgba(40, 56, 120, 0.1);
 
+  --bg-gradient-blue-white: linear-gradient(#f3f7fd, #ffffff);
   --bg-gradient-blue-violet: linear-gradient(#e0f2fb, #eae3f6);
   --bg-gradient-blue-blue-violet: linear-gradient(
     #e5f2fa,

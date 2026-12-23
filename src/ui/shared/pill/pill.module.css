@@ -58,7 +58,8 @@ SIZE
 /***************************************************
 THEME + VARIANT
 light — светлая кнопка для тёмного фона,
-dark — тёмная кнопка для светлого фона
+dark — тёмная кнопка для светлого фона,
+blue — синяя кнопка для светлого фона, при наведении темнеет
 /***************************************************/
 .item--light.variant--filled {
   border-color: var(--color-white);
@@ -98,4 +99,23 @@ dark — тёмная кнопка для светлого фона
 .item--dark.variant--outline:hover {
   border-color: var(--color-black-lighter);
   background-color: var(--color-black-opacity-1);
+}
+
+.item--blue.variant--filled {
+  border-color: var(--color-violet-blue-light);
+  color: var(--color-white);
+  background-color: var(--color-violet-blue-light);
+}
+.item--blue.variant--filled:hover {
+  border-color: var(--color-black-lighter);
+  background-color: var(--color-black-lighter);
+}
+
+.item--blue.variant--outline {
+  border-color: var(--color-violet-blue-light);
+  color: var(--color-violet-blue-light);
+  background-color: transparent;
+}
+.item--blue.variant--outline:hover {
+  background-color: var(--color-violet-blue-lighter);
 }

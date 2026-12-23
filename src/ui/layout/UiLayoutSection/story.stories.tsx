@@ -13,6 +13,10 @@ const meta: Meta<typeof UiLayoutSection> = {
       options: options.theme,
       control: { type: "radio" },
     },
+    background: {
+      options: [undefined, ...options.background],
+      control: { type: "radio" },
+    },
     fullWidth: { control: { type: "boolean" } },
     isSpacingY: { control: { type: "boolean" } },
     isSpacingX: { control: { type: "boolean" } },
@@ -43,4 +47,28 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+export const BackgroundBlueWhite: Story = {
+  args: {
+    background: "blue-white",
+  },
+}
+
+export const BackgroundBlueViolet: Story = {
+  args: {
+    background: "blue-violet",
+  },
+}
+
+export const BackgroundBlueVioletDarker: Story = {
+  args: {
+    background: "blue-violet-darker",
+  },
+}
+
+export const BackgroundGreenYellow: Story = {
+  args: {
+    background: "green-yellow",
+  },
 }

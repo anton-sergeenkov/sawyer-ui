@@ -10,15 +10,16 @@ import styles from "./pill.module.css"
 export const pillOptions = {
   size: ["sm", "md"],
   variant: ["filled", "outline"],
-  theme: ["light", "dark"],
+  theme: ["light", "dark", "blue"],
 }
 
 // sm — 36px, md — 48px
 export type TPillSize = "sm" | "md"
 // filled — заливка, outline — рамка
 export type TPillVariant = "filled" | "outline"
-// light — светлая кнопка (для тёмного фона), dark — тёмная (для светлого)
-export type TPillTheme = "light" | "dark"
+// light — светлая кнопка (для тёмного фона), dark — тёмная (для светлого),
+// blue — синяя, акцентный цвет (для светлого)
+export type TPillTheme = "light" | "dark" | "blue"
 
 export interface IPillProps {
   size: TPillSize
