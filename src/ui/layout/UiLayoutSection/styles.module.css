@@ -10,8 +10,12 @@ SECTION
   padding-bottom: var(--spacing-blocks);
 }
 .sectionPaddingX {
-  padding-left: var(--spacing-blocks);
-  padding-right: var(--spacing-blocks);
+  padding-left: var(--spacing-page);
+  padding-right: var(--spacing-page);
+}
+/* Контент — до 1150px, боковые отступы добавляются снаружи */
+.sectionMaxWidth.sectionPaddingX {
+  max-width: calc(1150px + 2 * var(--spacing-page));
 }
 
 /***************************************************

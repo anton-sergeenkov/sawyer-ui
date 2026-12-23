@@ -11,6 +11,7 @@
   "homepage": "https://anton-sergeenkov.github.io/sawyer-ui/",
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
+    "build:watch": "vite build --watch",
     "prepublishOnly": "npm run build",
     "lint": "eslint .",
     "storybook": "storybook dev -p 6006",

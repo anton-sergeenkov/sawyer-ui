@@ -1,0 +1,78 @@
+# Local Package
+
+Подключение sawyer-ui в приложение из соседней папки, без публикации в npm.
+Изменения в `src` появляются в приложении через секунду-две, страница обновляется сама.
+Настроено в Портфолио (`anton-sergeenkov.github.io`), для другого приложения — в конце страницы.
+
+```
+📂 @app-next
+  📑 sawyer-ui                    npm run build:watch → dist
+  📑 anton-sergeenkov.github.io   node_modules/sawyer-ui → ../sawyer-ui
+```
+
+## Включить
+
+**1. В приложении подключить соседнюю папку вместо пакета из npm** (один раз)
+
+```bash
+npm run ui:local
+```
+
+**2. Запустить в двух терминалах**
+
+```bash
+# sawyer-ui
+npm run build:watch
+
+# приложение
+npm run dev
+```
+
+При запуске приложение пишет строку `- sawyer-ui: локальная версия /…/sawyer-ui` — значит, подключена локальная папка.
+
+## Выключить — вернуть пакет из npm
+
+```bash
+npm run ui:npm
+```
+
+- Ставит версию sawyer-ui из `package-lock.json` приложения
+- После переключения перезапустить `npm run dev`: режим определяется при запуске
+
+## Как это работает
+
+- `ui:local` — это `npm i --no-save ../sawyer-ui`: `node_modules/sawyer-ui` становится ссылкой на папку `sawyer-ui`.
+  `package.json` и `package-lock.json` приложения не меняются
+- Через ссылку приложение берёт то же, что из npm-пакета: `dist/index.js`, `dist/fonts.js`, `dist/styles.css` и типы
+- `build:watch` — это `vite build --watch`: пересобирает `dist` при изменениях в `src`.
+  Плагин в `vite.config.ts` параллельно запускает `tsc --watch` для типов и не очищает `dist` при каждой пересборке — иначе пропадали бы типы
+- `next.config.js` приложения проверяет, ссылка ли `node_modules/sawyer-ui`, и тогда включает слежение за ней:
+  по умолчанию Next.js считает `node_modules` неизменяемыми и не замечает пересборку `dist`
+- Mantine и Phosphor берутся из `sawyer-ui/node_modules` — в sawyer-ui должен быть выполнен `npm i`. React и Next.js — из приложения
+
+## Важно
+
+- Любой `npm i` в приложении, в том числе установка нового пакета, возвращает sawyer-ui из npm. После него снова выполнить `npm run ui:local`
+- Проверить, что подключено: `ls -la node_modules/sawyer-ui` — стрелка `-> ../../sawyer-ui` означает локальную папку
+- Компонент доступен в приложении, только если он экспортируется из `src/index.ts`
+- Работает со сборщиком webpack: приложение запускается с флагом `--webpack`
+- `npm run build` и `npm run deploy` приложения при подключённой папке собирают сайт с локальной sawyer-ui, вместе с неопубликованными изменениями.
+  Чтобы выложить сайт с опубликованной версией:
+  1. Опубликовать пакет (Development → Публикация npm-пакета)
+  2. В приложении выполнить `npm i sawyer-ui@latest --prefer-online` — заменяет ссылку пакетом из npm и обновляет версию в `package.json`
+  3. `npm run deploy`
+
+## Подключить в другое приложение
+
+Приложение должно лежать рядом с sawyer-ui и собираться webpack (`next dev --webpack`, `next build --webpack`).
+
+**1. Скрипты в `package.json` приложения**
+
+```json
+"ui:local": "npm i --no-save ../sawyer-ui",
+"ui:npm": "npm i"
+```
+
+**2. Слежение за ссылкой в `next.config.js`**
+
+Перенести из `next.config.js` Портфолио проверку `isSawyerUiLinked` и функцию `webpack`.

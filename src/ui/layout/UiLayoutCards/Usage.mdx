@@ -13,3 +13,29 @@ import type { IUiLayoutCardsItems } from "sawyer-ui"
 import UiLayoutCards from "../../layout/UiLayoutCards"
 import type { IUiLayoutCardsItems } from "../../layout/UiLayoutCards"
 ```
+
+### Usage
+
+- Сетка карточек: логотип, заголовок, описание и ссылки. Колонок 4, на узких экранах 3, 2 и 1
+- При наведении карточка приподнимается, тень становится глубже
+- Ссылки — `UiLink` с темой `themeLink`, по умолчанию `dark-arrow`: стрелка ↗, при наведении — акцентный цвет. Стоят в ряд и прижаты к низу карточки, поэтому в ряду карточек они на одной линии
+- Дополнить стиль карточки (например, рамку) можно классом `classes.item`
+
+```tsx
+import { UiLayoutCards } from "sawyer-ui"
+import type { IUiLayoutCardsItems } from "sawyer-ui"
+
+import coverBlog from "./img/blog.svg"
+
+const ITEMS: IUiLayoutCardsItems[] = [
+  {
+    title: "Blog",
+    link: "https://example.com/",
+    img: coverBlog,
+    description: "Blog about Scandinavian and Slavic mythology",
+    links: [{ name: "Website", link: "https://example.com/" }],
+  },
+]
+
+const SectionProjects = () => <UiLayoutCards items={ITEMS} />
+```

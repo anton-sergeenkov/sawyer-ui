@@ -6,26 +6,42 @@
 
 .gridItem {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 10px;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-card);
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 
   .logo {
-    display: block;
-    width: 100%;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     height: 250px;
-    border-radius: var(--border-radius);
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center center;
+    overflow: hidden;
+    /* Радиус карточки минус её отступ: углы логотипа и карточки параллельны */
+    border-radius: calc(var(--border-radius-card) - 10px);
     background-color: var(--color-gray-10);
-    transition: 1s;
   }
-  .logo:hover {
-    filter: grayscale(120%) opacity(70%);
+  .logoImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 }
 
+/* Наведение: карточка приподнимается, тень глубже */
+.gridItem:hover {
+  box-shadow: var(--box-shadow-raised);
+  transform: translateY(-2px);
+}
+
 .gridContent {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
   padding: 10px;
   padding-bottom: 5px;
 
@@ -41,6 +57,15 @@
     font-size: 14px;
     font-weight: 300;
   }
+}
+
+/* Ссылки в ряд и прижаты к низу: в ряду карточек они на одной линии */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 /***************************************************

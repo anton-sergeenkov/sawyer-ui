@@ -1,0 +1,44 @@
+/* Ширину задаёт приложение, высота равна ширине.
+   container — для плашки: её место зависит от размера фото, а не экрана */
+.container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container: ui-avatar / inline-size;
+}
+
+/* Пунктирное кольцо вокруг фото: акцентный цвет (--color-violet-blue-light) на 35% */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border: 1px dashed rgba(102, 115, 255, 0.35);
+  border-radius: 50%;
+}
+
+.img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Подложка видна у фото с прозрачным фоном */
+  background-image: var(--bg-gradient-blue-violet-darker);
+}
+
+/* Плашка выступает за фото слева */
+.badge {
+  position: absolute;
+  bottom: 28px;
+  left: -24px;
+}
+
+/* Фото до 260px: плашке слева не хватает места — она по центру снизу */
+@container ui-avatar (max-width: 260px) {
+  .badge {
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,56 @@
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  color: var(--color-black-lighter);
+}
+
+/* Между колонками — вертикальная линия, у первой колонки нет отступа слева */
+.item {
+  padding: 0 24px;
+}
+.item + .item {
+  border-left: 1px solid var(--color-gray-30);
+}
+.item:first-child {
+  padding-left: 0;
+}
+
+.value {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.1;
+}
+.unit {
+  margin-left: 8px;
+  font-size: 16px;
+  color: var(--color-gray-80);
+}
+
+.title {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--color-gray-70);
+}
+
+/***************************************************
+ADAPTIVE
+/***************************************************/
+
+/* Две колонки: линия только между ними */
+@media screen and (max-width: 860px) {
+  .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+  .item:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .value {
+    font-size: 32px;
+  }
+}

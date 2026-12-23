@@ -1,0 +1,51 @@
+# Usage
+
+### Public
+
+```ts
+import { UiListCards } from "sawyer-ui"
+import type { IUiListCardsItem } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiListCards from "../../new/UiListCards"
+import type { IUiListCardsItem } from "../../new/UiListCards"
+```
+
+### Usage
+
+- Карточки в две колонки «газетой»: в каждой иконка и заголовок, под ними — список
+- Карточки идут сверху вниз по колонкам, поэтому длинные и короткие списки уравновешивают друг друга. Карточка не разрывается между колонками
+- Карточка белая, с тонкой рамкой, скруглением 16px и едва заметной тенью
+- Иконка — в светло-фиолетовом квадрате 40px, акцентного цвета; заголовок — синий
+- Маркер пункта — короткая линия акцентного цвета
+- При ширине экрана до 860px — одна колонка, до 600px отступы в карточке меньше
+- Разметка — каждая карточка в `article`, заголовок — `h3`, пункты — список `ul`
+
+Пропсы:
+
+- `list` — `IUiListCardsItem[]`: `title` — заголовок, `icon` — иконка, например из `@phosphor-icons/react` (необязательна), `items` — пункты списка
+- `className` — дополнительный класс
+
+```tsx
+import { Lightning, Target } from "@phosphor-icons/react"
+import { UiListCards } from "sawyer-ui"
+import type { IUiListCardsItem } from "sawyer-ui"
+
+const LIST_SUMMARY: IUiListCardsItem[] = [
+  {
+    title: "Hard Skills",
+    icon: <Lightning />,
+    items: ["7 years in Web Development", "High-load web applications"],
+  },
+  {
+    title: "Goals",
+    icon: <Target />,
+    items: ["Full Stack Developer (Node.js)", "Team Lead"],
+  },
+]
+
+const Summary = () => <UiListCards list={LIST_SUMMARY} />
+```

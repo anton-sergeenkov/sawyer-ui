@@ -1,0 +1,86 @@
+/* Две колонки «газетой»: длинные и короткие списки уравновешивают друг друга */
+.container {
+  columns: 2;
+  column-gap: 24px;
+  color: var(--color-black-lighter);
+}
+
+.card {
+  break-inside: avoid;
+  margin-bottom: 24px;
+  padding: 28px;
+  border: 1px solid var(--color-gray-30);
+  border-radius: var(--border-radius-card);
+  background-color: var(--color-white);
+  box-shadow: var(--box-shadow-subtle);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 20px;
+  color: var(--color-violet-blue-light);
+  background-color: var(--color-violet-blue-lighter);
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-blue-darker);
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.item + .item {
+  margin-top: 10px;
+}
+/* Маркер — короткая линия цвета акцента */
+.item::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background-color: var(--color-violet-blue-light);
+}
+
+/***************************************************
+ADAPTIVE
+/***************************************************/
+@media screen and (max-width: 860px) {
+  .container {
+    columns: 1;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .card {
+    padding: 22px;
+  }
+}

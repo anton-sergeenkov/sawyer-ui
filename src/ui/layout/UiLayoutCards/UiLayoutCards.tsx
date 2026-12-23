@@ -38,13 +38,15 @@ interface IProps {
   isOptions?: boolean
 }
 
+// Сетка карточек: логотип, заголовок, описание и ссылки.
+// При наведении карточка приподнимается
 const UiLayoutCards: React.FC<IProps> = (props) => {
   const {
     theme = "light",
     classes = {
       item: "",
     },
-    themeLink,
+    themeLink = "dark-arrow",
     items,
     isOptions = false,
   } = props
@@ -58,23 +60,34 @@ const UiLayoutCards: React.FC<IProps> = (props) => {
           <a
             href={element.link}
             className={styles.logo}
-            style={{
-              backgroundImage: `url(${element.img.src})`,
-            }}
             target="_blank"
-          ></a>
+            rel="noreferrer"
+          >
+            {/* alt — название: у ссылки-логотипа нет другого текста */}
+            <img
+              className={styles.logoImg}
+              src={element.img.src}
+              alt={element.title}
+            />
+          </a>
 
           <div className={styles.gridContent}>
             <h3 className={styles.header}>{element.title}</h3>
             <div className={styles.description}>{element.description}</div>
 
-            {element.links.map((itemLink, indexLink) => (
-              <div key={indexLink}>
-                <UiLink href={itemLink.link} theme={themeLink}>
-                  {itemLink.name}
-                </UiLink>
+            {element.links.length > 0 && (
+              <div className={styles.links}>
+                {element.links.map((itemLink, indexLink) => (
+                  <UiLink
+                    href={itemLink.link}
+                    theme={themeLink}
+                    key={indexLink}
+                  >
+                    {itemLink.name}
+                  </UiLink>
+                ))}
               </div>
-            ))}
+            )}
 
             {isOptions && <UiOptions options={element.links} />}
           </div>

@@ -1,0 +1,25 @@
+/* Только для истории Contact: раскладка секции Contact из портфолио —
+   текст слева, кнопки справа */
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 48px;
+}
+
+/* У UiSectionTitle внешний отступ снизу — внутри панели он не нужен */
+.heading {
+  margin-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Кнопки sawyer-ui рисуются жирным — в портфолио обычное начертание */
+.button {
+  font-weight: 400;
+}

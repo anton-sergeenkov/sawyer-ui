@@ -1,0 +1,34 @@
+# Usage
+
+### Public
+
+```ts
+import { UiIconBadge } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiIconBadge from "../../new/UiIconBadge"
+```
+
+### Usage
+
+- Плашка с иконкой и короткой подписью: белый фон, скругление 12px, мягкая тень
+- Текст в одну строку, не переносится
+- Строчный элемент (`span`): положение задаёт приложение, например абсолютно поверх фото — так её показывает `UiAvatar`
+
+Пропсы:
+
+- `children` — подпись
+- `icon` — иконка перед текстом, например из `@phosphor-icons/react`: размер 18px, акцентный цвет. Нет — без иконки
+- `className` — дополнительный класс
+
+```tsx
+import { Code } from "@phosphor-icons/react"
+import { UiIconBadge } from "sawyer-ui"
+
+const Stack = () => (
+  <UiIconBadge icon={<Code />}>React · Vue · TypeScript</UiIconBadge>
+)
+```

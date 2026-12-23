@@ -1,13 +1,14 @@
 import cn from "classnames"
+import { ArrowUpRight } from "@phosphor-icons/react"
 import { checkTheme } from "../../../utils"
 
 import styles from "./styles.module.css"
 
 export const options = {
-  theme: ["blue-underlined", "dark-underlined"],
+  theme: ["blue-underlined", "dark-underlined", "dark-arrow"],
 }
 
-export type TTheme = "blue-underlined" | "dark-underlined"
+export type TTheme = "blue-underlined" | "dark-underlined" | "dark-arrow"
 
 interface IProps {
   theme?: TTheme
@@ -29,6 +30,10 @@ const UiLink: React.FC<IProps> = (props) => {
       target={target}
     >
       {children}
+      {/* Стрелка ↗ после текста: ссылка ведёт на другой сайт */}
+      {theme === "dark-arrow" && (
+        <ArrowUpRight className={styles.icon} aria-hidden="true" />
+      )}
     </a>
   )
 }

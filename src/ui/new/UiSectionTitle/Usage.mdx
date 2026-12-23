@@ -1,0 +1,44 @@
+# Usage
+
+### Public
+
+```ts
+import { UiSectionTitle } from "sawyer-ui"
+import type { IUiSectionTitleAction } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiSectionTitle from "../../new/UiSectionTitle"
+import type { IUiSectionTitleAction } from "../../new/UiSectionTitle"
+```
+
+### Usage
+
+- Заголовок секции страницы: надзаголовок капсом акцентного цвета, заголовок `h2` и описание
+- Справа может стоять ссылка со стрелкой, например «All technologies». На узком экране она переносится под заголовок
+- Ссылка — `next/link`: переход без перезагрузки страницы. При наведении стрелка сдвигается вправо
+- Отступ снизу 40px, при ширине экрана до 768px — 28px, и заголовок мельче
+
+Пропсы:
+
+- `title` — заголовок
+- `eyebrow` — надзаголовок; необязателен
+- `description` — описание под заголовком; необязательно
+- `action` — `IUiSectionTitleAction`: `title` и `href` ссылки справа; необязательна
+- `className` — дополнительный класс
+
+```tsx
+import { UiSectionTitle } from "sawyer-ui"
+
+const SectionStack = () => (
+  <section>
+    <UiSectionTitle
+      eyebrow="Stack"
+      title="Technologies I work with"
+      action={{ title: "All technologies", href: "/stack/" }}
+    />
+  </section>
+)
+```

@@ -1,0 +1,50 @@
+/* isolation: декоративные слои темы (::before) с z-index: -1
+   рисуются над фоном панели, но под содержимым */
+.container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 56px;
+  border-radius: var(--border-radius-panel);
+}
+
+/***************************************************
+THEME
+/***************************************************/
+.item--blue-violet {
+  background-image: var(--bg-gradient-blue-violet);
+}
+/* Мягкое фиолетовое пятно в правом нижнем углу */
+.item--blue-violet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -120px;
+  bottom: -220px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    circle,
+    rgba(102, 115, 255, 0.16),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.item--blue-violet-darker {
+  background-image: var(--bg-gradient-blue-violet-darker);
+}
+
+.item--green-yellow {
+  background-image: var(--bg-gradient-green-yellow);
+}
+
+/***************************************************
+ADAPTIVE
+/***************************************************/
+@media screen and (max-width: 600px) {
+  .container {
+    padding: 32px 24px;
+  }
+}

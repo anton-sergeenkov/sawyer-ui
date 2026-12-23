@@ -1,0 +1,57 @@
+# Usage
+
+### Public
+
+```ts
+import { UiProfileCard } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiProfileCard from "../../new/UiProfileCard"
+```
+
+### Usage
+
+- Плашка автора для первого экрана сайта-портфолио: фото, имя, должность, стек и соцсети
+- На десктопе фото — колонка 300px слева на всю высоту плашки, при ширине до 930px — круг 200px над текстом
+- Имя — заголовок `h1`, должность — `h2`: плашка рассчитана на начало страницы
+- Отступы вокруг плашки задаёт приложение, например `UiLayoutSection`
+
+Пропсы:
+
+- `img` — `IStaticImageData` или `string`: импорт картинки или адрес. Нет — без фото
+- `title` — имя
+- `subtitle` — должность, градиентом; необязательна
+- `stack` — `IListCommon[]`: строки «› Frontend» с плашками `UiChips`; необязательен
+- `links` — `IUiSocialLinksList[]`: соцсети, `UiSocialLinks`; необязательны
+
+```tsx
+import { UiLayoutSection, UiProfileCard } from "sawyer-ui"
+import type { IListCommon, IUiSocialLinksList } from "sawyer-ui"
+
+import avatar from "./img/avatar.png"
+import coverTelegram from "./img/telegram.svg"
+
+const STACK: IListCommon[] = [
+  { title: "Frontend", items: ["React.js", "Vue.js", "Next.js"] },
+  { title: "Backend", items: ["Node.js"] },
+]
+
+const LINKS: IUiSocialLinksList[] = [
+  { img: coverTelegram, title: "Telegram", link: "https://t.me/..." },
+]
+
+const SectionStarter = () => (
+  <UiLayoutSection>
+    <UiProfileCard
+      img={avatar}
+      title="Anton Sergeenkov"
+      subtitle="Senior Frontend Developer"
+      stack={STACK}
+      links={LINKS}
+    />
+  </UiLayoutSection>
+)
+```

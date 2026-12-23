@@ -7,6 +7,7 @@ import { options as optionsUiLink } from "../../basic/UiLink"
 
 import coverImage from "../../../../resources/img/card.svg"
 
+// Описания разной длины: ссылки всё равно на одной линии внизу карточек
 const items = [
   {
     title: "Title",
@@ -16,6 +17,24 @@ const items = [
     links: [
       { name: "Instagram", link: "https://www.instagram.com/" },
       { name: "YouTube", link: "https://www.youtube.com/" },
+    ],
+  },
+  {
+    title: "Blog",
+    link: "https://www.youtube.com/",
+    img: coverImage,
+    description: "Short description",
+    links: [{ name: "Website", link: "https://www.youtube.com/" }],
+  },
+  {
+    title: "Articles",
+    link: "https://www.youtube.com/",
+    img: coverImage,
+    description:
+      "A longer description of the project that takes several lines in the card",
+    links: [
+      { name: "Telegram Channel", link: "https://telegram.org/" },
+      { name: "GitHub", link: "https://github.com/" },
     ],
   },
 ]
@@ -39,7 +58,7 @@ const meta: Meta<typeof UiLayoutCards> = {
   },
   args: {
     theme: "light",
-    themeLink: "dark-underlined",
+    themeLink: "dark-arrow",
     items,
     isOptions: true,
   },

@@ -11,6 +11,25 @@ THEME
   color: var(--color);
   background: linear-gradient(to bottom, var(--color) 50%, var(--color) 50%);
 }
+/* Тёмная, серая черта снизу и стрелка ↗; при наведении — акцентный цвет */
+.item--dark-arrow {
+  display: inline-flex;
+  gap: 4px;
+  color: var(--color-black-lighter);
+  border-bottom: 1px solid var(--color-gray-30);
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.item--dark-arrow:hover {
+  color: var(--color-violet-blue-light);
+  border-color: currentColor;
+}
+.item--dark-arrow:focus-visible {
+  outline: 2px solid var(--color-violet-blue-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
 /***************************************************
 ITEM
@@ -25,4 +44,15 @@ ITEM
   background-repeat: repeat-x;
   background-position: 0 100%;
   background-size: 0.5px 0.5px;
+}
+
+/***************************************************
+ICON
+/***************************************************/
+
+/* Стрелка темы dark-arrow: по центру строки (у .item выравнивание по верху) */
+.icon {
+  flex-shrink: 0;
+  align-self: center;
+  font-size: 14px;
 }

@@ -12,6 +12,7 @@
   --color-gray-35: #e0e0e0;
   --color-gray-50: #c2c2c2;
   --color-gray-60: #a3a3a3;
+  --color-gray-70: #8a8f99;
   --color-gray-80: #6c6c6c;
 
   --color-black-lighter: #2b2b2b;
@@ -22,6 +23,8 @@
   --color-green-light: #e0efc1;
 
   --color-violet-blue: #3a3ae7;
+  --color-violet-blue-light: #6673ff;
+  --color-violet-blue-lighter: #eef0ff;
   --color-blue: #0a9ed8;
   --color-blue-darker: #116bba;
   --color-blue-gray: #def2fa;
@@ -37,19 +40,26 @@
   --spacing-small: 6px;
   --spacing-blocks: 25px;
   --spacing-section: 40px;
+  /* Боковой отступ страницы: 25px на телефоне, от 960px — 48px */
+  --spacing-page: clamp(25px, 5vw, 48px);
 
   --border-radius-chip: 16px;
   --border-radius-button: 20px;
   --border-radius-logo: 10px;
+  --border-radius-card: 16px;
+  --border-radius-panel: 24px;
   --border-radius: 8px;
 
   --height-header: 70px;
-  --height-footer: 70px;
+  --height-footer: 80px;
 
   --box-shadow-flat: 0 2px 4px rgba(6, 4, 4, 0.075);
-  --box-shadow: 0 16px 24px 2px rgba(33, 37, 41, 0.02),
+  --box-shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --box-shadow:
+    0 16px 24px 2px rgba(33, 37, 41, 0.02),
     0 6px 30px 5px rgba(33, 37, 41, 0.04), 0 8px 10px -5px rgba(33, 37, 41, 0.1);
   --box-shadow-bottom-blue: 0 6px 10px 0 #d5e7f1;
+  --box-shadow-raised: 0 12px 32px rgba(40, 56, 120, 0.1);
 
   --bg-gradient-blue-violet: linear-gradient(#e0f2fb, #eae3f6);
   --bg-gradient-blue-blue-violet: linear-gradient(

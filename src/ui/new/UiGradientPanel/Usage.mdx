@@ -1,0 +1,46 @@
+# Usage
+
+### Public
+
+```ts
+import { UiGradientPanel } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiGradientPanel from "../../new/UiGradientPanel"
+```
+
+### Usage
+
+- Обёртка с градиентным фоном: скругление 24px, внутренние отступы 56px, при ширине экрана до 600px — 32px сверху и снизу, 24px по бокам
+- Градиент выбирается темой. Тема может добавлять декоративные слои: у `blue-violet` это мягкое фиолетовое пятно в правом нижнем углу. Слои рисуются под содержимым и обрезаются по краям панели
+- Раскладку содержимого (колонки, выравнивание) панель не задаёт — это делает приложение через `className` или своей разметкой внутри
+
+Пропсы:
+
+- `children` — содержимое
+- `theme` — градиент фона:
+  - `blue-violet` (по умолчанию) — голубой в фиолетовый, с фиолетовым пятном в углу
+  - `blue-violet-darker` — тот же переход, насыщеннее, без пятна
+  - `green-yellow` — жёлто-зелёный в бирюзовый по диагонали, без пятна
+- `className` — дополнительный класс, например для раскладки содержимого
+
+Пример целиком — история `Contact`: секция Contact, которая была на главной портфолио (UiSectionTitle и две кнопки внутри панели)
+
+Чтобы добавить градиент: значение в `options.theme` и `TTheme` в `UiGradientPanel.tsx` и класс `.item--название` в `styles.module.css`
+
+```tsx
+import { UiGradientPanel } from "sawyer-ui"
+
+import styles from "./Contact.module.css"
+
+// .panel { display: flex; justify-content: space-between; gap: 32px; }
+const Contact = () => (
+  <UiGradientPanel className={styles.panel} theme="blue-violet">
+    <h2>Let's get in touch</h2>
+    <a href="https://t.me/">Message on Telegram</a>
+  </UiGradientPanel>
+)
+```
