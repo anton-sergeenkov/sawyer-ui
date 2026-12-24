@@ -1,7 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Code } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiAvatar from "./UiAvatar"
 
@@ -28,10 +26,7 @@ const meta: Meta<typeof UiAvatar> = {
   decorators: [
     // Ширину фото задаёт обёртка; отступы — под кольцо и плашку, выступающие за фото
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#f3f7fd", padding: "40px 60px" }}
-      >
+      <div style={{ backgroundColor: "#f3f7fd", padding: "40px 60px" }}>
         <div style={{ width: "330px" }}>
           <Story />
         </div>

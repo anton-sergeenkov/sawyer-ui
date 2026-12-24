@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   GithubLogo,
   Globe,
@@ -6,8 +6,6 @@ import {
   LinkedinLogo,
   TelegramLogo,
 } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiQrCode from "./UiQrCode"
 import QrDownload from "./story-component"
@@ -46,10 +44,7 @@ const meta: Meta<typeof UiQrCode> = {
   decorators: [
     // Белое поле вокруг кода нужно камере
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#fff", padding: "32px" }}
-      >
+      <div style={{ backgroundColor: "#fff", padding: "32px" }}>
         <div style={{ maxWidth: "240px" }}>
           <Story />
         </div>

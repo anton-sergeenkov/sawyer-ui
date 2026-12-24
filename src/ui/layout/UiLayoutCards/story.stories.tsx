@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
-import { roboto } from "../../../fonts"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiLayoutCards, { options } from "./UiLayoutCards"
 import { options as optionsUiLink } from "../../basic/UiLink"
@@ -64,10 +62,7 @@ const meta: Meta<typeof UiLayoutCards> = {
   },
   decorators: [
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#f5f8f7", padding: "10px" }}
-      >
+      <div style={{ backgroundColor: "#f5f8f7", padding: "10px" }}>
         <Story />
       </div>
     ),

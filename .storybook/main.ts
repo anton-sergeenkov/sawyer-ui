@@ -1,5 +1,4 @@
-import type { StorybookConfig } from "@storybook/nextjs-vite"
-import { mergeConfig } from "vite"
+import type { StorybookConfig } from "@storybook/react-vite"
 
 const config: StorybookConfig = {
   stories: [
@@ -10,10 +9,6 @@ const config: StorybookConfig = {
     "../docs/**/*.mdx",
   ],
   addons: ["@storybook/addon-a11y", "@storybook/addon-docs"],
-  framework: "@storybook/nextjs-vite",
-  // Картинки историй не инлайнятся в data:-URL: компоненты подставляют src
-  // в url() без кавычек, а data:-URL SVG содержит кавычки и ломает стиль
-  viteFinal: (config) =>
-    mergeConfig(config, { build: { assetsInlineLimit: 0 } }),
+  framework: "@storybook/react-vite",
 }
 export default config

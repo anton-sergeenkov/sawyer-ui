@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
-import { roboto } from "../../../fonts"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiMenuItemRoutes from "./UiMenuItemRoutes"
 import { options } from "../UiMenuNavButton/UiMenuNavButton"
@@ -30,10 +28,7 @@ const meta: Meta<typeof UiMenuItemRoutes> = {
   },
   decorators: [
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#fff", padding: "10px", width: "200px" }}
-      >
+      <div style={{ backgroundColor: "#fff", padding: "10px", width: "200px" }}>
         <Story />
       </div>
     ),
@@ -48,13 +43,9 @@ export const Basic: Story = {
   args: {},
 }
 
-// Активный пункт: текущий путь (мок next/navigation) совпадает с item.path
+// Активный пункт: текущий путь (parameters.pathname) совпадает с item.path
 export const Active: Story = {
   parameters: {
-    nextjs: {
-      navigation: {
-        pathname: items.path,
-      },
-    },
+    pathname: items.path,
   },
 }

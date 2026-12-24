@@ -2,23 +2,20 @@
 
 ## Common
 
-Шрифт, стили пакета и провайдер подключаются один раз, в корневом layout приложения:
+Стили пакета и провайдер подключаются один раз, в корне приложения:
 
 ```ts
 import { UiProvider } from "sawyer-ui"
-import { roboto } from "sawyer-ui/fonts"
 import "sawyer-ui/styles.css"
 ```
 
 ```
-<html lang="en" className={roboto.className}>
-  <body>
-    <UiProvider>{children}</UiProvider>
-  </body>
-</html>
+<UiProvider linkComponent={Link} pathname={pathname}>{children}</UiProvider>
 ```
 
 - `UiProvider` — провайдер Mantine с темой sawyer-ui, без него компоненты не работают
+- `linkComponent` — ссылка роутера приложения (например, `Link` из next/link), принимает те же пропсы, что и `a`. Нет — обычный `a`
+- `pathname` — текущий путь, по нему выделяется активный пункт меню
 - В Storybook истории оборачиваются в `UiProvider` декоратором в `.storybook/preview.tsx`
 
 ## Components
@@ -30,28 +27,10 @@ import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 
 ## Fonts
 
-Шрифты Roboto и Nunito Sans (next/font) — отдельная точка входа `sawyer-ui/fonts` без "use client",
-поэтому их можно импортировать и в серверных компонентах (app/layout.tsx)
+Шрифт в пакет не входит, его подключает приложение: в Next.js — через next/font, в Vite — например, через @fontsource/roboto
 
-- `roboto` — Roboto 300, 400, 500, 700; `nunitoSans` — Nunito Sans 300, 400, 600, 700, 800.
-  Подключаются на `<html>`: класс задаёт только font-family, насыщенность — из CSS
-- `robotoThin`, `robotoLight`, `robotoRegular` — одна насыщенность (100, 300, 400):
-  класс задаёт и font-family, и font-weight
-- Компоненты пакета шрифт не задают: семейство наследуется от класса на `<html>`,
-  насыщенность задают стили компонентов
-- Шрифты не предзагружаются (preload: false): файл скачивается, только когда
-  текст набран этим шрифтом
-
-```ts
-// Public
-import { roboto, nunitoSans, robotoThin, robotoLight, robotoRegular } from "sawyer-ui/fonts"
-// Internal (истории Storybook)
-import { roboto } from "../../../fonts"
-```
-
-```
-<span className={robotoThin.className}>Text</span>
-```
+- Семейство задаётся на `<html>`, компоненты его наследуют. Насыщенность (300, 400, 500, 700) задают стили компонентов
+- В Storybook Roboto подключён в `.storybook/fonts.css`, в историях его импортировать не нужно
 
 ---
 

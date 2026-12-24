@@ -1,0 +1,13 @@
+/*
+  Roboto для Storybook. В пакет не входит: приложение подключает шрифт само
+*/
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+/* .docs-story — истории на странице Docs: у неё самой другой шрифт */
+html,
+.docs-story {
+  font-family: "Roboto", sans-serif;
+}

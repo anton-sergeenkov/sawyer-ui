@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
-import { roboto } from "../../../fonts"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiMenuItemHash from "./UiMenuItemHash"
 import { options } from "../UiMenuNavButton/UiMenuNavButton"
@@ -24,10 +22,7 @@ const meta: Meta<typeof UiMenuItemHash> = {
   },
   decorators: [
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#fff", padding: "10px" }}
-      >
+      <div style={{ backgroundColor: "#fff", padding: "10px" }}>
         <div style={{ width: "200px" }}>
           <Story />
         </div>

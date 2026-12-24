@@ -1,7 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { DownloadSimple, QrCode, Stack, User } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiMenuDropdown, { options } from "./UiMenuDropdown"
 import type { IUiMenuDropdownItem } from "./UiMenuDropdown"
@@ -53,7 +51,6 @@ const meta: Meta<typeof UiMenuDropdown> = {
     // Светлая кнопка — на тёмном фоне, тёмная — на белом
     (Story, context) => (
       <div
-        className={roboto.className}
         style={{
           backgroundColor: context.args.theme === "light" ? "#0b0d22" : "#fff",
           padding: "20px",
@@ -132,7 +129,7 @@ export const BlueOutline: Story = {
   },
 }
 
-// Меню страниц сайта: текущий путь (мок next/navigation) выделен цветом
+// Меню страниц сайта: текущий путь (parameters.pathname) выделен цветом
 export const Routes: Story = {
   args: {
     title: "Menu",
@@ -146,7 +143,7 @@ export const Routes: Story = {
     ],
   },
   parameters: {
-    nextjs: { navigation: { pathname: "/stack/" } },
+    pathname: "/stack/",
   },
 }
 
@@ -164,7 +161,7 @@ export const RoutesWithIcons: Story = {
     ],
   },
   parameters: {
-    nextjs: { navigation: { pathname: "/stack/" } },
+    pathname: "/stack/",
   },
 }
 

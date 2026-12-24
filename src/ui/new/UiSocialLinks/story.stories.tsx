@@ -1,12 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   GithubLogo,
   InstagramLogo,
   LinkedinLogo,
   TelegramLogo,
 } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiSocialLinks, { options } from "./UiSocialLinks"
 
@@ -54,7 +52,6 @@ const meta: Meta<typeof UiSocialLinks> = {
     // Тема light — на тёмном фоне
     (Story, context) => (
       <div
-        className={roboto.className}
         style={{
           backgroundColor: context.args.theme === "light" ? "#0b0d22" : "#fff",
           padding: "10px",

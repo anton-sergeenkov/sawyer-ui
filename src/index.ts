@@ -73,6 +73,7 @@ export type {
   IUiMenuDropdownItem,
   TUiMenuDropdownItemEndIcon,
 } from "./ui/new/UiMenuDropdown"
+export type { TUiLinkComponent } from "./provider/UiProvider"
 export type {
   IStaticImageData,
   IMenuItem,

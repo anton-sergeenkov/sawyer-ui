@@ -1,7 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Lightning, Target, UsersThree, Wrench } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiListCards from "./UiListCards"
 
@@ -53,10 +51,7 @@ const meta: Meta<typeof UiListCards> = {
   },
   decorators: [
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#fff", padding: "20px" }}
-      >
+      <div style={{ backgroundColor: "#fff", padding: "20px" }}>
         <Story />
       </div>
     ),

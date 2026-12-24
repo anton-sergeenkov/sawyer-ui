@@ -19,8 +19,8 @@ npm install sawyer-ui@latest --prefer-online # принудительная пр
 
 ```bash
 npm i             # установка зависимостей
-npm run storybook # Storybook для Next.js (@storybook/nextjs-vite) на http://localhost:6006
-npm run build     # сборка пакета в dist: index.js, fonts.js, styles.css и типы
+npm run storybook # Storybook (@storybook/react-vite) на http://localhost:6006
+npm run build     # сборка пакета в dist: index.js, styles.css и типы
 npm run lint      # ESLint
 npm run deploy    # сборка Storybook и публикация на GitHub Pages
 ```
@@ -45,30 +45,24 @@ npm run deploy    # сборка Storybook и публикация на GitHub P
 
 ### Подключение
 
-Шрифт, стили пакета (CSS-переменные, базовые глобальные стили, стили Mantine и компонентов) и провайдер `UiProvider` подключаются один раз — в корневом layout приложения:
+Пакет — обычная React-библиотека: работает в Next.js, Vite и других сборщиках. Стили пакета (CSS-переменные, базовые глобальные стили, стили Mantine и компонентов) и провайдер `UiProvider` подключаются один раз — в корне приложения:
 
 ```tsx
-// app/layout.tsx (Next.js, App Router)
 import { UiProvider } from "sawyer-ui"
-import { roboto } from "sawyer-ui/fonts"
 import "sawyer-ui/styles.css"
 
-const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <html lang="en" className={roboto.className}>
-    <body>
-      <UiProvider>{children}</UiProvider>
-    </body>
-  </html>
+const App = () => (
+  <UiProvider>
+    <Page />
+  </UiProvider>
 )
-
-export default RootLayout
 ```
 
 `UiProvider` — провайдер Mantine (`MantineProvider`) с темой sawyer-ui: без него компоненты пакета не работают.
 
 Стили Mantine лежат в `@layer mantine`, поэтому любые стили приложения без слоя переопределяют их независимо от порядка подключения. Глобальный сброс Mantine (`baseline.css`, стили `body`) в пакет не входит — базовые стили задаёт sawyer-ui.
 
-Чтобы `className`, переданный компоненту со страницы, переопределял стили пакета, CSS должен подключаться в порядке импорта. По умолчанию Next.js объединяет CSS-файлы и может поставить стили пакета из layout после стилей страницы, поэтому в `next.config.js` включается строгий порядок:
+Чтобы `className`, переданный компоненту со страницы, переопределял стили пакета, CSS должен подключаться в порядке импорта. В Next.js это нужно включить: по умолчанию он объединяет CSS-файлы и может поставить стили пакета из layout после стилей страницы, поэтому в `next.config.js` задаётся строгий порядок:
 
 ```js
 // next.config.js
@@ -90,32 +84,34 @@ import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 
 ### Шрифты
 
-Шрифты Roboto и Nunito Sans (latin и cyrillic) подключаются через `next/font/google` и экспортируются из отдельной точки входа `sawyer-ui/fonts`:
+Шрифт в пакет не входит, его подключает приложение. Компоненты задают только насыщенность: 300, 400, 500 и 700, а семейство наследуют от `<html>`. Поэтому один и тот же компонент набирается любым шрифтом приложения.
 
-| Экспорт         | Шрифт       | Насыщенности            | Что задаёт класс              |
-| --------------- | ----------- | ----------------------- | ----------------------------- |
-| `roboto`        | Roboto      | 300, 400, 500, 700      | `font-family`                 |
-| `robotoThin`    | Roboto      | 100                     | `font-family` и `font-weight` |
-| `robotoLight`   | Roboto      | 300                     | `font-family` и `font-weight` |
-| `robotoRegular` | Roboto      | 400                     | `font-family` и `font-weight` |
-| `nunitoSans`    | Nunito Sans | 300, 400, 600, 700, 800 | `font-family`                 |
-
-Семейство с несколькими насыщенностями (`roboto`, `nunitoSans`) подключается на `<html>`: класс задаёт только `font-family`, а насыщенность берётся из CSS, и `font-weight: 500` или `700` рисуется настоящим начертанием. Шрифты с одной насыщенностью (`robotoThin`, `robotoLight`, `robotoRegular`) — для точечного применения: их класс задаёт и семейство, и `font-weight`.
-
-Компоненты пакета шрифт не задают: семейство наследуется от класса на `<html>`, а насыщенность (300, 400, 700…) задают стили компонентов. Поэтому один и тот же компонент набирается Roboto или Nunito Sans — в зависимости от класса на `<html>`.
-
-Шрифты не предзагружаются (`preload: false`): `next/font` предзагружает все объявленные в `sawyer-ui/fonts` шрифты, как только приложение импортирует оттуда хотя бы один, и сайт на Nunito Sans скачивал бы ещё и все файлы Roboto. Без предзагрузки браузер скачивает только файлы, которыми набран текст.
-
-```ts
-import { roboto, nunitoSans, robotoThin } from "sawyer-ui/fonts"
-```
+Next.js, через `next/font`:
 
 ```tsx
-<html lang="en" className={roboto.className}> // или nunitoSans.className
-<span className={robotoThin.className}>Text</span>
+// app/layout.tsx
+import { Roboto } from "next/font/google"
+
+const roboto = Roboto({
+  weight: ["300", "400", "500", "700"],
+  subsets: ["latin", "cyrillic"],
+})
+
+// <html lang="en" className={roboto.className}>
 ```
 
-`sawyer-ui/fonts` собран без `"use client"`, поэтому шрифты можно использовать и в серверных компонентах, например в `app/layout.tsx`.
+Vite и другие сборщики, через `@fontsource/roboto`:
+
+```css
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+html {
+  font-family: "Roboto", sans-serif;
+}
+```
 
 ### Иконки
 
@@ -133,7 +129,37 @@ import { ArrowCircleDown } from "@phosphor-icons/react"
 
 ### Навигация
 
-`UiMenuItemRoutes` и `UiMenuDropdown` с `type="routes"` используют `Link` из `next/link` и `usePathname()` из `next/navigation`: переход по пунктам меню идёт без перезагрузки страницы, активный пункт подсвечивается по текущему пути.
+`UiMenuItemRoutes`, `UiMenuDropdown` с `type="routes"` и ссылка в `UiSectionTitle` ведут на страницы сайта. Роутер приложения передаётся в `UiProvider`:
+
+- `linkComponent` — компонент ссылки, принимает те же пропсы, что и `<a>`. Нет — обычный `<a>`, переход с перезагрузкой страницы
+- `pathname` — текущий путь: по нему выделяется активный пункт меню. Нет — активного пункта нет
+
+В Next.js это клиентский компонент, в который оборачивается содержимое `app/layout.tsx`:
+
+```tsx
+// components/Providers.tsx
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { UiProvider } from "sawyer-ui"
+
+const Providers: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <UiProvider linkComponent={Link} pathname={usePathname()}>
+    {children}
+  </UiProvider>
+)
+
+export default Providers
+```
+
+У `Link` из React Router адрес передаётся в `to`, а не в `href`, поэтому ему нужна обёртка:
+
+```tsx
+const RouterLink = ({ href, ...props }: React.ComponentProps<"a">) => (
+  <Link to={href ?? "/"} {...props} />
+)
+```
 
 ```tsx
 <UiMenuItemRoutes

@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
-import { roboto } from "../../../fonts"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiProfile, { options } from "./UiProfile"
 
@@ -29,7 +27,6 @@ const meta: Meta<typeof UiProfile> = {
     // Тема light — на тёмном фоне
     (Story, context) => (
       <div
-        className={roboto.className}
         style={{
           backgroundColor: context.args.theme === "light" ? "#0b0d22" : "#fff",
           padding: "20px",

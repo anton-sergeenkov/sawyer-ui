@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
-import { roboto } from "../../../fonts"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiHeaderSection, { options } from "./UiHeaderSection"
 
@@ -22,7 +20,6 @@ const meta: Meta<typeof UiHeaderSection> = {
   decorators: [
     (Story) => (
       <div
-        className={roboto.className}
         style={{
           backgroundColor: "#f5f8f7",
           // padding: "10px",

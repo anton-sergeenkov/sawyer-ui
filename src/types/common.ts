@@ -1,4 +1,5 @@
-// import image from "./image.svg"
+// Импорт картинки в Next.js — объект: import image from "./image.svg".
+// В Vite и других сборщиках это строка, поэтому компоненты принимают и её
 export interface IStaticImageData {
   src: string
   height: number

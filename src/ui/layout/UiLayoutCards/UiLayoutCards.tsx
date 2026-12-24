@@ -25,7 +25,7 @@ interface IUiLayoutCardsItemsLinks {
 export interface IUiLayoutCardsItems {
   title: string
   link: string
-  img: IStaticImageData
+  img: IStaticImageData | string
   description: string
   links: IUiLayoutCardsItemsLinks[]
 }
@@ -66,7 +66,9 @@ const UiLayoutCards: React.FC<IProps> = (props) => {
             {/* alt — название: у ссылки-логотипа нет другого текста */}
             <img
               className={styles.logoImg}
-              src={element.img.src}
+              src={
+                typeof element.img === "string" ? element.img : element.img.src
+              }
               alt={element.title}
             />
           </a>

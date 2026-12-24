@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
-import { roboto } from "../../../fonts"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiBadge from "./UiBadge"
 
@@ -20,10 +18,7 @@ const meta: Meta<typeof UiBadge> = {
   decorators: [
     // Белый бейдж — на светлом фоне, как на первом экране портфолио
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#f3f7fd", padding: "20px" }}
-      >
+      <div style={{ backgroundColor: "#f3f7fd", padding: "20px" }}>
         <Story />
       </div>
     ),

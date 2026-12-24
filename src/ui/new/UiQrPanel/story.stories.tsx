@@ -1,12 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   GithubLogo,
   InstagramLogo,
   LinkedinLogo,
   TelegramLogo,
 } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiQrPanel from "./UiQrPanel"
 import type { IUiQrPanelItem } from "./UiQrPanel"
@@ -58,7 +56,6 @@ const meta: Meta<typeof UiQrPanel> = {
   decorators: [
     (Story) => (
       <div
-        className={roboto.className}
         style={{ maxWidth: "1150px", backgroundColor: "#fff", padding: "20px" }}
       >
         <Story />

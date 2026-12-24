@@ -1,7 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { EnvelopeSimple, TelegramLogo } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiGradientPanel, { options } from "./UiGradientPanel"
 import UiLinkButton from "../UiLinkButton"
@@ -38,10 +36,7 @@ const meta: Meta<typeof UiGradientPanel> = {
   },
   decorators: [
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#fff", padding: "20px" }}
-      >
+      <div style={{ backgroundColor: "#fff", padding: "20px" }}>
         <Story />
       </div>
     ),

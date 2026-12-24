@@ -1,9 +1,9 @@
 import cn from "classnames"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { Menu } from "@mantine/core"
 import { CaretDown } from "@phosphor-icons/react"
 
+import { useNavigation } from "../../../provider/UiProvider"
+import type { TUiLinkComponent } from "../../../provider/UiProvider"
 import {
   PILL_DEFAULTS,
   getPillClassName,
@@ -73,7 +73,7 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
     position = "bottom-start",
   } = props
 
-  const pathname = usePathname()
+  const { linkComponent, pathname } = useNavigation()
 
   return (
     // Выпадающее меню Mantine: закрывается по клику на пункт, клику мимо и Esc,
@@ -108,12 +108,12 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
             </span>
           ) : undefined
 
-          // Страница сайта: переход без перезагрузки, текущая выделена цветом
+          // Страница сайта: ссылка роутера приложения, текущая выделена цветом
           if (type === "routes" && !isDisabled) {
             return (
-              <Menu.Item
+              <Menu.Item<TUiLinkComponent>
                 key={index}
-                component={Link}
+                component={linkComponent}
                 href={element.path}
                 aria-current={pathname === element.path ? "page" : undefined}
                 leftSection={element.startIcon}

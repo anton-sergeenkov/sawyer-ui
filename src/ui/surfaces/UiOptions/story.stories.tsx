@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
-import { roboto } from "../../../fonts"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiOptions from "./UiOptions"
 
@@ -19,7 +17,6 @@ const meta: Meta<typeof UiOptions> = {
   decorators: [
     (Story) => (
       <div
-        className={roboto.className}
         style={{
           backgroundColor: "#fff",
           padding: "10px",

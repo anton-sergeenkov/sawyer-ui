@@ -1,8 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { fn } from "storybook/test"
 import { ArrowCircleDown } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiButton, { options } from "./UiButton"
 
@@ -46,10 +44,7 @@ const meta: Meta<typeof UiButton> = {
   },
   decorators: [
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#fff", padding: "10px" }}
-      >
+      <div style={{ backgroundColor: "#fff", padding: "10px" }}>
         <Story />
       </div>
     ),

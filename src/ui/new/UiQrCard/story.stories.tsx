@@ -1,12 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   GithubLogo,
   InstagramLogo,
   LinkedinLogo,
   TelegramLogo,
 } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiQrCard from "./UiQrCard"
 
@@ -64,10 +62,7 @@ const meta: Meta<typeof UiQrCard> = {
   },
   decorators: [
     (Story, context) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#fff", padding: "20px" }}
-      >
+      <div style={{ backgroundColor: "#fff", padding: "20px" }}>
         {/* Ширину карточке задаёт родитель, здесь — как в ряду из четырёх */}
         <div style={{ maxWidth: context.name === "Grid" ? undefined : 272 }}>
           <Story />

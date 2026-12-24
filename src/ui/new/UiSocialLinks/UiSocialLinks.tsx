@@ -17,7 +17,7 @@ type TTheme = "basic" | "light"
 // перекрашивается через currentColor, например <GithubLogo weight="fill" />).
 // Если заданы оба, тема basic показывает img, тема light — icon
 export interface IUiSocialLinksList {
-  img?: IStaticImageData
+  img?: IStaticImageData | string
   icon?: React.ReactNode
   title: string
   link: string
@@ -38,6 +38,8 @@ const UiSocialLinks: React.FC<IProps> = (props) => {
     <div className={cn(styles.container, stylesTheme, className)}>
       {list.map((element, index) => {
         const isIcon = !!element.icon && (theme === "light" || !element.img)
+        const src =
+          typeof element.img === "string" ? element.img : element.img?.src
 
         return (
           <a
@@ -49,9 +51,8 @@ const UiSocialLinks: React.FC<IProps> = (props) => {
             rel="noreferrer"
             className={cn(styles.link, isIcon && styles.linkIcon)}
             style={
-              element.img && !isIcon
-                ? { backgroundImage: `url(${element.img.src})` }
-                : undefined
+              // Кавычки нужны для data:-адресов: Vite встраивает так маленькие SVG
+              src && !isIcon ? { backgroundImage: `url("${src}")` } : undefined
             }
           >
             {isIcon && element.icon}

@@ -1,7 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { GithubLogo, TelegramLogo } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiLinkButton, { options } from "./UiLinkButton"
 
@@ -37,7 +35,6 @@ const meta: Meta<typeof UiLinkButton> = {
     // Светлая кнопка — на тёмном фоне, тёмная — на белом
     (Story, context) => (
       <div
-        className={roboto.className}
         style={{
           backgroundColor: context.args.theme === "light" ? "#0b0d22" : "#fff",
           padding: "20px",

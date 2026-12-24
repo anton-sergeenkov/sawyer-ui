@@ -7,10 +7,10 @@
 📂 Parent Folder
   📂 @bash
   📑 sawyer-ui
-  📑 Проект на Next.js
+  📑 Проект, например на Next.js
 ```
 
-- Проект на Next.js подключает Ui-Kit как npm-пакет `sawyer-ui` и не зависит от расположения папки `sawyer-ui`
+- Проект подключает Ui-Kit как npm-пакет `sawyer-ui` и не зависит от расположения папки `sawyer-ui`
 - Во время разработки Ui-Kit пакет можно подключить в проект из соседней папки, без публикации в npm — см. Local Package
 
 ## 2. Проект `sawyer-ui`
@@ -27,8 +27,8 @@ npm i
 
 **Команды**
 ```bash
-npm run storybook   # Storybook для Next.js (@storybook/nextjs-vite) на http://localhost:6006
-npm run build       # сборка npm-пакета в dist: index.js, fonts.js, styles.css и типы
+npm run storybook   # Storybook (@storybook/react-vite) на http://localhost:6006
+npm run build       # сборка npm-пакета в dist: index.js, styles.css и типы
 npm run build:watch # пересборка dist при изменениях в src — для локального подключения в проект (Local Package)
 npm run lint        # ESLint
 npm run deploy      # сборка Storybook и публикация на GitHub Pages
@@ -37,5 +37,5 @@ npm run deploy      # сборка Storybook и публикация на GitHub
 ## 3. Публикация npm-пакета
 1. Увеличить `version` в `package.json`
 2. Выполнить `npm publish` — перед публикацией автоматически запустится `npm run build`
-3. В проекте на Next.js обновить пакет: `npm i sawyer-ui@latest --prefer-online`.
+3. В проекте обновить пакет: `npm i sawyer-ui@latest --prefer-online`.
    Без флага npm может взять сведения о пакете из своего кэша и поставить предыдущую версию

@@ -4,9 +4,8 @@
     "target": "es2023",
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
-    // Типы Next.js, как в next-env.d.ts: CSS-модули и импорт картинок
-    // (в Storybook для Next.js импорт картинки — объект StaticImageData)
-    "types": ["next", "next/image-types/global"],
+    // Типы Vite: CSS-модули и импорт картинок (строка с адресом)
+    "types": ["vite/client"],
     "skipLibCheck": true,
 
     /* Bundler mode */
@@ -21,9 +20,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true,
-    // Next.js не объявляет типы для import "*.css" (глобальные стили)
-    "noUncheckedSideEffectImports": false
+    "noFallthroughCasesInSwitch": true
   },
   // Вместе с исходниками проверяются и конфиги Storybook
   "include": ["src", ".storybook"]

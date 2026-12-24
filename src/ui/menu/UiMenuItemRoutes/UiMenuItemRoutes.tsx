@@ -1,6 +1,5 @@
 // import cn from "classnames"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { useNavigation } from "../../../provider/UiProvider"
 import UiMenuNavButton from "../UiMenuNavButton"
 import type { TTheme as TThemeMenuButton } from "../UiMenuNavButton"
 import type { IMenuItem } from "../../../types/common"
@@ -17,7 +16,7 @@ interface IProps {
 const UiMenuItemRoutes: React.FC<IProps> = (props) => {
   const { theme, item, isAccent = false, isTextLeft = false } = props
 
-  const pathname = usePathname()
+  const { linkComponent: Link, pathname } = useNavigation()
 
   return (
     <Link href={item.path}>

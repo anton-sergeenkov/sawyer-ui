@@ -1,37 +1,33 @@
-import type { Preview } from "@storybook/nextjs-vite"
+import type { Preview } from "@storybook/react-vite"
 
 import UiProvider from "../src/provider/UiProvider"
-import { roboto } from "../src/fonts"
+import StoryLink from "./StoryLink"
 
 // Глобальные стили, стили Mantine и токены ui-kit. В приложении они подключаются
 // одной строкой: import "sawyer-ui/styles.css"
 import "../src/styles/mantine.css"
 import "../src/styles/tokens.css"
 import "../src/styles/globals.css"
-
-// Шрифт — на <html>, как в приложении (roboto.className в app/layout.tsx).
-// Семейство со всеми насыщенностями: font-weight 500 и 700 рисуются настоящими начертаниями.
-// Его наследует и содержимое порталов: выпадающие меню, модальные окна
-document.documentElement.classList.add(roboto.className)
+// Шрифт — на <html>, как в приложении. Его наследует и содержимое порталов:
+// выпадающие меню, модальные окна
+import "./fonts.css"
 
 const preview: Preview = {
   // Компоненты построены на Mantine: каждая история — внутри провайдера,
-  // как приложение внутри UiProvider в app/layout.tsx
+  // как приложение внутри UiProvider. Текущий путь для активного пункта меню
+  // задаётся параметром истории: parameters: { pathname: "/contacts" }
   decorators: [
-    (Story) => (
-      <UiProvider>
+    (Story, context) => (
+      <UiProvider
+        linkComponent={StoryLink}
+        pathname={context.parameters.pathname}
+      >
         <Story />
       </UiProvider>
     ),
   ],
 
   parameters: {
-    // Next.js App Router: next/navigation (usePathname) и next/link работают
-    // в историях через моки Storybook
-    nextjs: {
-      appDirectory: true,
-    },
-
     controls: {
       matchers: {
         color: /(background|color)$/i,

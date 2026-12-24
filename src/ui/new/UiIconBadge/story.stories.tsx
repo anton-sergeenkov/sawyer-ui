@@ -1,7 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Code } from "@phosphor-icons/react"
-
-import { roboto } from "../../../fonts"
 
 import UiIconBadge from "./UiIconBadge"
 
@@ -21,10 +19,7 @@ const meta: Meta<typeof UiIconBadge> = {
   decorators: [
     // Белая плашка с тенью — на светлом фоне, как на первом экране портфолио
     (Story) => (
-      <div
-        className={roboto.className}
-        style={{ backgroundColor: "#f3f7fd", padding: "20px 20px 40px" }}
-      >
+      <div style={{ backgroundColor: "#f3f7fd", padding: "20px 20px 40px" }}>
         <Story />
       </div>
     ),

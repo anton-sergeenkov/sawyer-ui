@@ -43,12 +43,12 @@ npm run ui:npm
 
 - `ui:local` — это `npm i --no-save ../sawyer-ui`: `node_modules/sawyer-ui` становится ссылкой на папку `sawyer-ui`.
   `package.json` и `package-lock.json` приложения не меняются
-- Через ссылку приложение берёт то же, что из npm-пакета: `dist/index.js`, `dist/fonts.js`, `dist/styles.css` и типы
+- Через ссылку приложение берёт то же, что из npm-пакета: `dist/index.js`, `dist/styles.css` и типы
 - `build:watch` — это `vite build --watch`: пересобирает `dist` при изменениях в `src`.
   Плагин в `vite.config.ts` параллельно запускает `tsc --watch` для типов и не очищает `dist` при каждой пересборке — иначе пропадали бы типы
 - `next.config.js` приложения проверяет, ссылка ли `node_modules/sawyer-ui`, и тогда включает слежение за ней:
   по умолчанию Next.js считает `node_modules` неизменяемыми и не замечает пересборку `dist`
-- Mantine и Phosphor берутся из `sawyer-ui/node_modules` — в sawyer-ui должен быть выполнен `npm i`. React и Next.js — из приложения
+- Mantine и Phosphor берутся из `sawyer-ui/node_modules` — в sawyer-ui должен быть выполнен `npm i`. React — из приложения
 
 ## Важно
 

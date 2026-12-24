@@ -1,6 +1,7 @@
 import cn from "classnames"
-import Link from "next/link"
 import { ArrowRight } from "@phosphor-icons/react"
+
+import { useNavigation } from "../../../provider/UiProvider"
 
 import styles from "./styles.module.css"
 
@@ -22,6 +23,8 @@ interface IProps {
 // Заголовок секции: надзаголовок, заголовок, описание и необязательная ссылка
 const UiSectionTitle: React.FC<IProps> = (props) => {
   const { eyebrow, title, description, action, className } = props
+
+  const { linkComponent: Link } = useNavigation()
 
   return (
     <div className={cn(styles.container, className)}>
