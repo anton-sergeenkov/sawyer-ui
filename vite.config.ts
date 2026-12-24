@@ -7,7 +7,7 @@ import { defineConfig, type Plugin } from "vite"
 import react from "@vitejs/plugin-react"
 
 // Режим npm run build:watch — пакет подключён в приложение локально
-// (docs/docs/4. Local Package.mdx), dist пересобирается при изменениях в src:
+// (docs/docs/Local Package.mdx), dist пересобирается при изменениях в src:
 // - dist очищается один раз при запуске, а не при каждой пересборке: иначе вместе
 //   с JS удалялись бы типы, а приложение на мгновение теряло бы файлы пакета
 // - типы (.d.ts) обновляет параллельный tsc --watch: Vite их не генерирует

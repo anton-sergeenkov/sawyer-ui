@@ -33,7 +33,7 @@ npm run dev
 ## Выключить — вернуть пакет из npm
 
 ```bash
-npm run ui:npm
+npm i
 ```
 
 - Ставит версию sawyer-ui из `package-lock.json` приложения
@@ -66,11 +66,10 @@ npm run ui:npm
 
 Приложение должно лежать рядом с sawyer-ui и собираться webpack (`next dev --webpack`, `next build --webpack`).
 
-**1. Скрипты в `package.json` приложения**
+**1. Скрипт в `package.json` приложения**
 
 ```json
-"ui:local": "npm i --no-save ../sawyer-ui",
-"ui:npm": "npm i"
+"ui:local": "npm i --no-save ../sawyer-ui"
 ```
 
 **2. Слежение за ссылкой в `next.config.js`**

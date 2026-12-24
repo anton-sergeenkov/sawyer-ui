@@ -1,6 +1,6 @@
 # Development
 
-## 1. Родительская диретория
+## 1. Родительская директория
 - Добавить репозиторий `sawyer-ui`
 - Создать директорию "@bash" и добавить всё из "sawyer-ui/bash/runners/"
 ```
@@ -34,7 +34,17 @@ npm run lint        # ESLint
 npm run deploy      # сборка Storybook и публикация на GitHub Pages
 ```
 
-## 3. Публикация npm-пакета
+**Основные зависимости**
+- [Mantine](https://mantine.dev/) - компоненты, на которых построен Ui-Kit
+- [Phosphor](https://phosphoricons.com/) - иконки
+
+## 3. Новый компонент
+- Лежит в `src/ui/<категория>/<Компонент>`: сам компонент, `styles.module.css`, `index.ts`, `story.stories.tsx` и `Usage.mdx`. За образец взять соседний
+- Экспортируется из `src/index.ts`, иначе в приложении он недоступен
+- `UiProvider`, глобальные стили и Roboto для историй подключены в `.storybook/preview.tsx`, в самих историях их импортировать не нужно
+- Текущий путь для активного пункта меню задаётся параметром истории: `parameters: { pathname: "/contacts" }`
+
+## 4. Публикация npm-пакета
 1. Увеличить `version` в `package.json`
 2. Выполнить `npm publish` — перед публикацией автоматически запустится `npm run build`
 3. В проекте обновить пакет: `npm i sawyer-ui@latest --prefer-online`.
