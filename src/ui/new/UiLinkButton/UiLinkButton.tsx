@@ -18,7 +18,7 @@ interface IProps {
   href: string
   // По умолчанию ссылка открывается в новой вкладке, как у UiLink
   target?: string
-  // Вид кнопки — общий с UiMenuDropdown (см. ui/shared/pill)
+  // Вид кнопки — общий с UiNavDropdown (см. ui/shared/pill)
   size?: TPillSize
   variant?: TPillVariant
   theme?: TPillTheme

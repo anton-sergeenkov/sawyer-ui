@@ -1,7 +1,7 @@
 import cn from "classnames"
 
-import UiMenuDropdown from "../../../navigation/UiMenuDropdown"
-import UiMenuLink from "../../../navigation/UiMenuLink"
+import UiNavDropdown from "../../../navigation/UiNavDropdown"
+import UiNavLink from "../../../navigation/UiNavLink"
 
 import styles from "./Header.module.css"
 
@@ -32,7 +32,7 @@ const Header: React.FC = () => {
     <ul>
       {/* Links (Desktop + Mobile) */}
       <li>
-        <UiMenuDropdown
+        <UiNavDropdown
           type="links"
           size="sm"
           theme="blue"
@@ -43,7 +43,7 @@ const Header: React.FC = () => {
 
       {/* Routes (Mobile) */}
       <li className={cn(styles.mobile)}>
-        <UiMenuDropdown
+        <UiNavDropdown
           type="routes"
           size="sm"
           variant="text"
@@ -56,13 +56,13 @@ const Header: React.FC = () => {
       {/* Routes (Desktop) */}
       {ROUTES.map((element, index) => (
         <li className={cn(styles.desktop)} key={index}>
-          <UiMenuLink item={element} />
+          <UiNavLink item={element} />
         </li>
       ))}
 
       {/* Hash (Desktop) */}
       <li className={cn(styles.desktop)}>
-        <UiMenuLink item={{ title: "Section", path: "#section" }} />
+        <UiNavLink item={{ title: "Section", path: "#section" }} />
       </li>
     </ul>
   )

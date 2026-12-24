@@ -4,7 +4,7 @@ import { checkTheme } from "../../../utils"
 
 import styles from "./pill.module.css"
 
-// Общий вид кнопки-пилюли: UiLinkButton и кнопка UiMenuDropdown.
+// Общий вид кнопки-пилюли: UiLinkButton и кнопка UiNavDropdown.
 // Размеры, варианты и темы задаются здесь, чтобы компоненты выглядели одинаково
 
 export const pillOptions = {
@@ -33,7 +33,7 @@ export const PILL_DEFAULTS: IPillProps = {
   theme: "dark",
 }
 
-// Размер шрифта кнопки. Отдельно — для текста рядом с кнопкой (пункты UiMenuDropdown)
+// Размер шрифта кнопки. Отдельно — для текста рядом с кнопкой (пункты UiNavDropdown)
 export const getPillFontClassName = (size: TPillSize): string =>
   styles[`font--${size}`]
 

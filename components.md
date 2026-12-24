@@ -2,8 +2,8 @@
 
 ## Navigation
 
-- ✅ UiMenuDropdown
-- ✅ UiMenuLink
+- ✅ UiNavDropdown
+- ✅ UiNavLink
 
 ## QR
 

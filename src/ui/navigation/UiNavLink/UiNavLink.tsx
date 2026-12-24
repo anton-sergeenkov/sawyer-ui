@@ -21,7 +21,7 @@ const checkIsPlain = (path: string) => /^(#|[a-z][a-z\d+.-]*:)/i.test(path)
 
 // Пункт меню — ссылка. Вид ссылки определяется по адресу:
 // /stack/ — страница сайта, #about — раздел страницы, https://… — другой сайт
-const UiMenuLink: React.FC<IProps> = (props) => {
+const UiNavLink: React.FC<IProps> = (props) => {
   const { item, target, className } = props
 
   const { linkComponent: Link, pathname } = useNavigation()
@@ -72,4 +72,4 @@ const UiMenuLink: React.FC<IProps> = (props) => {
   )
 }
 
-export default UiMenuLink
+export default UiNavLink

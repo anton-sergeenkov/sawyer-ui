@@ -1,17 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { DownloadSimple, QrCode, Stack, User } from "@phosphor-icons/react"
 
-import UiMenuDropdown, { options } from "./UiMenuDropdown"
-import type { IUiMenuDropdownItem } from "./UiMenuDropdown"
+import UiNavDropdown, { options } from "./UiNavDropdown"
+import type { IUiNavDropdownItem } from "./UiNavDropdown"
 
-const items: IUiMenuDropdownItem[] = [
+const items: IUiNavDropdownItem[] = [
   { title: "English version", path: "/cv-en.pdf", endIcon: "pdf" },
   { title: "Russian version", path: "/cv-ru.pdf", endIcon: "pdf" },
 ]
 
-const meta: Meta<typeof UiMenuDropdown> = {
-  title: "Navigation/UiMenuDropdown",
-  component: UiMenuDropdown,
+const meta: Meta<typeof UiNavDropdown> = {
+  title: "Navigation/UiNavDropdown",
+  component: UiNavDropdown,
   tags: ["autodocs"],
   argTypes: {
     type: {
@@ -61,7 +61,7 @@ const meta: Meta<typeof UiMenuDropdown> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UiMenuDropdown>
+} satisfies Meta<typeof UiNavDropdown>
 
 export default meta
 

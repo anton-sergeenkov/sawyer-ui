@@ -28,7 +28,7 @@
 @import "@mantine/core/styles/ScrollArea.layer.css";
 
 /* Компоненты sawyer-ui:
-   Button — UiButton, ActionIcon — UiOptions, Menu — UiMenuDropdown и UiOptions,
+   Button — UiButton, ActionIcon — UiOptions, Menu — UiNavDropdown и UiOptions,
    Modal — UiModal, Alert — UiAlert, Input — UiInput и UiSelect,
    Combobox — UiSelect, Tabs — UiTabs, Table — UiTable, Accordion — UiDetails.
    ScrollArea — прокрутка пунктов в выпадающем списке UiSelect */

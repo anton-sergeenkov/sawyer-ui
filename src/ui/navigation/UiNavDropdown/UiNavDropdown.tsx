@@ -36,19 +36,19 @@ const ITEM_END_ICONS = {
   doc: "DOC",
 } as const
 
-export type TUiMenuDropdownItemEndIcon = keyof typeof ITEM_END_ICONS
+export type TUiNavDropdownItemEndIcon = keyof typeof ITEM_END_ICONS
 
-export interface IUiMenuDropdownItem extends IMenuItem {
+export interface IUiNavDropdownItem extends IMenuItem {
   // Иконка слева от названия, например <User />
   startIcon?: React.ReactNode
   // Значок типа файла справа
-  endIcon?: TUiMenuDropdownItemEndIcon
+  endIcon?: TUiNavDropdownItemEndIcon
 }
 
 interface IProps {
   className?: string
   title: string
-  list: IUiMenuDropdownItem[]
+  list: IUiNavDropdownItem[]
   type?: TType
   // Вид кнопки — общий с UiLinkButton (см. ui/shared/pill)
   size?: TPillSize
@@ -60,7 +60,7 @@ interface IProps {
   position?: TPosition
 }
 
-const UiMenuDropdown: React.FC<IProps> = (props) => {
+const UiNavDropdown: React.FC<IProps> = (props) => {
   const {
     className,
     title,
@@ -146,4 +146,4 @@ const UiMenuDropdown: React.FC<IProps> = (props) => {
   )
 }
 
-export default UiMenuDropdown
+export default UiNavDropdown

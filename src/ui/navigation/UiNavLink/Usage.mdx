@@ -3,13 +3,13 @@
 ### Public
 
 ```ts
-import { UiMenuLink } from "sawyer-ui"
+import { UiNavLink } from "sawyer-ui"
 ```
 
 ### Internal
 
 ```ts
-import UiMenuLink from "../../navigation/UiMenuLink"
+import UiNavLink from "../../navigation/UiNavLink"
 ```
 
 ### Usage
@@ -27,8 +27,8 @@ import UiMenuLink from "../../navigation/UiMenuLink"
 - `className` — дополнительный класс
 
 ```tsx
-<UiMenuLink item={{ title: "Stack", path: "/stack/" }} />
-<UiMenuLink item={{ title: "About", path: "#about" }} />
-<UiMenuLink item={{ title: "GitHub", path: "https://github.com/" }} />
-<UiMenuLink item={{ title: "CV", path: "/cv.pdf" }} target="_blank" />
+<UiNavLink item={{ title: "Stack", path: "/stack/" }} />
+<UiNavLink item={{ title: "About", path: "#about" }} />
+<UiNavLink item={{ title: "GitHub", path: "https://github.com/" }} />
+<UiNavLink item={{ title: "CV", path: "/cv.pdf" }} target="_blank" />
 ```

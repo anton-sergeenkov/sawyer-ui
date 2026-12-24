@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import UiMenuLink from "./UiMenuLink"
+import UiNavLink from "./UiNavLink"
 
-const meta: Meta<typeof UiMenuLink> = {
-  title: "Navigation/UiMenuLink",
-  component: UiMenuLink,
+const meta: Meta<typeof UiNavLink> = {
+  title: "Navigation/UiNavLink",
+  component: UiNavLink,
   tags: ["autodocs"],
   argTypes: {
     target: {
@@ -22,7 +22,7 @@ const meta: Meta<typeof UiMenuLink> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UiMenuLink>
+} satisfies Meta<typeof UiNavLink>
 
 export default meta
 

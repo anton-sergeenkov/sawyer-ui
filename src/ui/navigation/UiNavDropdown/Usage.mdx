@@ -3,14 +3,14 @@
 ### Public
 
 ```ts
-import { UiMenuDropdown } from "sawyer-ui"
-import type { IUiMenuDropdownItem } from "sawyer-ui"
+import { UiNavDropdown } from "sawyer-ui"
+import type { IUiNavDropdownItem } from "sawyer-ui"
 ```
 
 ### Internal
 
 ```ts
-import UiMenuDropdown from "../../navigation/UiMenuDropdown"
+import UiNavDropdown from "../../navigation/UiNavDropdown"
 ```
 
 ### Usage
@@ -33,7 +33,7 @@ import UiMenuDropdown from "../../navigation/UiMenuDropdown"
 - `theme` — `light` | `dark` | `blue`, по умолчанию `dark`: светлая кнопка (для тёмного фона), тёмная или синяя (акцентный цвет, при наведении темнеет)
 - `icon` — `React.ReactNode`: иконка перед названием. Нет — без иконки
 - `position` — `bottom-start` | `bottom-end`, по умолчанию `bottom-start`: меню по левому или правому краю кнопки
-- `list` — `IUiMenuDropdownItem[]`: пункты с полями `title`, `path`, `startIcon?`, `endIcon?`, `disabled?`
+- `list` — `IUiNavDropdownItem[]`: пункты с полями `title`, `path`, `startIcon?`, `endIcon?`, `disabled?`
 
 Иконки пункта:
 
@@ -41,11 +41,11 @@ import UiMenuDropdown from "../../navigation/UiMenuDropdown"
 - `endIcon` — `pdf` | `doc`: значок справа, тип файла по ссылке
 
 ```tsx
-import { UiMenuDropdown } from "sawyer-ui"
+import { UiNavDropdown } from "sawyer-ui"
 import { DownloadSimple } from "@phosphor-icons/react"
 
 const DownloadCv = () => (
-  <UiMenuDropdown
+  <UiNavDropdown
     title="CV"
     size="sm"
     variant="filled"
@@ -63,11 +63,11 @@ const DownloadCv = () => (
 Меню страниц сайта, пункты с иконками слева:
 
 ```tsx
-import { UiMenuDropdown } from "sawyer-ui"
+import { UiNavDropdown } from "sawyer-ui"
 import { Stack, User } from "@phosphor-icons/react"
 
 const MobileMenu = () => (
-  <UiMenuDropdown
+  <UiNavDropdown
     title="Menu"
     type="routes"
     size="sm"

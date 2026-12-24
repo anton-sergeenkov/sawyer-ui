@@ -39,8 +39,8 @@ export { default as UiLayoutSection } from "./ui/layout/UiLayoutSection"
 export { default as UiLayoutPaper } from "./ui/layout/UiLayoutPaper"
 export { default as UiLayoutHeader } from "./ui/layout/UiLayoutHeader"
 // Navigation
-export { default as UiMenuDropdown } from "./ui/navigation/UiMenuDropdown"
-export { default as UiMenuLink } from "./ui/navigation/UiMenuLink"
+export { default as UiNavDropdown } from "./ui/navigation/UiNavDropdown"
+export { default as UiNavLink } from "./ui/navigation/UiNavLink"
 // QR
 export { default as UiQrCard } from "./ui/qr/UiQrCard"
 export { default as UiQrCode } from "./ui/qr/UiQrCode"
@@ -69,9 +69,9 @@ export type { IUiListCardsItem } from "./ui/new/UiListCards"
 export type { IUiSectionTitleAction } from "./ui/new/UiSectionTitle"
 export type { IUiTabsData } from "./ui/basic/UiTabs"
 export type {
-  IUiMenuDropdownItem,
-  TUiMenuDropdownItemEndIcon,
-} from "./ui/navigation/UiMenuDropdown"
+  IUiNavDropdownItem,
+  TUiNavDropdownItemEndIcon,
+} from "./ui/navigation/UiNavDropdown"
 export type { TUiLinkComponent } from "./provider/UiProvider"
 export type {
   IStaticImageData,

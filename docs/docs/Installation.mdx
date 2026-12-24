@@ -92,7 +92,7 @@ import { ArrowCircleDown } from "@phosphor-icons/react"
 
 ## Навигация
 
-`UiMenuLink`, `UiMenuDropdown` с `type="routes"` и ссылка в `UiSectionTitle` ведут на страницы сайта. Роутер приложения передаётся в `UiProvider`:
+`UiNavLink`, `UiNavDropdown` с `type="routes"` и ссылка в `UiSectionTitle` ведут на страницы сайта. Роутер приложения передаётся в `UiProvider`:
 
 - `linkComponent` — компонент ссылки, принимает те же пропсы, что и `<a>`. Нет — обычный `<a>`, переход с перезагрузкой страницы
 - `pathname` — текущий путь: по нему выделяется активный пункт меню. Нет — активного пункта нет
@@ -125,5 +125,5 @@ const RouterLink = ({ href, ...props }: React.ComponentProps<"a">) => (
 ```
 
 ```tsx
-<UiMenuLink item={{ title: "Stack", path: "/stack" }} />
+<UiNavLink item={{ title: "Stack", path: "/stack" }} />
 ```
