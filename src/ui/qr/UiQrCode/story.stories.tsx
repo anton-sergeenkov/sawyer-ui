@@ -21,7 +21,7 @@ const ICONS = {
 }
 
 const meta: Meta<typeof UiQrCode> = {
-  title: "New/UiQrCode",
+  title: "QR/UiQrCode",
   component: UiQrCode,
   tags: ["autodocs"],
   argTypes: {

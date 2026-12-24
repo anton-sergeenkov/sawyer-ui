@@ -1,8 +1,9 @@
 import cn from "classnames"
 import { Tabs } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
 import { ArrowUpRight } from "@phosphor-icons/react"
 
-import UiLinkButton from "../UiLinkButton"
+import UiLinkButton from "../../new/UiLinkButton"
 import UiQrCard from "../UiQrCard"
 import type { IUiQrCardLink } from "../UiQrCard"
 import type { IStaticImageData } from "../../../types/common"
@@ -10,6 +11,9 @@ import type { IStaticImageData } from "../../../types/common"
 import styles from "./styles.module.css"
 
 // https://mantine.dev/core/tabs/
+
+// Ширина, до которой список — строка над кодом. Та же, что в styles.module.css
+const MEDIA_ROW = "(max-width: 960px)"
 
 export interface IUiQrPanelItem {
   title: string
@@ -40,13 +44,16 @@ interface IProps {
 const UiQrPanel: React.FC<IProps> = (props) => {
   const { list, buttonTitle = "Open", minModules, className } = props
 
+  const isRow = useMediaQuery(MEDIA_ROW)
+
   return (
-    // Вкладки Mantine без его стилей: роли и переключение стрелками ↑ ↓.
+    // Вкладки Mantine без его стилей: роли и переключение стрелками:
+    // ↑ ↓ в столбце, ← → в строке.
     // display-none — все коды сразу на странице, при выборе ничего не грузится
     <Tabs
       unstyled
       defaultValue="0"
-      orientation="vertical"
+      orientation={isRow ? "horizontal" : "vertical"}
       keepMountedMode="display-none"
       className={cn(styles.container, className)}
       classNames={{

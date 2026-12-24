@@ -40,7 +40,7 @@ const CARDS = [
 ]
 
 const meta: Meta<typeof UiQrCard> = {
-  title: "New/UiQrCard",
+  title: "QR/UiQrCard",
   component: UiQrCard,
   tags: ["autodocs"],
   argTypes: {

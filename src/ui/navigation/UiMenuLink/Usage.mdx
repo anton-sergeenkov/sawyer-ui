@@ -1,0 +1,34 @@
+# Usage
+
+### Public
+
+```ts
+import { UiMenuLink } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiMenuLink from "../../navigation/UiMenuLink"
+```
+
+### Usage
+
+- Пункт меню — ссылка `a` на всю ширину контейнера
+- Вид ссылки определяется по адресу `item.path`:
+  - `/stack/` — страница сайта: ссылка — `linkComponent` из `UiProvider`, текущая страница (по `pathname` оттуда же) выделена акцентным цветом
+  - `#about` — раздел страницы. Так же, обычной ссылкой, открываются `mailto:` и `tel:`
+  - `https://…` — другой сайт, открывается в новой вкладке
+
+Пропсы:
+
+- `item` — `IMenuItem`: `title`, `path` и `disabled?` — пункт без ссылки
+- `target` — `_blank`: открыть в новой вкладке. Нужен для файлов сайта, например `/cv.pdf`: по адресу их не отличить от страниц
+- `className` — дополнительный класс
+
+```tsx
+<UiMenuLink item={{ title: "Stack", path: "/stack/" }} />
+<UiMenuLink item={{ title: "About", path: "#about" }} />
+<UiMenuLink item={{ title: "GitHub", path: "https://github.com/" }} />
+<UiMenuLink item={{ title: "CV", path: "/cv.pdf" }} target="_blank" />
+```

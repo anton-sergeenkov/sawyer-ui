@@ -1,0 +1,36 @@
+/* Пункт меню на всю ширину контейнера, текст по центру */
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 64px;
+  padding: 4px 10px;
+  border-radius: var(--border-radius-button);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.02857em;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-black-lighter);
+  transition: background-color 0.4s;
+}
+.link:not([aria-disabled]):hover {
+  background-color: var(--color-gray-30);
+}
+.link:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* Отключённый пункт */
+.link[aria-disabled] {
+  color: var(--color-gray-60);
+  cursor: not-allowed;
+}
+
+/* Текущая страница */
+.link[aria-current="page"] {
+  color: var(--color-violet-blue-light);
+}

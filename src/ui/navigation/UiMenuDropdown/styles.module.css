@@ -37,8 +37,9 @@ DROPDOWN
   line-height: 1.2;
   color: var(--color-black-lighter);
 }
-/* data-hovered — и наведение мышью, и выбор стрелками */
-.item[data-hovered] {
+/* focus — выбор стрелками */
+.item:not([data-disabled]):hover,
+.item:not([data-disabled]):focus {
   background-color: var(--color-gray-10);
 }
 

@@ -73,7 +73,6 @@ interface IProps extends TButtonAttributes {
   color?: TColor
   endIcon?: React.ReactNode
   disabled?: boolean
-  isMenuButton?: boolean
   onClick: TOnClick
 }
 
@@ -88,7 +87,6 @@ const UiButton: React.FC<IProps> = (props) => {
     color = "primary",
     endIcon = null,
     disabled = false,
-    isMenuButton = false,
     onClick,
     ...attributes
   } = props
@@ -101,8 +99,7 @@ const UiButton: React.FC<IProps> = (props) => {
       {...attributes}
       variant={themeColors ? themeColors.variant : VARIANTS[variant]}
       color={themeColors ? themeColors.color : COLORS[color]}
-      // Кнопка в меню — компактный размер Mantine: ниже и с меньшими отступами
-      size={isMenuButton ? `compact-${SIZES[size]}` : SIZES[size]}
+      size={SIZES[size]}
       radius="var(--border-radius-button)"
       className={cn(styles.button, className)}
       classNames={classNames}

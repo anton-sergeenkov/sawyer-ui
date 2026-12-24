@@ -1,8 +1,7 @@
 import cn from "classnames"
 
-import UiMenuItemRoutes from "../../../menu/UiMenuItemRoutes"
-import UiMenuItemHash from "../../../menu/UiMenuItemHash"
-import UiMenuDropdown from "../../../new/UiMenuDropdown"
+import UiMenuDropdown from "../../../navigation/UiMenuDropdown"
+import UiMenuLink from "../../../navigation/UiMenuLink"
 
 import styles from "./Header.module.css"
 
@@ -27,8 +26,6 @@ const ROUTES_LINKS = [
     path: "https://ya.ru/",
   },
 ]
-
-const THEME_MENU = "light-blue"
 
 const Header: React.FC = () => {
   return (
@@ -59,19 +56,13 @@ const Header: React.FC = () => {
       {/* Routes (Desktop) */}
       {ROUTES.map((element, index) => (
         <li className={cn(styles.desktop)} key={index}>
-          <UiMenuItemRoutes theme={THEME_MENU} item={element} />
+          <UiMenuLink item={element} />
         </li>
       ))}
 
-      {/* Hask (Desktop) */}
+      {/* Hash (Desktop) */}
       <li className={cn(styles.desktop)}>
-        <UiMenuItemHash
-          theme={THEME_MENU}
-          item={{
-            title: "Section",
-            hash: "section",
-          }}
-        />
+        <UiMenuLink item={{ title: "Section", path: "#section" }} />
       </li>
     </ul>
   )

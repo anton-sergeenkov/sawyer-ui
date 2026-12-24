@@ -28,9 +28,6 @@ const meta: Meta<typeof UiButton> = {
     disabled: {
       control: { type: "boolean" },
     },
-    isMenuButton: {
-      control: { type: "boolean" },
-    },
   },
   args: {
     theme: "basic",
@@ -39,7 +36,6 @@ const meta: Meta<typeof UiButton> = {
     color: "primary",
     size: "small",
     disabled: false,
-    isMenuButton: false,
     onClick: fn(),
   },
   decorators: [

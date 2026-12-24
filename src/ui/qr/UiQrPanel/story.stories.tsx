@@ -37,7 +37,7 @@ const items: IUiQrPanelItem[] = [
 ]
 
 const meta: Meta<typeof UiQrPanel> = {
-  title: "New/UiQrPanel",
+  title: "QR/UiQrPanel",
   component: UiQrPanel,
   tags: ["autodocs"],
   argTypes: {

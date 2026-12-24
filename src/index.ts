@@ -38,20 +38,19 @@ export { default as UiLayoutCards } from "./ui/layout/UiLayoutCards"
 export { default as UiLayoutSection } from "./ui/layout/UiLayoutSection"
 export { default as UiLayoutPaper } from "./ui/layout/UiLayoutPaper"
 export { default as UiLayoutHeader } from "./ui/layout/UiLayoutHeader"
-// Menu
-export { default as UiMenuDropdown } from "./ui/new/UiMenuDropdown"
-export { default as UiMenuItemHash } from "./ui/menu/UiMenuItemHash"
-export { default as UiMenuItemRoutes } from "./ui/menu/UiMenuItemRoutes"
-export { default as UiMenuNavButton } from "./ui/menu/UiMenuNavButton"
+// Navigation
+export { default as UiMenuDropdown } from "./ui/navigation/UiMenuDropdown"
+export { default as UiMenuLink } from "./ui/navigation/UiMenuLink"
+// QR
+export { default as UiQrCard } from "./ui/qr/UiQrCard"
+export { default as UiQrCode } from "./ui/qr/UiQrCode"
+export { default as UiQrPanel } from "./ui/qr/UiQrPanel"
 // Surfaces
 export { default as UiAvatar } from "./ui/new/UiAvatar"
 export { default as UiGradientPanel } from "./ui/new/UiGradientPanel"
 export { default as UiOptions } from "./ui/surfaces/UiOptions"
 export { default as UiProfile } from "./ui/new/UiProfile"
 export { default as UiProfileCard } from "./ui/new/UiProfileCard"
-export { default as UiQrCard } from "./ui/new/UiQrCard"
-export { default as UiQrCode } from "./ui/new/UiQrCode"
-export { default as UiQrPanel } from "./ui/new/UiQrPanel"
 export { default as UiSocialLinks } from "./ui/new/UiSocialLinks"
 
 // Hooks
@@ -59,8 +58,8 @@ export { useMobile } from "./hooks"
 
 // Types
 export type { IUiLayoutCardsItems } from "./ui/layout/UiLayoutCards"
-export type { IUiQrCardLink } from "./ui/new/UiQrCard"
-export type { IUiQrPanelItem } from "./ui/new/UiQrPanel"
+export type { IUiQrCardLink } from "./ui/qr/UiQrCard"
+export type { IUiQrPanelItem } from "./ui/qr/UiQrPanel"
 export type { IUiSocialLinksList } from "./ui/new/UiSocialLinks"
 export type { IUiSelectItem } from "./ui/form/UiSelect"
 export type { IUiTableData } from "./ui/basic/UiTable"
@@ -72,7 +71,7 @@ export type { IUiTabsData } from "./ui/basic/UiTabs"
 export type {
   IUiMenuDropdownItem,
   TUiMenuDropdownItemEndIcon,
-} from "./ui/new/UiMenuDropdown"
+} from "./ui/navigation/UiMenuDropdown"
 export type { TUiLinkComponent } from "./provider/UiProvider"
 export type {
   IStaticImageData,
