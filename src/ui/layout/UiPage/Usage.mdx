@@ -1,0 +1,63 @@
+# Usage
+
+### Public
+
+```ts
+import { UiPage } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiPage from "../../layout/UiPage"
+```
+
+### Usage
+
+- Каркас страницы сайта: шапка, содержимое и футер
+- Содержимое — внутри `<main>`, шапка и футер — рядом с ним, поэтому свой `<main>` на странице не нужен
+- На короткой странице футер прижат к низу окна, а последняя секция растягивается до него вместе с фоном. На длинной футер идёт сразу после содержимого
+
+Пропсы:
+
+- `children` — содержимое, например секции `UiSection`
+- `header` — шапка, например `UiHeader`; необязательна
+- `footer` — футер, например `UiFooter`; необязателен
+- `className` — дополнительный класс
+- Остальные атрибуты `<div>` (`id`, `ref`, `aria-*`) передаются странице
+
+```tsx
+import {
+  UiFooter,
+  UiHeader,
+  UiNavLink,
+  UiPage,
+  UiProfile,
+  UiSection,
+  UiSectionTitle,
+} from "sawyer-ui"
+
+const Header = () => (
+  <UiHeader>
+    <ul>
+      <li>
+        <UiNavLink label="Home" href="/" />
+      </li>
+    </ul>
+  </UiHeader>
+)
+
+const Footer = () => (
+  <UiFooter>
+    <UiProfile name="John Doe" secondaryText="React & Vue Frontend Developer" />
+  </UiFooter>
+)
+
+const PageStack = () => (
+  <UiPage header={<Header />} footer={<Footer />}>
+    <UiSection theme="blue-white">
+      <UiSectionTitle order={1} title="All technologies I work with" />
+    </UiSection>
+  </UiPage>
+)
+```

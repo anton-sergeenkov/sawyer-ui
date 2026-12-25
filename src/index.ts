@@ -23,6 +23,7 @@ export { default as UiButton } from "./ui/form/UiButton"
 export { default as UiInput } from "./ui/form/UiInput"
 export { default as UiSelect } from "./ui/form/UiSelect"
 // Layout
+export { default as UiPage } from "./ui/layout/UiPage"
 export { default as UiSection } from "./ui/layout/UiSection"
 export { default as UiPaper } from "./ui/layout/UiPaper"
 export { default as UiHeader } from "./ui/layout/UiHeader"
