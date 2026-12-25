@@ -17,9 +17,18 @@
 
 ## Form
 
-- ✅ UiButton
 - ✅ UiInput
 - ✅ UiSelect
+
+---
+
+Можно ли объединить UiButton и UiLinkButton?
+Если можно, то назови UiButton, при переносе основывайся на UiLinkButton - там всё что там нужно.
+И можно ли еще объединить с компонентом UiLink?
+
+- ✅ UiButton
+- 📌 UiLinkButton
+- 📌 UiLink
 
 ---
 
@@ -33,7 +42,6 @@
 - 📌 UiAvatar
 - 📌 UiChipsCards
 - 📌 UiGradientPanel
-- 📌 UiLinkButton
 - 📌 UiListCards
 - 📌 UiProfile
 - 📌 UiProfileCard
@@ -43,10 +51,10 @@
 
 ## Layout
 
-- 📌 UiLayoutCards
-- 📌 UiLayoutHeader
-- 📌 UiLayoutPaper
-- 📌 UiLayoutSection
+- 📌 UiHeader
+- 📌 UiPaper
+- 📌 UiProjectCards
+- 📌 UiSection
 
 ## Surfaces
 
@@ -57,7 +65,6 @@
 - 📌 UiAlert
 - 📌 UiDetails
 - 📌 UiJsonFormatter
-- 📌 UiLink
 - 📌 UiModal
 - 📌 UiTable
 - 📌 UiTabs

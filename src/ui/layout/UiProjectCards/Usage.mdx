@@ -3,15 +3,15 @@
 ### Public
 
 ```ts
-import { UiLayoutCards } from "sawyer-ui"
-import type { IUiLayoutCardsItems } from "sawyer-ui"
+import { UiProjectCards } from "sawyer-ui"
+import type { IUiProjectCardsItem } from "sawyer-ui"
 ```
 
 ### Internal
 
 ```ts
-import UiLayoutCards from "../../layout/UiLayoutCards"
-import type { IUiLayoutCardsItems } from "../../layout/UiLayoutCards"
+import UiProjectCards from "../../layout/UiProjectCards"
+import type { IUiProjectCardsItem } from "../../layout/UiProjectCards"
 ```
 
 ### Usage
@@ -22,12 +22,12 @@ import type { IUiLayoutCardsItems } from "../../layout/UiLayoutCards"
 - Дополнить стиль карточки (например, рамку) можно классом `classes.item`
 
 ```tsx
-import { UiLayoutCards } from "sawyer-ui"
-import type { IUiLayoutCardsItems } from "sawyer-ui"
+import { UiProjectCards } from "sawyer-ui"
+import type { IUiProjectCardsItem } from "sawyer-ui"
 
 import coverBlog from "./img/blog.svg"
 
-const ITEMS: IUiLayoutCardsItems[] = [
+const ITEMS: IUiProjectCardsItem[] = [
   {
     title: "Blog",
     link: "https://example.com/",
@@ -37,5 +37,5 @@ const ITEMS: IUiLayoutCardsItems[] = [
   },
 ]
 
-const SectionProjects = () => <UiLayoutCards items={ITEMS} />
+const SectionProjects = () => <UiProjectCards items={ITEMS} />
 ```

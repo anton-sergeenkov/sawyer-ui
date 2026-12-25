@@ -1,6 +1,6 @@
 import cn from "classnames"
 
-import UiLayoutSection from "../UiLayoutSection"
+import UiSection from "../UiSection"
 
 import styles from "./styles.module.css"
 
@@ -10,19 +10,19 @@ interface IProps {
   fullWidth?: boolean
 }
 
-const UiLayoutHeader: React.FC<IProps> = (props) => {
+const UiHeader: React.FC<IProps> = (props) => {
   const { className, children, fullWidth = false } = props
 
   return (
-    <UiLayoutSection
+    <UiSection
       className={cn(className, styles.wrapper)}
       theme="header-footer"
       isSpacingY={false}
       fullWidth={fullWidth}
     >
       <div className={styles.container}>{children}</div>
-    </UiLayoutSection>
+    </UiSection>
   )
 }
 
-export default UiLayoutHeader
+export default UiHeader

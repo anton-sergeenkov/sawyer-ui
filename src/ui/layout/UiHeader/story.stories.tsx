@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import UiLayoutHeader from "./UiLayoutHeader"
+import UiHeader from "./UiHeader"
 
 import Header from "./story-component"
 
-const meta: Meta<typeof UiLayoutHeader> = {
-  title: "Layout/UiLayoutHeader",
-  component: UiLayoutHeader,
+const meta: Meta<typeof UiHeader> = {
+  title: "Layout/UiHeader",
+  component: UiHeader,
   tags: ["autodocs"],
   argTypes: {
     fullWidth: { control: { type: "boolean" } },
@@ -28,7 +28,7 @@ const meta: Meta<typeof UiLayoutHeader> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UiLayoutHeader>
+} satisfies Meta<typeof UiHeader>
 
 export default meta
 

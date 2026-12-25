@@ -3,13 +3,13 @@
 ### Public
 
 ```ts
-import { UiLayoutSection } from "sawyer-ui"
+import { UiSection } from "sawyer-ui"
 ```
 
 ### Internal
 
 ```ts
-import UiLayoutSection from "../../layout/UiLayoutSection"
+import UiSection from "../../layout/UiSection"
 ```
 
 ### Usage
@@ -24,14 +24,14 @@ import UiLayoutSection from "../../layout/UiLayoutSection"
 - `fullWidth` — содержимое на всю ширину экрана
 - Фон для блока со скруглёнными краями — `UiGradientPanel`
 
-Чтобы добавить фон: значение в `options.background` и `TBackground` в `UiLayoutSection.tsx` и класс `.background--название` в `styles.module.css`
+Чтобы добавить фон: значение в `options.background` и `TBackground` в `UiSection.tsx` и класс `.background--название` в `styles.module.css`
 
 ```tsx
-import { UiLayoutSection, UiSectionTitle } from "sawyer-ui"
+import { UiSection, UiSectionTitle } from "sawyer-ui"
 
 const SectionStack = () => (
-  <UiLayoutSection background="blue-white">
+  <UiSection background="blue-white">
     <UiSectionTitle eyebrow="Stack" title="All technologies I work with" />
-  </UiLayoutSection>
+  </UiSection>
 )
 ```

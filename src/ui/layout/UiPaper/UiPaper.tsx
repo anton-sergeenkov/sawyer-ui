@@ -9,7 +9,7 @@ interface IProps {
   withShadow?: boolean
 }
 
-const UiLayoutPaper: React.FC<IProps> = (props) => {
+const UiPaper: React.FC<IProps> = (props) => {
   const { className, withPadding = true, withShadow = false, children } = props
 
   return (
@@ -26,4 +26,4 @@ const UiLayoutPaper: React.FC<IProps> = (props) => {
   )
 }
 
-export default UiLayoutPaper
+export default UiPaper

@@ -21,10 +21,10 @@ export { default as UiButton } from "./ui/form/UiButton"
 export { default as UiInput } from "./ui/form/UiInput"
 export { default as UiSelect } from "./ui/form/UiSelect"
 // Layout
-export { default as UiLayoutCards } from "./ui/layout/UiLayoutCards"
-export { default as UiLayoutSection } from "./ui/layout/UiLayoutSection"
-export { default as UiLayoutPaper } from "./ui/layout/UiLayoutPaper"
-export { default as UiLayoutHeader } from "./ui/layout/UiLayoutHeader"
+export { default as UiProjectCards } from "./ui/layout/UiProjectCards"
+export { default as UiSection } from "./ui/layout/UiSection"
+export { default as UiPaper } from "./ui/layout/UiPaper"
+export { default as UiHeader } from "./ui/layout/UiHeader"
 // Navigation
 export { default as UiNavDropdown } from "./ui/navigation/UiNavDropdown"
 export { default as UiNavLink } from "./ui/navigation/UiNavLink"
@@ -54,7 +54,7 @@ export { default as UiTabs } from "./ui/common/UiTabs"
 export { useMobile } from "./hooks"
 
 // Types
-export type { IUiLayoutCardsItems } from "./ui/layout/UiLayoutCards"
+export type { IUiProjectCardsItem } from "./ui/layout/UiProjectCards"
 export type { IUiQrCardLink } from "./ui/qr/UiQrCard"
 export type { IUiQrPanelItem } from "./ui/qr/UiQrPanel"
 export type { IUiSocialLinksList } from "./ui/new/UiSocialLinks"

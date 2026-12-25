@@ -28,7 +28,7 @@ interface IProps {
   fullWidth?: boolean
 }
 
-const UiLayoutSection: React.FC<IProps> = (props) => {
+const UiSection: React.FC<IProps> = (props) => {
   const {
     theme = "basic",
     background,
@@ -63,4 +63,4 @@ const UiLayoutSection: React.FC<IProps> = (props) => {
   )
 }
 
-export default UiLayoutSection
+export default UiSection

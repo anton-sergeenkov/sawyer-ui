@@ -3,7 +3,7 @@ import cn from "classnames"
 
 import UiBadge from "../../basic/UiBadge"
 import UiTextGradient from "../../common/UiTextGradient"
-import UiLayoutPaper from "../../layout/UiLayoutPaper"
+import UiPaper from "../../layout/UiPaper"
 import UiSocialLinks from "../UiSocialLinks"
 import type { IUiSocialLinksList } from "../UiSocialLinks"
 import type { IListCommon, IStaticImageData } from "../../../types/common"
@@ -30,10 +30,7 @@ const UiProfileCard: React.FC<IProps> = (props) => {
   const src = typeof img === "string" ? img : img?.src
 
   return (
-    <UiLayoutPaper
-      className={cn(styles.container, className)}
-      withPadding={false}
-    >
+    <UiPaper className={cn(styles.container, className)} withPadding={false}>
       {src && (
         <div className={styles.photo}>
           <img className={styles.photoImg} src={src} alt="" />
@@ -66,7 +63,7 @@ const UiProfileCard: React.FC<IProps> = (props) => {
 
         {links && links.length > 0 && <UiSocialLinks list={links} />}
       </div>
-    </UiLayoutPaper>
+    </UiPaper>
   )
 }
 

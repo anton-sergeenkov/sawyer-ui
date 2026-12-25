@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import UiLayoutCards, { options } from "./UiLayoutCards"
+import UiProjectCards, { options } from "./UiProjectCards"
 import { options as optionsUiLink } from "../../common/UiLink"
 
 import coverImage from "../../../../resources/img/card.svg"
@@ -37,9 +37,9 @@ const items = [
   },
 ]
 
-const meta: Meta<typeof UiLayoutCards> = {
-  title: "Layout/UiLayoutCards",
-  component: UiLayoutCards,
+const meta: Meta<typeof UiProjectCards> = {
+  title: "Layout/UiProjectCards",
+  component: UiProjectCards,
   tags: ["autodocs"],
   argTypes: {
     theme: {
@@ -67,7 +67,7 @@ const meta: Meta<typeof UiLayoutCards> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UiLayoutCards>
+} satisfies Meta<typeof UiProjectCards>
 
 export default meta
 

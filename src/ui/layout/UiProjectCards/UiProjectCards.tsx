@@ -13,34 +13,34 @@ export const options = {
 
 type TTheme = "light" | "dark" | "blue-violet" | "green-yellow"
 
-interface ILayoutCardsClasses {
+interface IProjectCardsClasses {
   item: string
 }
 
-interface IUiLayoutCardsItemsLinks {
+interface IUiProjectCardsItemLink {
   name: string
   link: string
 }
 
-export interface IUiLayoutCardsItems {
+export interface IUiProjectCardsItem {
   title: string
   link: string
   img: IStaticImageData | string
   description: string
-  links: IUiLayoutCardsItemsLinks[]
+  links: IUiProjectCardsItemLink[]
 }
 
 interface IProps {
   theme?: TTheme
   themeLink?: TThemeUiLink
-  classes?: ILayoutCardsClasses
-  items: IUiLayoutCardsItems[]
+  classes?: IProjectCardsClasses
+  items: IUiProjectCardsItem[]
   isOptions?: boolean
 }
 
 // Сетка карточек: логотип, заголовок, описание и ссылки.
 // При наведении карточка приподнимается
-const UiLayoutCards: React.FC<IProps> = (props) => {
+const UiProjectCards: React.FC<IProps> = (props) => {
   const {
     theme = "light",
     classes = {
@@ -99,4 +99,4 @@ const UiLayoutCards: React.FC<IProps> = (props) => {
   )
 }
 
-export default UiLayoutCards
+export default UiProjectCards

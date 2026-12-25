@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import UiLayoutSection, { options } from "./UiLayoutSection"
+import UiSection, { options } from "./UiSection"
 
-const meta: Meta<typeof UiLayoutSection> = {
-  title: "Layout/UiLayoutSection",
-  component: UiLayoutSection,
+const meta: Meta<typeof UiSection> = {
+  title: "Layout/UiSection",
+  component: UiSection,
   tags: ["autodocs"],
   argTypes: {
     theme: {
@@ -34,7 +34,7 @@ const meta: Meta<typeof UiLayoutSection> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UiLayoutSection>
+} satisfies Meta<typeof UiSection>
 
 export default meta
 

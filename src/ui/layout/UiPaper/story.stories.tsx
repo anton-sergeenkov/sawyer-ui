@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import UiLayoutPaper from "./UiLayoutPaper"
+import UiPaper from "./UiPaper"
 
-const meta: Meta<typeof UiLayoutPaper> = {
-  title: "Layout/UiLayoutPaper",
-  component: UiLayoutPaper,
+const meta: Meta<typeof UiPaper> = {
+  title: "Layout/UiPaper",
+  component: UiPaper,
   tags: ["autodocs"],
   argTypes: {
     withPadding: {
@@ -27,7 +27,7 @@ const meta: Meta<typeof UiLayoutPaper> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UiLayoutPaper>
+} satisfies Meta<typeof UiPaper>
 
 export default meta
 

@@ -17,7 +17,7 @@ import UiProfileCard from "../../new/UiProfileCard"
 - Плашка автора для первого экрана сайта-портфолио: фото, имя, должность, стек и соцсети
 - На десктопе фото — колонка 300px слева на всю высоту плашки, при ширине до 930px — круг 200px над текстом
 - Имя — заголовок `h1`, должность — `h2`: плашка рассчитана на начало страницы
-- Отступы вокруг плашки задаёт приложение, например `UiLayoutSection`
+- Отступы вокруг плашки задаёт приложение, например `UiSection`
 
 Пропсы:
 
@@ -28,7 +28,7 @@ import UiProfileCard from "../../new/UiProfileCard"
 - `links` — `IUiSocialLinksList[]`: соцсети, `UiSocialLinks`; необязательны
 
 ```tsx
-import { UiLayoutSection, UiProfileCard } from "sawyer-ui"
+import { UiProfileCard, UiSection } from "sawyer-ui"
 import type { IListCommon, IUiSocialLinksList } from "sawyer-ui"
 
 import avatar from "./img/avatar.png"
@@ -44,7 +44,7 @@ const LINKS: IUiSocialLinksList[] = [
 ]
 
 const SectionStarter = () => (
-  <UiLayoutSection>
+  <UiSection>
     <UiProfileCard
       img={avatar}
       title="Anton Sergeenkov"
@@ -52,6 +52,6 @@ const SectionStarter = () => (
       stack={STACK}
       links={LINKS}
     />
-  </UiLayoutSection>
+  </UiSection>
 )
 ```
