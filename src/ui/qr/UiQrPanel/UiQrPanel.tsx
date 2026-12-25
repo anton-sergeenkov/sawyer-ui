@@ -3,7 +3,7 @@ import { Tabs } from "@mantine/core"
 import { useMediaQuery } from "@mantine/hooks"
 import { ArrowUpRight } from "@phosphor-icons/react"
 
-import UiLinkButton from "../../new/UiLinkButton"
+import UiButton from "../../form/UiButton"
 import UiQrCard from "../UiQrCard"
 import type { IUiQrCardLink } from "../UiQrCard"
 import type { IStaticImageData } from "../../../types/common"
@@ -98,14 +98,14 @@ const UiQrPanel: React.FC<IProps> = (props) => {
               {link && (
                 <>
                   <p className={styles.text}>{link.label}</p>
-                  <UiLinkButton
+                  <UiButton
                     className={styles.button}
                     href={link.href}
                     variant="outline"
+                    rightSection={<ArrowUpRight aria-hidden="true" />}
                   >
                     {buttonLabel}
-                    <ArrowUpRight className={styles.arrow} aria-hidden="true" />
-                  </UiLinkButton>
+                  </UiButton>
                 </>
               )}
             </div>

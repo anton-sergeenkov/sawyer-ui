@@ -1,7 +1,7 @@
 import cn from "classnames"
 import { checkTheme } from "../../../utils"
-import UiLink from "../../common/UiLink"
-import type { TTheme as TThemeUiLink } from "../../common/UiLink"
+import UiAnchor from "../../common/UiAnchor"
+import type { TTheme as TThemeUiAnchor } from "../../common/UiAnchor"
 import UiOptions from "../../surfaces/UiOptions"
 import type { IStaticImageData } from "../../../types/common"
 
@@ -32,7 +32,7 @@ export interface IUiProjectCardsItem {
 
 interface IProps {
   theme?: TTheme
-  themeLink?: TThemeUiLink
+  themeLink?: TThemeUiAnchor
   classes?: IProjectCardsClasses
   items: IUiProjectCardsItem[]
   isOptions?: boolean
@@ -80,13 +80,13 @@ const UiProjectCards: React.FC<IProps> = (props) => {
             {element.links.length > 0 && (
               <div className={styles.links}>
                 {element.links.map((itemLink, indexLink) => (
-                  <UiLink
+                  <UiAnchor
                     href={itemLink.link}
                     theme={themeLink}
                     key={indexLink}
                   >
                     {itemLink.name}
-                  </UiLink>
+                  </UiAnchor>
                 ))}
               </div>
             )}

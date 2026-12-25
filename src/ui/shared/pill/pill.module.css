@@ -1,6 +1,6 @@
 /***************************************************
 PILL
-Кнопка-пилюля: <a> в UiLinkButton, <button> в UiButton и UiNavDropdown
+Кнопка-пилюля: UiButton (<button> или <a>) и кнопка UiNavDropdown
 /***************************************************/
 .pill {
   display: inline-flex;
@@ -129,30 +129,30 @@ blue — синяя кнопка для светлого фона, при нав
 }
 
 /* Без фона и рамки. data-expanded ставит Mantine на кнопку открытого меню */
-.item--light.variant--text {
+.item--light.variant--subtle {
   color: var(--color-white);
   background-color: transparent;
 }
-.item--light.variant--text:hover,
-.item--light.variant--text[data-expanded] {
+.item--light.variant--subtle:hover,
+.item--light.variant--subtle[data-expanded] {
   background-color: var(--color-white-opacity-1);
 }
 
-.item--dark.variant--text {
+.item--dark.variant--subtle {
   color: var(--color-black-lighter);
   background-color: transparent;
 }
-.item--dark.variant--text:hover,
-.item--dark.variant--text[data-expanded] {
+.item--dark.variant--subtle:hover,
+.item--dark.variant--subtle[data-expanded] {
   background-color: var(--color-gray-30);
 }
 
-.item--blue.variant--text {
+.item--blue.variant--subtle {
   color: var(--color-violet-blue-light);
   background-color: transparent;
 }
-.item--blue.variant--text:hover,
-.item--blue.variant--text[data-expanded] {
+.item--blue.variant--subtle:hover,
+.item--blue.variant--subtle[data-expanded] {
   background-color: var(--color-violet-blue-lighter);
 }
 
@@ -170,4 +170,13 @@ DISABLED
 .variant--outline:disabled,
 .variant--outline:disabled:hover {
   background-color: transparent;
+}
+.variant--subtle:disabled,
+.variant--subtle:disabled:hover {
+  border-color: transparent;
+  background-color: transparent;
+}
+/* На тёмном фоне серая рамка была бы ярче текста */
+.item--light.variant--outline:disabled {
+  border-color: rgba(255, 255, 255, 0.25);
 }

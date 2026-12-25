@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import UiLink, { options } from "./UiLink"
+import UiAnchor, { options } from "./UiAnchor"
 
-const meta: Meta<typeof UiLink> = {
-  title: "Common/UiLink",
-  component: UiLink,
+const meta: Meta<typeof UiAnchor> = {
+  title: "Common/UiAnchor",
+  component: UiAnchor,
   tags: ["autodocs"],
   argTypes: {
     theme: {
@@ -24,7 +24,7 @@ const meta: Meta<typeof UiLink> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UiLink>
+} satisfies Meta<typeof UiAnchor>
 
 export default meta
 

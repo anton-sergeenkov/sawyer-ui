@@ -4,6 +4,8 @@ import { checkTheme } from "../../../utils"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/anchor/
+
 export const options = {
   theme: ["blue-underlined", "dark-underlined", "dark-arrow"],
 }
@@ -18,7 +20,7 @@ interface IProps {
   target?: string
 }
 
-const UiLink: React.FC<IProps> = (props) => {
+const UiAnchor: React.FC<IProps> = (props) => {
   const { theme, className, href, target = "_blank", children } = props
 
   const stylesTheme = checkTheme(theme, styles)
@@ -38,4 +40,4 @@ const UiLink: React.FC<IProps> = (props) => {
   )
 }
 
-export default UiLink
+export default UiAnchor

@@ -22,13 +22,8 @@
 
 ---
 
-Можно ли объединить UiButton и UiLinkButton?
-Если можно, то назови UiButton, при переносе основывайся на UiLinkButton - там всё что там нужно.
-И можно ли еще объединить с компонентом UiLink?
-
 - ✅ UiButton
-- 📌 UiLinkButton
-- 📌 UiLink
+- 📌 UiAnchor
 
 ---
 

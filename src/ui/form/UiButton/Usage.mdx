@@ -14,36 +14,54 @@ import UiButton from "../../form/UiButton"
 
 ### Usage
 
-- Кнопка `<button>` для действий на странице: открыть окно, отправить форму, скачать файл. Для перехода по ссылке — `UiLinkButton`, для выпадающего меню — `UiNavDropdown`
-- Вид у всех трёх общий (`ui/shared/pill`)
+- Кнопка-пилюля. Тег зависит от `href`:
+  - без `href` — кнопка `<button>` для действий на странице: открыть окно, отправить форму
+  - с `href` — ссылка `<a>`, по умолчанию открывается в новой вкладке, как `UiAnchor`
+- Выпадающее меню в таком же виде — `UiNavDropdown` (общие стили в `ui/shared/pill`)
 - Длинный текст обрезается многоточием, если кнопке не хватает места
 
 Пропсы:
 
 - `children` — текст кнопки
 - `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px
-- `variant` — `filled` | `outline`, по умолчанию `filled`: тёмная заливка или тёмная рамка
+- `variant` — `filled` | `outline` | `subtle`, по умолчанию `filled`: заливка, рамка или без фона (фон появляется при наведении)
+- `theme` — `light` | `dark` | `blue`, по умолчанию `dark`: светлая кнопка (для тёмного фона), тёмная или синяя (акцентный цвет)
 - `leftSection`, `rightSection` — `React.ReactNode`: иконка слева и справа от текста. Размер иконки зависит от `size`
-- `disabled` — `boolean`: кнопка неактивна
 - `className` — дополнительный класс
-- Остальные атрибуты `<button>` (`onClick`, `type`, `ref`, `id`, `aria-*`) передаются кнопке. `type` по умолчанию `button`: в форме для отправки нужен `type="submit"`
+
+Только для ссылки:
+
+- `href` — адрес
+- `target` — где открыть ссылку, по умолчанию `_blank`. В этой же вкладке — `_self`
+
+Только для кнопки:
+
+- `disabled` — `boolean`: кнопка неактивна
+- `type` — по умолчанию `button`. В форме для отправки нужен `submit`
+
+Остальные атрибуты `<a>` и `<button>` (`onClick`, `ref`, `id`, `aria-*`) передаются элементу.
 
 ```tsx
-import { DownloadSimple } from "@phosphor-icons/react"
+import { DownloadSimple, TelegramLogo } from "@phosphor-icons/react"
 import { UiButton } from "sawyer-ui"
 
 const Buttons = () => (
   <>
     <UiButton onClick={onOpen}>Open modal</UiButton>
-    <UiButton
-      variant="outline"
-      leftSection={<DownloadSimple />}
-      onClick={onDownload}
-    >
-      Download
-    </UiButton>
+
     <UiButton type="submit" size="sm" disabled={isSending}>
       Send
+    </UiButton>
+
+    <UiButton
+      href="https://t.me/anton_sergeenkov"
+      leftSection={<TelegramLogo weight="fill" />}
+    >
+      Message on Telegram
+    </UiButton>
+
+    <UiButton href="/cv.pdf" variant="outline" leftSection={<DownloadSimple />}>
+      Download CV
     </UiButton>
   </>
 )

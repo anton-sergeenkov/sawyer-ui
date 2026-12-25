@@ -120,10 +120,6 @@ PANEL
 .button {
   margin-top: 24px;
 }
-.arrow {
-  flex-shrink: 0;
-  font-size: 18px;
-}
 
 /***************************************************
 ADAPTIVE

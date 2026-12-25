@@ -46,7 +46,7 @@ const Header: React.FC = () => {
         <UiNavDropdown
           type="routes"
           size="sm"
-          variant="text"
+          variant="subtle"
           theme="dark"
           data={ROUTES}
           label="Menu"

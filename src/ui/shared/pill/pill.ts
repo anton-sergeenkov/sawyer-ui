@@ -4,19 +4,19 @@ import { checkTheme } from "../../../utils"
 
 import styles from "./pill.module.css"
 
-// Общий вид кнопки-пилюли: UiButton, UiLinkButton и кнопка UiNavDropdown.
+// Общий вид кнопки-пилюли: UiButton и кнопка UiNavDropdown.
 // Размеры, варианты и темы задаются здесь, чтобы компоненты выглядели одинаково
 
 export const pillOptions = {
   size: ["sm", "md"],
-  variant: ["filled", "outline", "text"],
+  variant: ["filled", "outline", "subtle"],
   theme: ["light", "dark", "blue"],
 }
 
 // sm — 36px, md — 48px
 export type TPillSize = "sm" | "md"
-// filled — заливка, outline — рамка, text — без фона, фон только при наведении
-export type TPillVariant = "filled" | "outline" | "text"
+// filled — заливка, outline — рамка, subtle — без фона, фон только при наведении
+export type TPillVariant = "filled" | "outline" | "subtle"
 // light — светлая кнопка (для тёмного фона), dark — тёмная (для светлого),
 // blue — синяя, акцентный цвет (для светлого)
 export type TPillTheme = "light" | "dark" | "blue"

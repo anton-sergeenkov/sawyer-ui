@@ -135,7 +135,7 @@ export const Routes: Story = {
     label: "Menu",
     type: "routes",
     size: "sm",
-    variant: "text",
+    variant: "subtle",
     data: [
       { label: "Profile", href: "/" },
       { label: "Technologies Stack", href: "/stack/" },
@@ -153,7 +153,7 @@ export const RoutesWithIcons: Story = {
     label: "Menu",
     type: "routes",
     size: "sm",
-    variant: "text",
+    variant: "subtle",
     data: [
       { label: "Profile", href: "/", leftSection: <User /> },
       { label: "Technologies Stack", href: "/stack/", leftSection: <Stack /> },

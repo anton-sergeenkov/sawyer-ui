@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { EnvelopeSimple, TelegramLogo } from "@phosphor-icons/react"
 
 import UiGradientPanel, { options } from "./UiGradientPanel"
-import UiLinkButton from "../UiLinkButton"
+import UiButton from "../../form/UiButton"
 import UiSectionTitle from "../UiSectionTitle"
 
 import styles from "./story.module.css"
@@ -77,24 +77,24 @@ export const Contact: Story = {
           description="Have a project, a question or an idea? Write to me on Telegram or by email."
         />
         <div className={styles.actions}>
-          <UiLinkButton
+          <UiButton
             className={styles.button}
             href="https://t.me/"
             theme="dark"
-            icon={<TelegramLogo weight="fill" />}
+            leftSection={<TelegramLogo weight="fill" />}
           >
             Message on Telegram
-          </UiLinkButton>
-          <UiLinkButton
+          </UiButton>
+          <UiButton
             className={styles.button}
             href="mailto:mail@example.com"
             target="_self"
             variant="outline"
             theme="dark"
-            icon={<EnvelopeSimple />}
+            leftSection={<EnvelopeSimple />}
           >
             Send an email
-          </UiLinkButton>
+          </UiButton>
         </div>
       </>
     ),

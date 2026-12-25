@@ -16,7 +16,7 @@ import UiNavDropdown from "../../navigation/UiNavDropdown"
 ### Usage
 
 - Кнопка-пилюля с выпадающим меню: стандартный `Menu` Mantine, пункты — `Menu.Item`
-- Вид кнопки общий с `UiLinkButton` (`ui/shared/pill`)
+- Вид кнопки общий с `UiButton` (`ui/shared/pill`)
 - Кнопка, пункты и значки — обычного начертания (400). Иконке перед названием `weight="bold"` не нужен
 - Меню закрывается по клику на пункт, клику мимо и Esc, пункты переключаются стрелками
 - Пункты — внешние ссылки или страницы сайта, см. `type`; `disabled` — пункт без ссылки
@@ -30,7 +30,7 @@ import UiNavDropdown from "../../navigation/UiNavDropdown"
   - `links` — внешние ссылки и файлы, открываются в новой вкладке
   - `routes` — страницы сайта: ссылка — `linkComponent` из `UiProvider`, текущая страница (по `pathname` оттуда же) выделена акцентным цветом
 - `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px, шрифт кнопки и пунктов меню 14 / 16px
-- `variant` — `filled` | `outline` | `text`, по умолчанию `filled`: заливка, рамка или без фона (фон появляется при наведении и пока меню открыто)
+- `variant` — `filled` | `outline` | `subtle`, по умолчанию `filled`: заливка, рамка или без фона (фон появляется при наведении и пока меню открыто)
 - `theme` — `light` | `dark` | `blue`, по умолчанию `dark`: светлая кнопка (для тёмного фона), тёмная или синяя (акцентный цвет, при наведении темнеет)
 - `leftSection` — `React.ReactNode`: иконка перед названием. Нет — без иконки
 - `position` — `bottom-start` | `bottom-end`, по умолчанию `bottom-start`: меню по левому или правому краю кнопки
@@ -72,7 +72,7 @@ const MobileMenu = () => (
     label="Menu"
     type="routes"
     size="sm"
-    variant="text"
+    variant="subtle"
     data={[
       { label: "Profile", href: "/", leftSection: <User /> },
       { label: "Technologies Stack", href: "/stack/", leftSection: <Stack /> },

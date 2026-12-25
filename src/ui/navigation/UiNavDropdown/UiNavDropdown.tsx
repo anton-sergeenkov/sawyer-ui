@@ -51,7 +51,7 @@ interface IProps {
   label: string
   data: IUiNavDropdownItem[]
   type?: TType
-  // Вид кнопки — общий с UiLinkButton (см. ui/shared/pill)
+  // Вид кнопки — общий с UiButton (см. ui/shared/pill)
   size?: TPillSize
   variant?: TPillVariant
   theme?: TPillTheme

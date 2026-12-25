@@ -6,59 +6,91 @@ import {
   pillIconClassName,
   pillOptions,
 } from "../../shared/pill"
-import type { TPillSize, TPillVariant } from "../../shared/pill"
+import type { TPillSize, TPillTheme, TPillVariant } from "../../shared/pill"
 
 import styles from "./styles.module.css"
 
 // Аналог в Mantine: https://mantine.dev/core/button/
 
 export const options = {
-  size: pillOptions.size,
-  variant: ["filled", "outline"],
+  ...pillOptions,
 }
 
-// filled — тёмная заливка, outline — тёмная рамка
-type TVariant = Extract<TPillVariant, "filled" | "outline">
-
-// Остальные атрибуты <button> (onClick, ref, id, aria-* и т.п.) передаются кнопке:
-// так её можно сделать целью выпадающего меню (Menu.Target из Mantine)
-interface IProps extends React.ComponentPropsWithRef<"button"> {
+interface ICommonProps {
+  className?: string
   children: React.ReactNode
-  // Вид кнопки — общий с UiLinkButton и UiNavDropdown (см. ui/shared/pill)
+  // Вид кнопки — общий с UiNavDropdown (см. ui/shared/pill)
   size?: TPillSize
-  variant?: TVariant
+  variant?: TPillVariant
+  theme?: TPillTheme
   // Иконки слева и справа от текста, например <DownloadSimple />
   leftSection?: React.ReactNode
   rightSection?: React.ReactNode
 }
 
-// Кнопка-пилюля для действий на странице. Ссылка в таком же виде — UiLinkButton
-const UiButton: React.FC<IProps> = (props) => {
+// Остальные атрибуты <a> или <button> (onClick, ref, id, aria-* и т.п.) передаются
+// элементу: так кнопку можно сделать целью выпадающего меню (Menu.Target из Mantine)
+type TAttributes<T extends "a" | "button"> = Omit<
+  React.ComponentPropsWithRef<T>,
+  keyof ICommonProps
+>
+
+interface ILinkProps extends ICommonProps, TAttributes<"a"> {
+  href: string
+}
+
+interface IButtonProps extends ICommonProps, TAttributes<"button"> {
+  href?: undefined
+}
+
+type TProps = ILinkProps | IButtonProps
+
+// Кнопка-пилюля. С href — ссылка <a>, без него — кнопка <button>
+const UiButton: React.FC<TProps> = (props) => {
   const {
     className,
     children,
     size = PILL_DEFAULTS.size,
-    variant = "filled",
+    variant = PILL_DEFAULTS.variant,
+    theme = PILL_DEFAULTS.theme,
     leftSection = null,
     rightSection = null,
-    type = "button",
     ...attributes
   } = props
 
-  return (
-    <button
-      {...attributes}
-      type={type}
-      className={cn(
-        getPillClassName({ size, variant, theme: "dark" }),
-        className,
-      )}
-    >
+  const classButton = cn(getPillClassName({ size, variant, theme }), className)
+
+  const content = (
+    <>
       {leftSection && <span className={pillIconClassName}>{leftSection}</span>}
       <span className={styles.label}>{children}</span>
       {rightSection && (
         <span className={pillIconClassName}>{rightSection}</span>
       )}
+    </>
+  )
+
+  if (attributes.href !== undefined) {
+    // По умолчанию ссылка открывается в новой вкладке, как у UiAnchor
+    const { target = "_blank", ...linkAttributes } = attributes
+
+    return (
+      <a
+        rel={target === "_blank" ? "noreferrer" : undefined}
+        {...linkAttributes}
+        target={target}
+        className={classButton}
+      >
+        {content}
+      </a>
+    )
+  }
+
+  const { type = "button", ...buttonAttributes } = attributes
+
+  return (
+    <button {...buttonAttributes} type={type} className={classButton}>
+      {content}
     </button>
   )
 }

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiProjectCards, { options } from "./UiProjectCards"
-import { options as optionsUiLink } from "../../common/UiLink"
+import { options as optionsUiAnchor } from "../../common/UiAnchor"
 
 import coverImage from "../../../../resources/img/card.svg"
 
@@ -47,7 +47,7 @@ const meta: Meta<typeof UiProjectCards> = {
       control: { type: "radio" },
     },
     themeLink: {
-      options: optionsUiLink.theme,
+      options: optionsUiAnchor.theme,
       control: { type: "radio" },
     },
     isOptions: {
