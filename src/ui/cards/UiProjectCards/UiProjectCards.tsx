@@ -13,88 +13,94 @@ export const options = {
 
 type TTheme = "light" | "dark" | "blue-violet" | "green-yellow"
 
-interface IProjectCardsClasses {
-  item: string
-}
-
 interface IUiProjectCardsItemLink {
-  name: string
-  link: string
+  label: string
+  href: string
 }
 
 export interface IUiProjectCardsItem {
   title: string
-  link: string
-  img: IStaticImageData | string
+  // Адрес ссылки-логотипа
+  href: string
+  // Логотип: импорт или адрес файла
+  src: IStaticImageData | string
   description: string
-  links: IUiProjectCardsItemLink[]
+  // Ссылки внизу карточки
+  links?: IUiProjectCardsItemLink[]
 }
 
 interface IProps {
+  data: IUiProjectCardsItem[]
   theme?: TTheme
+  // Тема ссылок внизу карточки (см. UiAnchor)
   themeLink?: TThemeUiAnchor
-  classes?: IProjectCardsClasses
-  items: IUiProjectCardsItem[]
-  isOptions?: boolean
+  // Кнопка ⋮ в углу карточки: меню с теми же ссылками
+  withOptions?: boolean
+  className?: string
+  // Классы внутренних элементов: item — карточка
+  classNames?: { item?: string }
 }
 
 // Сетка карточек: логотип, заголовок, описание и ссылки.
 // При наведении карточка приподнимается
 const UiProjectCards: React.FC<IProps> = (props) => {
   const {
+    data,
     theme = "light",
-    classes = {
-      item: "",
-    },
     themeLink = "dark-arrow",
-    items,
-    isOptions = false,
+    withOptions = false,
+    className,
+    classNames,
   } = props
 
-  const stylesTheme = checkTheme(theme, styles)
-
   return (
-    <div className={cn(styles.gridContainer, stylesTheme)}>
-      {items.map((element, index) => (
-        <div className={cn(styles.gridItem, classes.item)} key={index}>
-          <a
-            href={element.link}
-            className={styles.logo}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {/* alt — название: у ссылки-логотипа нет другого текста */}
-            <img
-              className={styles.logoImg}
-              src={
-                typeof element.img === "string" ? element.img : element.img.src
-              }
-              alt={element.title}
-            />
-          </a>
+    <div
+      className={cn(styles.gridContainer, checkTheme(theme, styles), className)}
+    >
+      {data.map((element, index) => {
+        const { title, href, src, description, links = [] } = element
 
-          <div className={styles.gridContent}>
-            <h3 className={styles.header}>{element.title}</h3>
-            <div className={styles.description}>{element.description}</div>
+        return (
+          <div className={cn(styles.gridItem, classNames?.item)} key={index}>
+            <a
+              href={href}
+              className={styles.logo}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {/* alt — название: у ссылки-логотипа нет другого текста */}
+              <img
+                className={styles.logoImg}
+                src={typeof src === "string" ? src : src.src}
+                alt={title}
+              />
+            </a>
 
-            {element.links.length > 0 && (
-              <div className={styles.links}>
-                {element.links.map((itemLink, indexLink) => (
-                  <UiAnchor
-                    href={itemLink.link}
-                    theme={themeLink}
-                    key={indexLink}
-                  >
-                    {itemLink.name}
-                  </UiAnchor>
-                ))}
-              </div>
-            )}
+            <div className={styles.gridContent}>
+              <h3 className={styles.header}>{title}</h3>
+              <div className={styles.description}>{description}</div>
 
-            {isOptions && <UiOptions options={element.links} />}
+              {links.length > 0 && (
+                <div className={styles.links}>
+                  {links.map((link, indexLink) => (
+                    <UiAnchor
+                      href={link.href}
+                      theme={themeLink}
+                      key={indexLink}
+                    >
+                      {link.label}
+                    </UiAnchor>
+                  ))}
+                </div>
+              )}
+
+              {withOptions && links.length > 0 && (
+                <UiOptions className={styles.options} data={links} />
+              )}
+            </div>
           </div>
-        </div>
-      ))}
+        )
+      })}
     </div>
   )
 }

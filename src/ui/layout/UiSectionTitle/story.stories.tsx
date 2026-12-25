@@ -34,7 +34,7 @@ export const WithAction: Story = {
     eyebrow: "Stack",
     title: "Technologies I work with",
     description: undefined,
-    action: { title: "All technologies", href: "/stack/" },
+    action: { label: "All technologies", href: "/stack/" },
   },
 }
 

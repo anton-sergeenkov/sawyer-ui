@@ -46,6 +46,8 @@ const preview: Preview = {
           "Layout",
           "cards",
           "Cards",
+          "surfaces",
+          "Surfaces",
           "new",
           "New",
           "*",

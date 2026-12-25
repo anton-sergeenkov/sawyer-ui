@@ -9,8 +9,8 @@ export const options = {
 
 export type TTheme = "blue-violet" | "blue-violet-darker" | "green-yellow"
 
-interface IProps {
-  className?: string
+// Остальные атрибуты <div> (id, ref, aria-* и т.п.) передаются панели
+interface IProps extends React.ComponentPropsWithRef<"div"> {
   children: React.ReactNode
   // Градиент фона
   theme?: TTheme
@@ -19,12 +19,13 @@ interface IProps {
 // Панель с градиентным фоном, скруглением и внутренними отступами.
 // Раскладку содержимого задаёт приложение через className
 const UiGradientPanel: React.FC<IProps> = (props) => {
-  const { className, children, theme = "blue-violet" } = props
-
-  const stylesTheme = checkTheme(theme, styles)
+  const { children, theme = "blue-violet", className, ...attributes } = props
 
   return (
-    <div className={cn(styles.container, stylesTheme, className)}>
+    <div
+      {...attributes}
+      className={cn(styles.container, checkTheme(theme, styles), className)}
+    >
       {children}
     </div>
   )

@@ -78,7 +78,6 @@ export const Contact: Story = {
         />
         <div className={styles.actions}>
           <UiButton
-            className={styles.button}
             href="https://t.me/"
             theme="dark"
             leftSection={<TelegramLogo weight="fill" />}
@@ -86,7 +85,6 @@ export const Contact: Story = {
             Message on Telegram
           </UiButton>
           <UiButton
-            className={styles.button}
             href="mailto:mail@example.com"
             target="_self"
             variant="outline"

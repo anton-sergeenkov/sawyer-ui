@@ -6,33 +6,33 @@ import { options as optionsUiAnchor } from "../../form/UiAnchor"
 import coverImage from "../../../../resources/img/card.svg"
 
 // Описания разной длины: ссылки всё равно на одной линии внизу карточек
-const items = [
+const data = [
   {
     title: "Title",
-    link: "https://www.youtube.com/",
-    img: coverImage,
+    href: "https://www.youtube.com/",
+    src: coverImage,
     description: "School of Frontend Development, courses and mentoring",
     links: [
-      { name: "Instagram", link: "https://www.instagram.com/" },
-      { name: "YouTube", link: "https://www.youtube.com/" },
+      { label: "Instagram", href: "https://www.instagram.com/" },
+      { label: "YouTube", href: "https://www.youtube.com/" },
     ],
   },
   {
     title: "Blog",
-    link: "https://www.youtube.com/",
-    img: coverImage,
+    href: "https://www.youtube.com/",
+    src: coverImage,
     description: "Short description",
-    links: [{ name: "Website", link: "https://www.youtube.com/" }],
+    links: [{ label: "Website", href: "https://www.youtube.com/" }],
   },
   {
     title: "Articles",
-    link: "https://www.youtube.com/",
-    img: coverImage,
+    href: "https://www.youtube.com/",
+    src: coverImage,
     description:
       "A longer description of the project that takes several lines in the card",
     links: [
-      { name: "Telegram Channel", link: "https://telegram.org/" },
-      { name: "GitHub", link: "https://github.com/" },
+      { label: "Telegram Channel", href: "https://telegram.org/" },
+      { label: "GitHub", href: "https://github.com/" },
     ],
   },
 ]
@@ -50,15 +50,15 @@ const meta: Meta<typeof UiProjectCards> = {
       options: optionsUiAnchor.theme,
       control: { type: "radio" },
     },
-    isOptions: {
+    withOptions: {
       control: { type: "boolean" },
     },
   },
   args: {
     theme: "light",
     themeLink: "dark-arrow",
-    items,
-    isOptions: true,
+    data,
+    withOptions: false,
   },
   decorators: [
     (Story) => (
@@ -75,4 +75,28 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+export const WithOptions: Story = {
+  args: {
+    withOptions: true,
+  },
+}
+
+export const Dark: Story = {
+  args: {
+    theme: "dark",
+  },
+}
+
+export const BlueViolet: Story = {
+  args: {
+    theme: "blue-violet",
+  },
+}
+
+export const GreenYellow: Story = {
+  args: {
+    theme: "green-yellow",
+  },
 }

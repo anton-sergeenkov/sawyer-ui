@@ -9,11 +9,11 @@ const meta: Meta<typeof UiHeader> = {
   component: UiHeader,
   tags: ["autodocs"],
   argTypes: {
-    fullWidth: { control: { type: "boolean" } },
+    fluid: { control: { type: "boolean" } },
   },
   args: {
     children: <Header />,
-    fullWidth: false,
+    fluid: false,
   },
   decorators: [
     (Story) => (

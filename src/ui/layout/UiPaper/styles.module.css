@@ -9,5 +9,4 @@
 }
 .containerShadow {
   box-shadow: var(--box-shadow);
-  border-top: 1px solid var(--color-yellow-brown);
 }

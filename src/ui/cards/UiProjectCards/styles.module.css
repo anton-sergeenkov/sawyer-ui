@@ -45,7 +45,6 @@
   padding: 10px;
   padding-bottom: 5px;
 
-  /* Обычное начертание: до Roboto 700 в пакете заголовок так и рисовался */
   .header {
     margin: 0;
     margin-bottom: 6px;
@@ -67,6 +66,13 @@
   margin-top: auto;
   padding-top: 8px;
   font-size: 14px;
+}
+
+/* Кнопка ⋮ — в правом верхнем углу карточки, поверх логотипа */
+.options {
+  position: absolute;
+  top: 20px;
+  right: 20px;
 }
 
 /***************************************************
@@ -105,6 +111,14 @@ THEME
   .header,
   .description {
     color: var(--color-white);
+  }
+  /* Ссылки UiAnchor рассчитаны на светлый фон — на тёмном они белые */
+  .links a {
+    border-color: var(--color-gray-60);
+    color: var(--color-white);
+  }
+  .links a:hover {
+    border-color: currentColor;
   }
 }
 .item--blue-violet {

@@ -1,7 +1,6 @@
 .wrapper {
   border-bottom: 1px solid var(--color-gray-30);
   background-color: var(--color-white);
-  /* background-color: var(--color-gray-10); */
 }
 .container {
   height: var(--height-header);
@@ -16,16 +15,13 @@ COMMON
 .container ul {
   display: flex;
   align-items: center;
+  gap: 15px;
   margin: 0;
   padding: 0;
   font-size: 14px;
 }
 .container ul li {
-  margin-right: 15px;
   list-style-type: none;
-}
-.container ul li:last-child {
-  margin-right: 0;
 }
 .container ul li a {
   text-decoration: none;

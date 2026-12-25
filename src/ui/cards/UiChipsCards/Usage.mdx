@@ -24,7 +24,7 @@ import type { IUiChipsCardsItem } from "../../cards/UiChipsCards"
 
 Пропсы:
 
-- `list` — `IUiChipsCardsItem[]`: `title` — заголовок, `icon` — иконка, например из `@phosphor-icons/react` (необязательна), `items` — подписи плашек
+- `data` — `IUiChipsCardsItem[]`: `title` — заголовок, `icon` — иконка, например из `@phosphor-icons/react` (необязательна), `items` — подписи плашек
 - `className` — дополнительный класс
 
 ```tsx
@@ -41,5 +41,5 @@ const LIST_STACK: IUiChipsCardsItem[] = [
   { title: "Backend", icon: <HardDrives />, items: ["Node.js"] },
 ]
 
-const Stack = () => <UiChipsCards list={LIST_STACK} />
+const Stack = () => <UiChipsCards data={LIST_STACK} />
 ```

@@ -3,58 +3,47 @@ import { checkTheme } from "../../../utils"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/container/
+
 export const options = {
-  theme: ["basic", "header-footer"],
-  background: [
-    "blue-white",
-    "blue-violet",
-    "blue-violet-darker",
-    "green-yellow",
-  ],
+  theme: ["blue-white", "blue-violet", "blue-violet-darker", "green-yellow"],
 }
 
-type TTheme = "basic" | "header-footer"
-export type TBackground =
+export type TTheme =
   "blue-white" | "blue-violet" | "blue-violet-darker" | "green-yellow"
 
-interface IProps {
-  theme?: TTheme
-  // Фон на всю ширину экрана; без него секция прозрачная
-  background?: TBackground
-  className?: string
+// Остальные атрибуты <div> (id, ref, aria-* и т.п.) передаются секции
+interface IProps extends React.ComponentPropsWithRef<"div"> {
   children: React.ReactNode
-  isSpacingX?: boolean
-  isSpacingY?: boolean
-  fullWidth?: boolean
+  // Фон на всю ширину экрана; без темы секция прозрачная
+  theme?: TTheme
+  // Содержимое на всю ширину экрана, без ограничения 1150px
+  fluid?: boolean
+  // Отступы по бокам
+  withPaddingX?: boolean
+  // Отступы сверху и снизу
+  withPaddingY?: boolean
 }
 
+// Секция страницы: содержимое по центру, фон — на всю ширину экрана
 const UiSection: React.FC<IProps> = (props) => {
   const {
-    theme = "basic",
-    background,
-    className,
     children,
-    isSpacingX = true,
-    isSpacingY = true,
-    fullWidth = false,
+    theme,
+    fluid = false,
+    withPaddingX = true,
+    withPaddingY = true,
+    className,
+    ...attributes
   } = props
 
-  const stylesTheme = checkTheme(theme, styles)
-
   return (
-    <div
-      className={cn(
-        styles.wrapper,
-        background && styles[`background--${background}`],
-        className,
-      )}
-    >
+    <div {...attributes} className={cn(checkTheme(theme, styles), className)}>
       <div
         className={cn(
-          !fullWidth && styles.sectionMaxWidth,
-          isSpacingX && styles.sectionPaddingX,
-          isSpacingY && styles.sectionPaddingY,
-          stylesTheme,
+          !fluid && styles.sectionMaxWidth,
+          withPaddingX && styles.sectionPaddingX,
+          withPaddingY && styles.sectionPaddingY,
         )}
       >
         {children}

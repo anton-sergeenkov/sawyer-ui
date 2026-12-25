@@ -2,28 +2,20 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiOptions from "./UiOptions"
 
-const items = [
-  { name: "Instagram", link: "https://www.instagram.com/" },
-  { name: "YouTube", link: "https://www.youtube.com/" },
-]
-
 const meta: Meta<typeof UiOptions> = {
   title: "Surfaces/UiOptions",
   component: UiOptions,
   tags: ["autodocs"],
   args: {
-    options: items,
+    data: [
+      { label: "Instagram", href: "https://www.instagram.com/" },
+      { label: "YouTube", href: "https://www.youtube.com/" },
+    ],
   },
   decorators: [
     (Story) => (
       <div
-        style={{
-          backgroundColor: "#fff",
-          padding: "10px",
-          width: "200px",
-          height: "200px",
-          position: "relative",
-        }}
+        style={{ backgroundColor: "#fff", padding: "20px", height: "200px" }}
       >
         <Story />
       </div>

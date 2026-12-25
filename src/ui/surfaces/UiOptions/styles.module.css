@@ -1,39 +1,44 @@
-/* Серый круг в правом верхнем углу карточки */
-.container {
-  position: absolute;
-  top: 20px;
-  right: 20px;
+/* Серый круг с иконкой */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
-  background-color: var(--color-gray-30);
-  border-radius: 50%;
-}
-
-/* Круглая кнопка-иконка (Mantine ActionIcon) на весь круг. Стили Mantine
-   лежат в @layer mantine, поэтому правила ниже их перекрывают */
-.button {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 8px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  overflow: visible;
   font-size: 24px; /* размер иконки: иконки Phosphor по умолчанию 1em */
-  color: rgba(0, 0, 0, 0.54);
-  background-color: transparent;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--color-gray-80);
+  background-color: var(--color-gray-30);
+  cursor: pointer;
+  transition: background-color 0.15s;
 }
-.button:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+/* data-expanded ставит Mantine на кнопку, пока меню открыто */
+.button:hover,
+.button[data-expanded] {
+  background-color: var(--color-gray-35);
 }
-@media (hover: none) {
-  .button:hover {
-    background-color: transparent;
-  }
+.button:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
 }
 
-.icon {
-  color: var(--color-gray-80);
+/***************************************************
+DROPDOWN
+Классы Mantine Menu (dropdown, item).
+Вид списка и пунктов — общий с UiNavDropdown (ui/shared/dropdown)
+/***************************************************/
+.dropdown {
+  min-width: 160px;
+  padding: 6px;
+}
+
+.item {
+  font-size: 14px;
+}
+/* focus — выбор стрелками */
+.item:hover,
+.item:focus {
+  background-color: var(--color-gray-10);
 }

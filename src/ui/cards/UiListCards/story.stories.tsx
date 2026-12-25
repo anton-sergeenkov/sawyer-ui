@@ -8,12 +8,12 @@ const meta: Meta<typeof UiListCards> = {
   component: UiListCards,
   tags: ["autodocs"],
   argTypes: {
-    list: {
+    data: {
       control: false,
     },
   },
   args: {
-    list: [
+    data: [
       {
         title: "Hard Skills",
         icon: <Lightning />,
@@ -68,7 +68,7 @@ export const Basic: Story = {
 
 export const WithoutIcons: Story = {
   args: {
-    list: [
+    data: [
       {
         title: "Responsibilities",
         items: [

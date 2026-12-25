@@ -16,7 +16,7 @@ import type { IUiSectionTitleAction } from "../../layout/UiSectionTitle"
 
 ### Usage
 
-- Заголовок секции страницы: надзаголовок капсом акцентного цвета, заголовок `h2` и описание
+- Заголовок секции страницы: надзаголовок капсом акцентного цвета, заголовок и описание
 - Справа может стоять ссылка со стрелкой, например «All technologies». На узком экране она переносится под заголовок
 - Ссылка — `linkComponent` из `UiProvider`, без него обычный `a`. При наведении стрелка сдвигается вправо
 - Отступ снизу 40px, при ширине экрана до 768px — 28px, и заголовок мельче
@@ -26,7 +26,8 @@ import type { IUiSectionTitleAction } from "../../layout/UiSectionTitle"
 - `title` — заголовок
 - `eyebrow` — надзаголовок; необязателен
 - `description` — описание под заголовком; необязательно
-- `action` — `IUiSectionTitleAction`: `title` и `href` ссылки справа; необязательна
+- `order` — уровень заголовка от 1 до 6, по умолчанию 2 (`h2`). Если это главный заголовок страницы, нужен `order={1}`. На размер шрифта не влияет
+- `action` — `IUiSectionTitleAction`: `label` и `href` ссылки справа; необязательна
 - `className` — дополнительный класс
 
 ```tsx
@@ -37,7 +38,7 @@ const SectionStack = () => (
     <UiSectionTitle
       eyebrow="Stack"
       title="Technologies I work with"
-      action={{ title: "All technologies", href: "/stack/" }}
+      action={{ label: "All technologies", href: "/stack/" }}
     />
   </section>
 )

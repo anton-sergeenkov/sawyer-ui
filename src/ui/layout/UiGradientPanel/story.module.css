@@ -18,8 +18,3 @@
   flex-wrap: wrap;
   gap: 12px;
 }
-
-/* Кнопки sawyer-ui рисуются жирным — в портфолио обычное начертание */
-.button {
-  font-weight: 400;
-}

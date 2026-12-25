@@ -8,12 +8,12 @@ const meta: Meta<typeof UiChipsCards> = {
   component: UiChipsCards,
   tags: ["autodocs"],
   argTypes: {
-    list: {
+    data: {
       control: false,
     },
   },
   args: {
-    list: [
+    data: [
       {
         title: "Frontend",
         icon: <Browser />,
@@ -64,7 +64,7 @@ export const Basic: Story = {
 
 export const WithoutIcons: Story = {
   args: {
-    list: [
+    data: [
       { title: "Languages", items: ["JavaScript", "TypeScript", "Python"] },
       { title: "Testing", items: ["Vitest", "Cypress", "Playwright"] },
       { title: "Design", items: ["Figma"] },

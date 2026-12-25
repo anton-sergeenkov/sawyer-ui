@@ -1,5 +1,6 @@
 import cn from "classnames"
 import { Tabs } from "@mantine/core"
+import type { TitleOrder } from "@mantine/core"
 import { useMediaQuery } from "@mantine/hooks"
 import { ArrowUpRight } from "@phosphor-icons/react"
 
@@ -34,6 +35,9 @@ interface IProps {
   data: IUiQrPanelItem[]
   // Текст кнопки-ссылки рядом с кодом
   buttonLabel?: string
+  // Уровень заголовка рядом с кодом: 2 — h2, 3 — h3 и т.д.
+  // На размер шрифта не влияет
+  order?: TitleOrder
   // Наименьшая сетка кодов, нарисованных по value (см. UiQrCode)
   minModules?: number
   className?: string
@@ -42,7 +46,9 @@ interface IProps {
 // Панель с QR-кодами: слева список, справа код выбранного пункта.
 // Первый пункт выбран сразу
 const UiQrPanel: React.FC<IProps> = (props) => {
-  const { data, buttonLabel = "Open", minModules, className } = props
+  const { data, buttonLabel = "Open", order = 3, minModules, className } = props
+
+  const Heading = `h${order}` as const
 
   const isRow = useMediaQuery(MEDIA_ROW)
 
@@ -94,7 +100,7 @@ const UiQrPanel: React.FC<IProps> = (props) => {
             />
 
             <div className={styles.details}>
-              <h3 className={styles.title}>{label}</h3>
+              <Heading className={styles.title}>{label}</Heading>
               {link && (
                 <>
                   <p className={styles.text}>{link.label}</p>

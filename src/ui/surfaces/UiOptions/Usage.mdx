@@ -4,10 +4,36 @@
 
 ```ts
 import { UiOptions } from "sawyer-ui"
+import type { IUiOptionsItem } from "sawyer-ui"
 ```
 
 ### Internal
 
 ```ts
 import UiOptions from "../../surfaces/UiOptions"
+import type { IUiOptionsItem } from "../../surfaces/UiOptions"
+```
+
+### Usage
+
+- Круглая кнопка ⋮ 40px с меню ссылок, например в углу карточки. Ссылки открываются в новой вкладке
+- Меню закрывается по клику на пункт, клику мимо и Esc, пункты переключаются стрелками
+- Место кнопки задаёт приложение через `className`, например `position: absolute` в углу карточки
+
+Пропсы:
+
+- `data` — `IUiOptionsItem[]`: `label` — текст пункта, `href` — адрес
+- `label` — название кнопки для скринридера, по умолчанию `Options`
+- `className` — дополнительный класс кнопки
+
+```tsx
+import { UiOptions } from "sawyer-ui"
+import type { IUiOptionsItem } from "sawyer-ui"
+
+const LIST_LINKS: IUiOptionsItem[] = [
+  { label: "Website", href: "https://example.com/" },
+  { label: "GitHub", href: "https://github.com/" },
+]
+
+const Options = () => <UiOptions data={LIST_LINKS} label="Project links" />
 ```

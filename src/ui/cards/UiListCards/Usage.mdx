@@ -26,7 +26,7 @@ import type { IUiListCardsItem } from "../../cards/UiListCards"
 
 Пропсы:
 
-- `list` — `IUiListCardsItem[]`: `title` — заголовок, `icon` — иконка, например из `@phosphor-icons/react` (необязательна), `items` — пункты списка
+- `data` — `IUiListCardsItem[]`: `title` — заголовок, `icon` — иконка, например из `@phosphor-icons/react` (необязательна), `items` — пункты списка
 - `className` — дополнительный класс
 
 ```tsx
@@ -47,5 +47,5 @@ const LIST_SUMMARY: IUiListCardsItem[] = [
   },
 ]
 
-const Summary = () => <UiListCards list={LIST_SUMMARY} />
+const Summary = () => <UiListCards data={LIST_SUMMARY} />
 ```

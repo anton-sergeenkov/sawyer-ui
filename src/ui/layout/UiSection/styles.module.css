@@ -20,27 +20,18 @@ SECTION
 
 /***************************************************
 THEME
-/***************************************************/
-.item--basic {
-}
-.item--header-footer {
-  margin-bottom: 0;
-}
-
-/***************************************************
-BACKGROUND
 Фон обёртки — на всю ширину экрана
 /***************************************************/
 /* isolation: пятно (::before) с z-index: -1 рисуется над фоном,
    но под содержимым */
-.background--blue-white {
+.item--blue-white {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background-image: var(--bg-gradient-blue-white);
 }
 /* Мягкое сиреневое пятно в правом верхнем углу */
-.background--blue-white::before {
+.item--blue-white::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -57,14 +48,14 @@ BACKGROUND
   pointer-events: none;
 }
 
-.background--blue-violet {
+.item--blue-violet {
   background-image: var(--bg-gradient-blue-violet);
 }
 
-.background--blue-violet-darker {
+.item--blue-violet-darker {
   background-image: var(--bg-gradient-blue-violet-darker);
 }
 
-.background--green-yellow {
+.item--green-yellow {
   background-image: var(--bg-gradient-green-yellow);
 }

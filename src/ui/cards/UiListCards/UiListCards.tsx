@@ -1,5 +1,7 @@
 import cn from "classnames"
 
+import { CardHead, cardClassName } from "../../shared/card"
+
 import styles from "./styles.module.css"
 
 export interface IUiListCardsItem {
@@ -11,26 +13,23 @@ export interface IUiListCardsItem {
 }
 
 interface IProps {
-  list: IUiListCardsItem[]
+  data: IUiListCardsItem[]
   className?: string
 }
 
 // Карточки в две колонки «газетой»: иконка и заголовок, под ними — список
 const UiListCards: React.FC<IProps> = (props) => {
-  const { list, className } = props
+  const { data, className } = props
 
   return (
     <div className={cn(styles.container, className)}>
-      {list.map((element, index) => (
-        <article className={styles.card} key={index}>
-          <div className={styles.head}>
-            {element.icon && (
-              <span className={styles.icon} aria-hidden="true">
-                {element.icon}
-              </span>
-            )}
-            <h3 className={styles.title}>{element.title}</h3>
-          </div>
+      {data.map((element, index) => (
+        <article className={cn(styles.card, cardClassName)} key={index}>
+          <CardHead
+            title={element.title}
+            icon={element.icon}
+            titleClassName={styles.title}
+          />
 
           <ul className={styles.items}>
             {element.items.map((item, itemIndex) => (
