@@ -3,6 +3,7 @@ import { checkTheme } from "../../../utils"
 import UiAnchor from "../../navigation/UiAnchor"
 import type { TTheme as TThemeUiAnchor } from "../../navigation/UiAnchor"
 import UiOptions from "../../navigation/UiOptions"
+import { cardClassName } from "../../shared/card"
 import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
@@ -61,7 +62,10 @@ const UiProjectCards: React.FC<IProps> = (props) => {
         const { title, href, src, description, links = [] } = element
 
         return (
-          <div className={cn(styles.gridItem, classNames?.item)} key={index}>
+          <div
+            className={cn(cardClassName, styles.gridItem, classNames?.item)}
+            key={index}
+          >
             <a
               href={href}
               className={styles.logo}

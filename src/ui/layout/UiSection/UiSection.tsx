@@ -6,15 +6,30 @@ import styles from "./styles.module.css"
 // Аналог в Mantine: https://mantine.dev/core/container/
 
 export const options = {
-  theme: ["blue-white", "blue-violet", "blue-violet-darker", "green-yellow"],
+  component: ["div", "section"],
+  theme: [
+    "blue-gray",
+    "blue-white",
+    "blue-violet",
+    "blue-violet-darker",
+    "green-yellow",
+  ],
 }
 
-type TTheme =
-  "blue-white" | "blue-violet" | "blue-violet-darker" | "green-yellow"
+type TComponent = "div" | "section"
 
-// Остальные атрибуты <div> (id, ref, aria-* и т.п.) передаются секции
-interface IProps extends React.ComponentPropsWithRef<"div"> {
+type TTheme =
+  | "blue-gray"
+  | "blue-white"
+  | "blue-violet"
+  | "blue-violet-darker"
+  | "green-yellow"
+
+// Остальные атрибуты (id, ref, aria-* и т.п.) передаются секции
+interface IProps extends React.ComponentPropsWithRef<"section"> {
   children: React.ReactNode
+  // HTML-тег
+  component?: TComponent
   // Фон на всю ширину экрана; без темы секция прозрачная
   theme?: TTheme
   // Содержимое на всю ширину экрана, без ограничения 1150px
@@ -29,6 +44,7 @@ interface IProps extends React.ComponentPropsWithRef<"div"> {
 const UiSection: React.FC<IProps> = (props) => {
   const {
     children,
+    component = "div",
     theme,
     fluid = false,
     withPaddingX = true,
@@ -37,8 +53,14 @@ const UiSection: React.FC<IProps> = (props) => {
     ...attributes
   } = props
 
+  // Для TypeScript тег один: у <div> и <section> разный тип ref
+  const Component = component as "section"
+
   return (
-    <div {...attributes} className={cn(checkTheme(theme, styles), className)}>
+    <Component
+      {...attributes}
+      className={cn(checkTheme(theme, styles), className)}
+    >
       <div
         className={cn(
           !fluid && styles.sectionMaxWidth,
@@ -48,7 +70,7 @@ const UiSection: React.FC<IProps> = (props) => {
       >
         {children}
       </div>
-    </div>
+    </Component>
   )
 }
 

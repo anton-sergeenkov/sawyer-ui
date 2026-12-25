@@ -4,12 +4,12 @@
   gap: 20px;
 }
 
+/* Рамка, скругление и лёгкая тень — общие для карточек (ui/shared/card) */
 .gridItem {
   position: relative;
   display: flex;
   flex-direction: column;
   padding: 10px;
-  border-radius: var(--border-radius-card);
   transition:
     box-shadow 0.2s,
     transform 0.2s;
@@ -110,6 +110,7 @@ THEME
 }
 .item--dark {
   .gridItem {
+    border-color: transparent;
     background-color: var(--color-gray-80);
   }
   .header,
@@ -128,7 +129,6 @@ THEME
 .item--blue-violet {
   .gridItem {
     background-image: var(--bg-gradient-blue-blue-violet);
-    border: 1px solid var(--color-gray-30);
   }
 }
 .item--green-yellow {

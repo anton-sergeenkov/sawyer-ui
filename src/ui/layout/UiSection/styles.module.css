@@ -22,6 +22,10 @@ SECTION
 THEME
 Фон обёртки — на всю ширину экрана
 /***************************************************/
+.item--blue-gray {
+  background-color: var(--color-blue-gray-lighter);
+}
+
 /* isolation: пятно (::before) с z-index: -1 рисуется над фоном,
    но под содержимым */
 .item--blue-white {

@@ -21,7 +21,9 @@ import UiSection from "../../layout/UiSection"
 Пропсы:
 
 - `children` — содержимое
+- `component` — HTML-тег: `div` (по умолчанию) или `section` — для раздела страницы с заголовком
 - `theme` — фон, необязателен:
+  - `blue-gray` — ровный серо-голубой, как у `UiFooter`
   - `blue-white` — светло-голубой в белый, с сиреневым пятном в правом верхнем углу
   - `blue-violet` — голубой в фиолетовый
   - `blue-violet-darker` — тот же переход, насыщеннее
@@ -30,7 +32,7 @@ import UiSection from "../../layout/UiSection"
 - `withPaddingX` — отступы по бокам, по умолчанию `true`
 - `withPaddingY` — отступы сверху и снизу 25px, по умолчанию `true`
 - `className` — дополнительный класс
-- Остальные атрибуты `<div>` (`id`, `ref`, `aria-*`) передаются секции
+- Остальные атрибуты (`id`, `ref`, `aria-*`) передаются секции
 
 Чтобы добавить фон: значение в `options.theme` и `TTheme` в `UiSection.tsx` и класс `.item--название` в `styles.module.css`
 
@@ -38,7 +40,7 @@ import UiSection from "../../layout/UiSection"
 import { UiSection, UiSectionTitle } from "sawyer-ui"
 
 const SectionStack = () => (
-  <UiSection id="stack" theme="blue-white">
+  <UiSection component="section" id="stack" theme="blue-white">
     <UiSectionTitle eyebrow="Stack" title="All technologies I work with" />
   </UiSection>
 )
