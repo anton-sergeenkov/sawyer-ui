@@ -16,15 +16,13 @@ const meta: Meta<typeof UiAlert> = {
       options: options.variant,
       control: { type: "radio" },
     },
-    noSpacing: { control: { type: "boolean" } },
-    isShow: { control: { type: "boolean" } },
+    opened: { control: { type: "boolean" } },
   },
   args: {
     children: "Text for Notification",
     type: "success",
-    variant: "standard",
-    noSpacing: true,
-    isShow: true,
+    variant: "light",
+    opened: true,
   },
   decorators: [
     (Story) => (
@@ -42,8 +40,23 @@ type Story = StoryObj<typeof meta>
 export const Basic: Story = {
   args: {},
 }
+
+export const Outline: Story = {
+  args: {
+    type: "info",
+    variant: "outline",
+  },
+}
+
+export const Filled: Story = {
+  args: {
+    type: "warning",
+    variant: "filled",
+  },
+}
+
 export const CloseButton: Story = {
   args: {
-    setIsShow: fn(),
+    onClose: fn(),
   },
 }

@@ -1,0 +1,46 @@
+/***************************************************
+LIST
+/***************************************************/
+/* Линия под вкладками. Не помещаются в ряд — переносятся на следующий */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  border-bottom: 1px solid var(--color-gray-30);
+}
+
+/* margin-bottom: подчёркивание выбранной вкладки лежит поверх линии */
+.tab {
+  margin: 0 0 -1px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-gray-80);
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.tab:hover {
+  color: var(--color-violet-blue-light);
+}
+.tab[data-active] {
+  border-color: var(--color-violet-blue-light);
+  color: var(--color-black-lighter);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/***************************************************
+PANEL
+/***************************************************/
+.panel {
+  padding-top: 20px;
+}

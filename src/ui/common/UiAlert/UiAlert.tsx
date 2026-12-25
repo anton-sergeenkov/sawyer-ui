@@ -1,5 +1,4 @@
 import { Alert } from "@mantine/core"
-import type { AlertProps } from "@mantine/core"
 import {
   CheckCircle,
   Info,
@@ -11,64 +10,75 @@ import {
 
 export const options = {
   type: ["success", "info", "warning", "error"],
-  variant: ["outlined", "standard", "filled"],
+  variant: ["light", "outline", "filled"],
 }
 
 type TType = "success" | "info" | "warning" | "error"
-type TVariant = "outlined" | "standard" | "filled"
+type TVariant = "light" | "outline" | "filled"
 
-// Цвет темы Mantine и иконка для каждого типа уведомления
-const TYPES: Record<TType, { color: string; icon: React.ReactNode }> = {
-  success: { color: "green", icon: <CheckCircle size={20} /> },
-  info: { color: "blue", icon: <Info size={20} /> },
-  warning: { color: "orange", icon: <Warning size={20} /> },
-  error: { color: "red", icon: <WarningCircle size={20} /> },
+interface IType {
+  // Цвет темы Mantine
+  color: string
+  // Заливка для filled: темнее, чтобы на ней читался белый текст
+  filledColor: string
+  icon: React.ReactNode
 }
 
-// Варианты оформления Mantine
-const VARIANTS: Record<TVariant, AlertProps["variant"]> = {
-  standard: "light",
-  outlined: "outline",
-  filled: "filled",
+const TYPES: Record<TType, IType> = {
+  success: {
+    color: "green",
+    filledColor: "#237a3b",
+    icon: <CheckCircle size={20} />,
+  },
+  info: { color: "blue", filledColor: "#1971c2", icon: <Info size={20} /> },
+  warning: {
+    color: "orange",
+    filledColor: "#c2410c",
+    icon: <Warning size={20} />,
+  },
+  error: {
+    color: "red",
+    filledColor: "#c92a2a",
+    icon: <WarningCircle size={20} />,
+  },
 }
 
-export interface IProps {
-  // Alert
+interface IProps {
+  children: React.ReactNode
   type?: TType
   variant?: TVariant
-  noSpacing?: boolean
-  children: React.ReactNode
-  // State
-  isShow: boolean
-  setIsShow?: React.Dispatch<React.SetStateAction<boolean>>
+  opened?: boolean
+  // Есть — справа крестик, по клику вызывается onClose
+  onClose?: () => void
+  className?: string
 }
 
-export const UiAlert: React.FC<IProps> = (props) => {
+// Уведомление с иконкой по типу
+const UiAlert: React.FC<IProps> = (props) => {
   const {
-    type = "info",
-    variant = "outlined",
-    noSpacing,
     children,
-    isShow,
-    setIsShow,
+    type = "info",
+    variant = "light",
+    opened = true,
+    onClose,
+    className,
   } = props
 
-  if (!isShow) {
+  if (!opened) {
     return null
   }
 
+  const { color, filledColor, icon } = TYPES[type]
+
   return (
-    // Уведомление в стандартном виде Mantine
     <Alert
-      color={TYPES[type].color}
-      variant={VARIANTS[variant]}
-      icon={TYPES[type].icon}
-      // Отступ сверху между блоками; noSpacing — без отступа
-      mt={noSpacing ? undefined : "var(--spacing-blocks)"}
-      // Кнопка закрытия — только если передан setIsShow
-      withCloseButton={!!setIsShow}
+      className={className}
+      color={variant === "filled" ? filledColor : color}
+      variant={variant}
+      icon={icon}
+      withCloseButton={!!onClose}
       closeButtonLabel="Close"
-      onClose={() => setIsShow?.(false)}
+      onClose={onClose}
     >
       {children}
     </Alert>

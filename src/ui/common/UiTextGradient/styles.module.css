@@ -1,27 +1,26 @@
-.item {
-  --blue-lightblue: 180deg, #5530ff, #66a6ff;
-  --green-blue: 0deg, #42d392, #66a6ff, #5530ff;
-  --darkblue-violet: right bottom, #162454, #533389, #0a9ed8, #7a359f;
-}
-
-/***************************************************
-THEME
-/***************************************************/
-.item--blue-lightblue {
-  background: -webkit-linear-gradient(var(--blue-lightblue));
-}
-.item--green-blue {
-  background: -webkit-linear-gradient(var(--green-blue));
-}
-.item--darkblue-violet {
-  background: -webkit-linear-gradient(var(--darkblue-violet));
-}
-
-/***************************************************
-STYLES
-/***************************************************/
+/* Текст прозрачный, сквозь него виден фон блока — градиент темы */
 .item {
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/***************************************************
+THEME
+background-image, а не background: иначе сбросится background-clip
+/***************************************************/
+.item--blue-lightblue {
+  background-image: linear-gradient(to left, #5530ff, #66a6ff);
+}
+.item--green-blue {
+  background-image: linear-gradient(to right, #42d392, #66a6ff, #5530ff);
+}
+.item--darkblue-violet {
+  background-image: linear-gradient(
+    to left,
+    #162454,
+    #533389,
+    #0a9ed8,
+    #7a359f
+  );
 }

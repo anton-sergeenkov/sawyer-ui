@@ -1,56 +1,54 @@
 import cn from "classnames"
+import { checkTheme } from "../../../utils"
 
 import styles from "./styles.module.css"
 
+// Аналоги в Mantine: https://mantine.dev/core/text/, https://mantine.dev/core/title/
+
 export const options = {
-  tag: ["h1", "h2", "h3", "p", "comment"],
+  component: ["h1", "h2", "h3", "p", "span"],
+  theme: ["gray"],
 }
 
-type TTag = "h1" | "h2" | "h3" | "p" | "comment"
+type TComponent = "h1" | "h2" | "h3" | "p" | "span"
 
-interface IProps {
-  className?: string
-  tag?: TTag
-  noSpacing?: boolean
+type TTheme = "gray"
+
+// Остальные атрибуты (id, aria-* и т.п.) передаются тегу
+interface IProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode
+  // HTML-тег: от него зависят размер шрифта и отступы
+  component?: TComponent
+  // Цвет текста; без темы — как у текста вокруг
+  theme?: TTheme
+  // Отступ снизу у заголовков, сверху и снизу — у абзаца
+  withSpacing?: boolean
 }
 
+// Заголовки и текст
 const UiTypography: React.FC<IProps> = (props) => {
-  const { className, tag, noSpacing = false, children } = props
+  const {
+    children,
+    component: Component = "span",
+    theme,
+    withSpacing = true,
+    className,
+    ...attributes
+  } = props
 
-  const classNoSpacing = noSpacing ? styles.noSpacing : ""
-
-  switch (tag) {
-    case "h1":
-      return (
-        <h1 className={cn(styles.h1, classNoSpacing, className)}>{children}</h1>
-      )
-
-    case "h2":
-      return (
-        <h2 className={cn(styles.h2, classNoSpacing, className)}>{children}</h2>
-      )
-
-    case "h3":
-      return (
-        <h3 className={cn(styles.h3, classNoSpacing, className)}>{children}</h3>
-      )
-
-    case "p":
-      return (
-        <p className={cn(styles.p, classNoSpacing, className)}>{children}</p>
-      )
-
-    case "comment":
-      return (
-        <span className={cn(styles.comment, classNoSpacing, className)}>
-          {children}
-        </span>
-      )
-
-    default:
-      return <span className={className}>{children}</span>
-  }
+  return (
+    <Component
+      {...attributes}
+      className={cn(
+        styles[Component],
+        checkTheme(theme, styles),
+        !withSpacing && styles.noSpacing,
+        className,
+      )}
+    >
+      {children}
+    </Component>
+  )
 }
 
 export default UiTypography

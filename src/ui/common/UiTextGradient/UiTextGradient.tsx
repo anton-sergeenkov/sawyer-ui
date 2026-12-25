@@ -3,25 +3,31 @@ import { checkTheme } from "../../../utils"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/text/ (variant="gradient")
+
 export const options = {
   theme: ["blue-lightblue", "green-blue", "darkblue-violet"],
 }
 
 type TTheme = "blue-lightblue" | "green-blue" | "darkblue-violet"
 
-interface IProps {
-  className?: string
-  theme?: TTheme
+// Остальные атрибуты <div> (id, ref, aria-* и т.п.) передаются блоку
+interface IProps extends React.ComponentPropsWithRef<"div"> {
   children: React.ReactNode
+  theme?: TTheme
 }
 
+// Текст с градиентной заливкой
 const UiTextGradient: React.FC<IProps> = (props) => {
-  const { theme, className, children } = props
-
-  const stylesTheme = checkTheme(theme, styles)
+  const { children, theme = "blue-lightblue", className, ...attributes } = props
 
   return (
-    <div className={cn(stylesTheme, styles.item, className)}>{children}</div>
+    <div
+      {...attributes}
+      className={cn(styles.item, checkTheme(theme, styles), className)}
+    >
+      {children}
+    </div>
   )
 }
 

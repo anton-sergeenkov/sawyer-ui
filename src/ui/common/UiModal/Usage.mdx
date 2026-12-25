@@ -14,23 +14,40 @@ import UiModal from "../../common/UiModal"
 
 ### Usage
 
-- Окно управляемое: открыто, пока `open` равен `true`
-- Закрывается кликом мимо окна и клавишей Esc (вызывается `onClose`), с `isContentClickClose` — и кликом по содержимому
-- `className` применяется к блоку с содержимым внутри окна
+- Окно по центру экрана, размер — по содержимому
+- Открыто, пока `opened` равен `true`. Закрывается кликом мимо окна и клавишей Esc: вызывается `onClose`
+- Окну нужно название для скринридера: `title` или, если видимого заголовка нет, `aria-label`
+
+Пропсы:
+
+- `children` — содержимое
+- `opened` — открыто ли окно
+- `onClose` — вызывается, когда окно закрывают
+- `title` — заголовок окна, необязателен
+- `aria-label` — название для скринридера, если нет `title`
+- `withCloseButton` — крестик в правом верхнем углу, по умолчанию `false`
+- `closeOnContentClick` — закрывать и кликом по содержимому, например по картинке, по умолчанию `false`
+- `trapFocus` — переносить фокус в окно при открытии и возвращать обратно при закрытии, по умолчанию `true`
+- `className` — класс блока с содержимым
 
 ```tsx
 import { useState } from "react"
 import { UiButton, UiModal } from "sawyer-ui"
 
 const SectionModal: React.FC = () => {
-  const [open, setOpen] = useState<boolean>(false)
+  const [opened, setOpened] = useState(false)
 
   return (
     <>
-      <UiButton onClick={() => setOpen(true)}>Open modal</UiButton>
+      <UiButton onClick={() => setOpened(true)}>Open modal</UiButton>
 
-      <UiModal open={open} onClose={() => setOpen(false)}>
-        <div>Content</div>
+      <UiModal
+        title="Modal window"
+        opened={opened}
+        onClose={() => setOpened(false)}
+        withCloseButton
+      >
+        Content
       </UiModal>
     </>
   )

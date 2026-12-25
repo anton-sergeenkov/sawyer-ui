@@ -43,11 +43,6 @@
 
 ---
 
-1. Провести ревью. Внести изменения если нужно
-2. Сравнить название пропсов с анаогичными компонентами в Mantine UI. Привести к стилю Mantine UI если нужно. Оставить наши пропсы theme
-
-Сделать для компонетов:
-
 ## New
 
 - 📌 UiAvatar
@@ -58,10 +53,14 @@
 
 ## Common
 
-- 📌 UiAlert
-- 📌 UiJsonFormatter
-- 📌 UiModal
-- 📌 UiTable
-- 📌 UiTabs
-- 📌 UiTextGradient
-- 📌 UiTypography
+- ✅ UiAlert
+- ✅ UiModal
+- ✅ UiTable
+- ✅ UiTabs
+- ✅ UiTextGradient
+- ✅ UiTypography
+
+---
+
+1. Провести ревью. Внести изменения если нужно
+2. Сравнить название пропсов с анаогичными компонентами в Mantine UI. Привести к стилю Mantine UI если нужно. Оставить наши пропсы theme

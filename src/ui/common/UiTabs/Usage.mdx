@@ -4,7 +4,7 @@
 
 ```ts
 import { UiTabs } from "sawyer-ui"
-import type { IUiTabsData } from "sawyer-ui"
+import type { IUiTabsItem } from "sawyer-ui"
 ```
 
 ### Internal
@@ -15,19 +15,24 @@ import UiTabs from "../../common/UiTabs"
 
 ### Usage
 
-- `data` — вкладки: название (`tab`) и компонент с содержимым (`content`)
-- Компоненты содержимого объявляются вне рендера, иначе при каждом рендере вкладка будет монтироваться заново
+- Вкладки в ряд над тонкой линией, выбранная подчёркнута акцентным цветом. Если в ряд не помещаются, переносятся на следующий
+- Первая вкладка выбрана сразу, стрелки ← → переключают вкладки с клавиатуры
+- На странице только содержимое выбранной вкладки: при переключении оно создаётся заново, и введённое в поля формы не сохраняется
+
+Пропсы:
+
+- `data` — `IUiTabsItem[]`: `label` — название вкладки, `content` — содержимое
+- `className` — дополнительный класс
+- `classNames` — классы внутренних элементов: `panel` — блок с содержимым
 
 ```tsx
 import { UiTabs } from "sawyer-ui"
+import type { IUiTabsItem } from "sawyer-ui"
 
-const TabProfile: React.FC = () => <div>Profile</div>
-const TabProjects: React.FC = () => <div>Projects</div>
+const LIST_TABS: IUiTabsItem[] = [
+  { label: "Profile", content: <p>Frontend developer</p> },
+  { label: "Projects", content: <p>Things I build and run</p> },
+]
 
-<UiTabs
-  data={[
-    { tab: "Profile", content: TabProfile },
-    { tab: "Projects", content: TabProjects },
-  ]}
-/>
+const About = () => <UiTabs data={LIST_TABS} />
 ```

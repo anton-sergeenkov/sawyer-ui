@@ -1,43 +1,52 @@
-import { useState } from "react"
+import cn from "classnames"
 import { Tabs } from "@mantine/core"
+
+import styles from "./styles.module.css"
 
 // https://mantine.dev/core/tabs/
 
-// Вкладка: название и компонент с её содержимым
-export interface IUiTabsData {
-  tab: string
-  content: React.FC
+export interface IUiTabsItem {
+  label: string
+  content: React.ReactNode
 }
 
-interface IUiTabs {
-  data: IUiTabsData[]
-  classNamePanel?: string
+interface IProps {
+  data: IUiTabsItem[]
+  className?: string
+  // Классы внутренних элементов: panel — блок с содержимым вкладки
+  classNames?: { panel?: string }
 }
 
-const UiTabs: React.FC<IUiTabs> = (props) => {
-  const { data, classNamePanel } = props
-
-  const [value, setValue] = useState<string | null>("0")
+// Вкладки: названия в ряд над тонкой линией, выбранная подчёркнута
+// акцентным цветом. Первая выбрана сразу
+const UiTabs: React.FC<IProps> = (props) => {
+  const { data, className, classNames } = props
 
   return (
-    // Вкладки в стандартном виде Mantine
-    <Tabs value={value} onChange={setValue} keepMounted={false}>
+    // Вкладки Mantine без его стилей: роли и переключение стрелками.
+    // keepMounted={false} — на странице только содержимое выбранной вкладки
+    <Tabs
+      unstyled
+      defaultValue="0"
+      keepMounted={false}
+      className={className}
+      classNames={{
+        list: styles.list,
+        tab: styles.tab,
+        panel: cn(styles.panel, classNames?.panel),
+      }}
+    >
       <Tabs.List>
         {data.map((element, index) => (
           <Tabs.Tab key={index} value={String(index)}>
-            {element.tab}
+            {element.label}
           </Tabs.Tab>
         ))}
       </Tabs.List>
 
       {data.map((element, index) => (
-        <Tabs.Panel
-          key={index}
-          value={String(index)}
-          pt="xs"
-          className={classNamePanel}
-        >
-          <element.content />
+        <Tabs.Panel key={index} value={String(index)}>
+          {element.content}
         </Tabs.Panel>
       ))}
     </Tabs>

@@ -15,7 +15,7 @@ const meta: Meta<typeof UiTextGradient> = {
   args: {
     theme: "blue-lightblue",
     children: (
-      <h2>
+      <h2 style={{ margin: 0, fontWeight: 300 }}>
         Lorem Ipsum is simply dummy text of the printing and typesetting
         industry
       </h2>
@@ -36,4 +36,16 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+export const GreenBlue: Story = {
+  args: {
+    theme: "green-blue",
+  },
+}
+
+export const DarkblueViolet: Story = {
+  args: {
+    theme: "darkblue-violet",
+  },
 }

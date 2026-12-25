@@ -15,15 +15,33 @@ import UiTable from "../../common/UiTable"
 
 ### Usage
 
-- `headers` — заголовки колонок
-- `fields` — строки: значения объекта выводятся по порядку, по одному в колонку
-- Если строк нет, вместо таблицы выводится уведомление «No results», которое можно закрыть
+- Таблица в белой карточке: тонкая рамка, скругление 16px, строки разделены линиями
+- Если таблица не помещается по ширине, она прокручивается вбок внутри карточки
+- Если строк нет, под заголовками выводится `nothingFoundMessage`
+
+Пропсы:
+
+- `data` — `IUiTableData`:
+  - `head` — заголовки колонок
+  - `body` — строки: массив значений в том же порядке, что и колонки. Значением может быть и компонент, например `UiAnchor`
+- `fullWidth` — на всю ширину контейнера, по умолчанию `false`: ширина по содержимому
+- `nothingFoundMessage` — текст, когда строк нет, по умолчанию `No results`
+- `className` — дополнительный класс
 
 ```tsx
-const users = [
+import { UiTable } from "sawyer-ui"
+
+const LIST_USERS = [
   { name: "Tony", age: 23 },
   { name: "Jack", age: 27 },
 ]
 
-<UiTable data={{ headers: ["Name", "Age"], fields: users }} />
+const Users = () => (
+  <UiTable
+    data={{
+      head: ["Name", "Age"],
+      body: LIST_USERS.map((user) => [user.name, user.age]),
+    }}
+  />
+)
 ```

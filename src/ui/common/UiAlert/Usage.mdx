@@ -14,32 +14,38 @@ import UiAlert from "../../common/UiAlert"
 
 ### Usage
 
-- Alert может показываться при успешном / неуспешном выполнении запроса на сервер
+- Уведомление, например об успешном или неуспешном запросе на сервер
+- Цвет и иконка зависят от `type`
+- Внешних отступов у уведомления нет, их задаёт приложение
+
+Пропсы:
+
+- `children` — текст
+- `type` — `success` | `info` | `warning` | `error`, по умолчанию `info`
+- `variant` — вид:
+  - `light` (по умолчанию) — светлая заливка
+  - `outline` — рамка
+  - `filled` — яркая заливка
+- `opened` — показано ли уведомление, по умолчанию `true`
+- `onClose` — вызывается по клику на крестик. Без него крестика нет
+- `className` — дополнительный класс, например для отступов
 
 ```tsx
 import { useState } from "react"
-import { UiAlert } from "sawyer-ui"
+import { UiAlert, UiButton } from "sawyer-ui"
 
 const SectionStarter: React.FC = () => {
-  const [isShow, setIsShow] = useState<boolean>(false)
+  const [opened, setOpened] = useState(false)
 
   return (
     <>
-      <UiAlert type="info" variant="standard" isShow>
-        Alert, который нельзя закрыть
+      <UiAlert>Это уведомление нельзя закрыть</UiAlert>
+
+      <UiAlert type="success" opened={opened} onClose={() => setOpened(false)}>
+        Сохранено
       </UiAlert>
 
-      <UiAlert
-        type="success"
-        variant="standard"
-        isShow={isShow}
-        setIsShow={setIsShow}
-      >
-        Alert с useState()
-      </UiAlert>
-
-      <button onClick={() => setIsShow(true)}>Show</button>
-      <button onClick={() => setIsShow(false)}>Hide</button>
+      <UiButton onClick={() => setOpened(true)}>Save</UiButton>
     </>
   )
 }

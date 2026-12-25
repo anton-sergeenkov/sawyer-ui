@@ -7,30 +7,28 @@ const meta: Meta<typeof UiTypography> = {
   component: UiTypography,
   tags: ["autodocs"],
   argTypes: {
-    tag: {
-      options: options.tag,
+    component: {
+      options: options.component,
       control: { type: "radio" },
     },
-    noSpacing: {
+    theme: {
+      options: [undefined, ...options.theme],
+      control: { type: "radio" },
+    },
+    withSpacing: {
       control: { type: "boolean" },
     },
   },
   args: {
-    tag: "h1",
-    noSpacing: false,
+    component: "h1",
+    withSpacing: true,
     children: "Typography",
   },
   decorators: [
     (Story) => (
-      <div
-        style={{
-          backgroundColor: "#f5f8f7",
-        }}
-      >
-        <div style={{ backgroundColor: "#fff" }}>
-          <Story />
-          <div style={{ border: "1px solid #000" }}>Content</div>
-        </div>
+      <div style={{ backgroundColor: "#fff", padding: "20px" }}>
+        <Story />
+        <div style={{ borderTop: "1px solid #ececec" }}>Content</div>
       </div>
     ),
   ],
@@ -42,4 +40,21 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+// Все теги подряд
+export const Tags: Story = {
+  render: () => (
+    <>
+      <UiTypography component="h1">Heading h1</UiTypography>
+      <UiTypography component="h2">Heading h2</UiTypography>
+      <UiTypography component="h3">Heading h3</UiTypography>
+      <UiTypography component="p">
+        A paragraph of text with small spacing above and below
+      </UiTypography>
+      <UiTypography component="p" theme="gray">
+        A gray paragraph, for example a comment
+      </UiTypography>
+    </>
+  ),
 }

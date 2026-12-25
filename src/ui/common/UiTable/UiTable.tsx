@@ -1,66 +1,93 @@
-import { useState } from "react"
-import { Alert, Table } from "@mantine/core"
+import { useCallback, useState } from "react"
+import cn from "classnames"
+import { Table } from "@mantine/core"
+
+import { cardClassName } from "../../shared/card"
+
+import styles from "./styles.module.css"
 
 // https://mantine.dev/core/table/
 
 export interface IUiTableData {
   // Заголовки колонок
-  headers: string[]
-  // Строки: значения объекта выводятся по порядку, по одному в колонку
-  fields: Record<string, React.ReactNode>[]
+  head: React.ReactNode[]
+  // Строки: значения ячеек в том же порядке, что и колонки
+  body: React.ReactNode[][]
 }
 
 interface IProps {
+  data: IUiTableData
   // Таблица на всю ширину контейнера, иначе — по содержимому
   fullWidth?: boolean
-  data: IUiTableData
+  // Текст вместо строк, когда их нет
+  nothingFoundMessage?: React.ReactNode
+  className?: string
 }
 
+// Таблица в белой карточке. Не помещается по ширине — прокручивается вбок
 const UiTable: React.FC<IProps> = (props) => {
-  const { data, fullWidth = false } = props
-  const { headers, fields } = data
+  const {
+    data,
+    fullWidth = false,
+    nothingFoundMessage = "No results",
+    className,
+  } = props
+  const { head, body } = data
 
-  const [isShowInfoAlert, setIsShowInfoAlert] = useState<boolean>(true)
+  // Таблица шире карточки: карточка получает фокус по Tab,
+  // чтобы её можно было прокрутить стрелками с клавиатуры
+  const [isScrollable, setIsScrollable] = useState(false)
 
-  const rows = fields.map((element) => Object.values(element))
-
-  // Нет строк — вместо таблицы уведомление, которое можно закрыть
-  if (!fields.length) {
-    if (!isShowInfoAlert) {
-      return null
-    }
-
-    return (
-      <Alert
-        withCloseButton
-        closeButtonLabel="Close"
-        onClose={() => setIsShowInfoAlert(false)}
-      >
-        No results
-      </Alert>
+  const observeWidth = useCallback((element: HTMLDivElement) => {
+    const observer = new ResizeObserver(() =>
+      setIsScrollable(element.scrollWidth > element.clientWidth),
     )
-  }
+    observer.observe(element)
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    // Таблица в стандартном виде Mantine, с рамкой
-    <Table withTableBorder w={fullWidth ? "100%" : "auto"}>
-      <Table.Thead>
-        <Table.Tr>
-          {headers.map((element, index) => (
-            <Table.Th key={index}>{element}</Table.Th>
-          ))}
-        </Table.Tr>
-      </Table.Thead>
-      <Table.Tbody>
-        {rows.map((elementData, indexData) => (
-          <Table.Tr key={indexData}>
-            {elementData.map((elementItem, indexItem) => (
-              <Table.Td key={indexItem}>{elementItem}</Table.Td>
+    <div
+      ref={observeWidth}
+      tabIndex={isScrollable ? 0 : undefined}
+      className={cn(
+        cardClassName,
+        styles.container,
+        fullWidth && styles.fullWidth,
+        className,
+      )}
+    >
+      <Table
+        borderColor="var(--color-gray-30)"
+        classNames={{ th: styles.th, td: styles.td }}
+      >
+        <Table.Thead>
+          <Table.Tr>
+            {head.map((element, index) => (
+              <Table.Th key={index}>{element}</Table.Th>
             ))}
           </Table.Tr>
-        ))}
-      </Table.Tbody>
-    </Table>
+        </Table.Thead>
+        <Table.Tbody>
+          {body.map((row, indexRow) => (
+            <Table.Tr key={indexRow}>
+              {row.map((element, index) => (
+                <Table.Td key={index}>{element}</Table.Td>
+              ))}
+            </Table.Tr>
+          ))}
+
+          {body.length === 0 && (
+            <Table.Tr>
+              <Table.Td className={styles.empty} colSpan={head.length}>
+                {nothingFoundMessage}
+              </Table.Td>
+            </Table.Tr>
+          )}
+        </Table.Tbody>
+      </Table>
+    </div>
   )
 }
 

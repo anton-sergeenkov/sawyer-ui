@@ -1,2 +1,2 @@
 export { default } from "./UiTabs"
-export type { IUiTabsData } from "./UiTabs"
+export type { IUiTabsItem } from "./UiTabs"

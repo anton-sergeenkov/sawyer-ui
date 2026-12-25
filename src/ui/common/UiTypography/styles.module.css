@@ -1,42 +1,42 @@
 /***************************************************
 TAGS
+Насыщенность задаётся здесь, семейство шрифта — от приложения (класс на <html>)
 /***************************************************/
-/* Насыщенность задаётся здесь, семейство шрифта — от приложения (класс на <html>) */
+.h1,
+.h2,
+.h3 {
+  margin: 0 0 var(--spacing-blocks);
+}
+
 .h1 {
   font-size: 25px;
   font-weight: 300;
-  text-align: left;
-  margin-top: 0;
-  margin-bottom: var(--spacing-blocks);
 }
 
 .h2 {
   font-size: 22px;
   font-weight: 300;
-  margin-top: 0;
-  margin-bottom: var(--spacing-blocks);
 }
 
 .h3 {
   font-size: 18px;
-  text-align: left;
-  margin-top: 0;
-  margin-bottom: var(--spacing-blocks);
   font-weight: 400;
 }
 
 .p {
-  padding: var(--spacing-small) 0;
   margin: 0;
+  padding: var(--spacing-small) 0;
 }
 
-.comment {
-  color: var(--color-gray-80);
+/* После тегов: убирает их отступы */
+.noSpacing {
+  margin: 0;
+  padding: 0;
 }
 
 /***************************************************
-MAIN
+THEME
 /***************************************************/
-.noSpacing {
-  margin: 0;
+.item--gray {
+  color: var(--color-gray-80);
 }

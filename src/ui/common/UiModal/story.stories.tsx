@@ -17,13 +17,16 @@ const meta: Meta<typeof UiModal> = {
     layout: "fullscreen",
   },
   argTypes: {
-    open: {
+    opened: {
       control: { type: "boolean" },
     },
-    disableAutoFocus: {
+    withCloseButton: {
       control: { type: "boolean" },
     },
-    isContentClickClose: {
+    trapFocus: {
+      control: { type: "boolean" },
+    },
+    closeOnContentClick: {
       control: { type: "boolean" },
     },
     children: {
@@ -31,22 +34,24 @@ const meta: Meta<typeof UiModal> = {
     },
   },
   args: {
-    open: false,
-    disableAutoFocus: true,
-    isContentClickClose: false,
+    opened: false,
+    title: "Modal window",
+    withCloseButton: true,
+    trapFocus: true,
+    closeOnContentClick: false,
     onClose: fn(),
   },
-  // Окно открывается по кнопке: open хранится в аргументах истории
+  // Окно открывается по кнопке: opened хранится в аргументах истории
   render: function Render(args) {
     const [, updateArgs] = useArgs()
 
     const onOpen = () => {
-      updateArgs({ open: true })
+      updateArgs({ opened: true })
     }
 
     const onClose = () => {
       args.onClose()
-      updateArgs({ open: false })
+      updateArgs({ opened: false })
     }
 
     return (
@@ -55,12 +60,11 @@ const meta: Meta<typeof UiModal> = {
 
         <UiModal {...args} onClose={onClose}>
           <div style={{ maxWidth: "420px" }}>
-            <UiTypography tag="h3">Modal window</UiTypography>
-            <UiTypography tag="p">
+            <UiTypography component="p">
               The window opens by clicking the button and closes by clicking
               outside it, pressing Esc or the Close button.
             </UiTypography>
-            <UiTypography tag="p">
+            <UiTypography component="p">
               Any content can be placed inside: text, images, forms or other
               ui-kit components.
             </UiTypography>
@@ -87,4 +91,13 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+// Без видимого заголовка: название для скринридера — aria-label
+export const WithoutTitle: Story = {
+  args: {
+    title: undefined,
+    "aria-label": "About the window",
+    withCloseButton: false,
+  },
 }

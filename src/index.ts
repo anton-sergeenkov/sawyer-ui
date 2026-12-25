@@ -45,7 +45,6 @@ export { default as UiSocialLinks } from "./ui/new/UiSocialLinks"
 export { default as UiModal } from "./ui/common/UiModal"
 export { default as UiTypography } from "./ui/common/UiTypography"
 export { default as UiTextGradient } from "./ui/common/UiTextGradient"
-export { default as UiJsonFormatter } from "./ui/common/UiJsonFormatter"
 export { default as UiAlert } from "./ui/common/UiAlert"
 export { default as UiTable } from "./ui/common/UiTable"
 export { default as UiTabs } from "./ui/common/UiTabs"
@@ -65,7 +64,7 @@ export type { IUiStatsItem } from "./ui/new/UiStats"
 export type { IUiChipsCardsItem } from "./ui/cards/UiChipsCards"
 export type { IUiListCardsItem } from "./ui/cards/UiListCards"
 export type { IUiSectionTitleAction } from "./ui/layout/UiSectionTitle"
-export type { IUiTabsData } from "./ui/common/UiTabs"
+export type { IUiTabsItem } from "./ui/common/UiTabs"
 export type {
   IUiNavDropdownItem,
   TUiNavDropdownItemRightSection,

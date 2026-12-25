@@ -12,16 +12,17 @@ const meta: Meta<typeof UiTable> = {
   args: {
     fullWidth: false,
     data: {
-      headers: ["Name", "Age", "City"],
-      fields: [
-        { name: "Tony", age: 23, city: "Moscow" },
-        { name: "Jack", age: 27, city: "London" },
+      head: ["Name", "Age", "City"],
+      body: [
+        ["Tony", 23, "Moscow"],
+        ["Jack", 27, "London"],
+        ["Emma", 31, "Copenhagen"],
       ],
     },
   },
   decorators: [
     (Story) => (
-      <div style={{ backgroundColor: "#fff", padding: "10px" }}>
+      <div style={{ backgroundColor: "#fff", padding: "20px" }}>
         <Story />
       </div>
     ),
@@ -42,12 +43,13 @@ export const FullWidth: Story = {
   },
 }
 
-// Нет строк: вместо таблицы — уведомление, которое можно закрыть
+// Нет строк: вместо них — текст nothingFoundMessage
 export const Empty: Story = {
   args: {
+    fullWidth: true,
     data: {
-      headers: ["Name"],
-      fields: [],
+      head: ["Name", "Age", "City"],
+      body: [],
     },
   },
 }

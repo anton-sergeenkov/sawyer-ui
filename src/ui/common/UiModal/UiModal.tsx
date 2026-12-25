@@ -1,45 +1,60 @@
 import { Modal } from "@mantine/core"
 
+import styles from "./styles.module.css"
+
 // https://mantine.dev/core/modal/
 
 interface IProps {
-  children: React.ReactElement
-  className?: string
-  disableAutoFocus?: boolean
-  open: boolean
-  isContentClickClose?: boolean
+  children: React.ReactNode
+  opened: boolean
   onClose: () => void
+  // Заголовок окна. Его же читает скринридер
+  title?: string
+  // Название окна для скринридера, если видимого заголовка нет
+  "aria-label"?: string
+  // Крестик в правом верхнем углу
+  withCloseButton?: boolean
+  // Закрывать окно и кликом по содержимому, например по картинке
+  closeOnContentClick?: boolean
+  // Переносить фокус в окно при открытии и возвращать обратно при закрытии
+  trapFocus?: boolean
+  // Класс блока с содержимым
+  className?: string
 }
 
+// Модальное окно: по центру экрана, размер по содержимому.
+// Закрывается кликом мимо окна и Esc
 const UiModal: React.FC<IProps> = (props) => {
   const {
     children,
-    className,
-    disableAutoFocus = false,
-    open,
+    opened,
     onClose,
-    isContentClickClose = false,
+    title,
+    "aria-label": ariaLabel,
+    withCloseButton = false,
+    closeOnContentClick = false,
+    trapFocus = true,
+    className,
   } = props
 
   return (
-    // Модальное окно в стандартном виде Mantine: по центру экрана, размер
-    // по содержимому. Закрывается кликом мимо окна и Esc
     <Modal
-      opened={open}
+      opened={opened}
       onClose={onClose}
+      title={title}
       centered
       size="auto"
-      withCloseButton={false}
-      // disableAutoFocus: фокус не переносится в окно при открытии
-      // и не возвращается обратно при закрытии
-      trapFocus={!disableAutoFocus}
-      returnFocus={!disableAutoFocus}
+      radius="var(--border-radius-card)"
+      withCloseButton={withCloseButton}
+      closeButtonProps={{ "aria-label": "Close" }}
+      trapFocus={trapFocus}
+      returnFocus={trapFocus}
+      classNames={{ title: styles.title }}
+      attributes={{ content: { "aria-label": ariaLabel } }}
     >
       <div
-        {...(isContentClickClose && {
-          onClick: onClose,
-        })}
         className={className}
+        onClick={closeOnContentClick ? onClose : undefined}
       >
         {children}
       </div>
