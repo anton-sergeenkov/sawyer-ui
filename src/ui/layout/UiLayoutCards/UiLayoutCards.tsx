@@ -1,7 +1,7 @@
 import cn from "classnames"
 import { checkTheme } from "../../../utils"
-import UiLink from "../../basic/UiLink"
-import type { TTheme as TThemeUiLink } from "../../basic/UiLink"
+import UiLink from "../../common/UiLink"
+import type { TTheme as TThemeUiLink } from "../../common/UiLink"
 import UiOptions from "../../surfaces/UiOptions"
 import type { IStaticImageData } from "../../../types/common"
 

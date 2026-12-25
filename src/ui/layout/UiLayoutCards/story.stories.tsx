@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiLayoutCards, { options } from "./UiLayoutCards"
-import { options as optionsUiLink } from "../../basic/UiLink"
+import { options as optionsUiLink } from "../../common/UiLink"
 
 import coverImage from "../../../../resources/img/card.svg"
 

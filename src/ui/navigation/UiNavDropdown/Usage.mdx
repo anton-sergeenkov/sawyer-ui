@@ -25,20 +25,21 @@ import UiNavDropdown from "../../navigation/UiNavDropdown"
 
 Пропсы:
 
+- `label` — текст кнопки
 - `type` — `links` | `routes`, по умолчанию `links`:
   - `links` — внешние ссылки и файлы, открываются в новой вкладке
   - `routes` — страницы сайта: ссылка — `linkComponent` из `UiProvider`, текущая страница (по `pathname` оттуда же) выделена акцентным цветом
 - `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px, шрифт кнопки и пунктов меню 14 / 16px
 - `variant` — `filled` | `outline` | `text`, по умолчанию `filled`: заливка, рамка или без фона (фон появляется при наведении и пока меню открыто)
 - `theme` — `light` | `dark` | `blue`, по умолчанию `dark`: светлая кнопка (для тёмного фона), тёмная или синяя (акцентный цвет, при наведении темнеет)
-- `icon` — `React.ReactNode`: иконка перед названием. Нет — без иконки
+- `leftSection` — `React.ReactNode`: иконка перед названием. Нет — без иконки
 - `position` — `bottom-start` | `bottom-end`, по умолчанию `bottom-start`: меню по левому или правому краю кнопки
-- `list` — `IUiNavDropdownItem[]`: пункты с полями `title`, `path`, `startIcon?`, `endIcon?`, `disabled?`
+- `data` — `IUiNavDropdownItem[]`: пункты с полями `label`, `href`, `leftSection?`, `rightSection?`, `disabled?`
 
 Иконки пункта:
 
-- `startIcon` — `React.ReactNode`: иконка слева от названия, в цвет текста. Чтобы названия стояли на одной линии, задавайте её всем пунктам или никому
-- `endIcon` — `pdf` | `doc`: значок справа, тип файла по ссылке
+- `leftSection` — `React.ReactNode`: иконка слева от названия, в цвет текста. Чтобы названия стояли на одной линии, задавайте её всем пунктам или никому
+- `rightSection` — `pdf` | `doc`: значок справа, тип файла по ссылке
 
 ```tsx
 import { UiNavDropdown } from "sawyer-ui"
@@ -46,15 +47,15 @@ import { DownloadSimple } from "@phosphor-icons/react"
 
 const DownloadCv = () => (
   <UiNavDropdown
-    title="CV"
+    label="CV"
     size="sm"
     variant="filled"
     theme="light"
-    icon={<DownloadSimple />}
+    leftSection={<DownloadSimple />}
     position="bottom-end"
-    list={[
-      { title: "English version", path: "/cv-en.pdf", endIcon: "pdf" },
-      { title: "Russian version", path: "/cv-ru.docx", endIcon: "doc" },
+    data={[
+      { label: "English version", href: "/cv-en.pdf", rightSection: "pdf" },
+      { label: "Russian version", href: "/cv-ru.docx", rightSection: "doc" },
     ]}
   />
 )
@@ -68,13 +69,13 @@ import { Stack, User } from "@phosphor-icons/react"
 
 const MobileMenu = () => (
   <UiNavDropdown
-    title="Menu"
+    label="Menu"
     type="routes"
     size="sm"
     variant="text"
-    list={[
-      { title: "Profile", path: "/", startIcon: <User /> },
-      { title: "Technologies Stack", path: "/stack/", startIcon: <Stack /> },
+    data={[
+      { label: "Profile", href: "/", leftSection: <User /> },
+      { label: "Technologies Stack", href: "/stack/", leftSection: <Stack /> },
     ]}
   />
 )

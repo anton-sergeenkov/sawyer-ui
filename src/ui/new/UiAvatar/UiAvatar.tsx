@@ -1,5 +1,5 @@
 import cn from "classnames"
-import UiIconBadge from "../UiIconBadge"
+import UiBadge from "../../basic/UiBadge"
 import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
@@ -7,7 +7,7 @@ import styles from "./styles.module.css"
 interface IProps {
   img: IStaticImageData | string
   alt?: string
-  // Подпись плашки у фото (UiIconBadge). Нет — фото без плашки
+  // Подпись плашки у фото (UiBadge). Нет — фото без плашки
   badge?: React.ReactNode
   // Иконка плашки, например <Code /> из @phosphor-icons/react
   badgeIcon?: React.ReactNode
@@ -25,9 +25,13 @@ const UiAvatar: React.FC<IProps> = (props) => {
       <img className={styles.img} src={src} alt={alt} />
 
       {badge && (
-        <UiIconBadge className={styles.badge} icon={badgeIcon}>
+        <UiBadge
+          className={styles.badge}
+          variant="white"
+          leftSection={badgeIcon}
+        >
           {badge}
-        </UiIconBadge>
+        </UiBadge>
       )}
     </div>
   )

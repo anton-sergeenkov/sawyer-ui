@@ -28,12 +28,25 @@ const preview: Preview = {
   ],
 
   parameters: {
-    // Порядок секций в сайдбаре: сначала перечисленные, остальные — следом,
+    // Порядок секций в сайдбаре. На месте "*" — все неперечисленные,
     // в порядке папок. Регистр важен: страницы Usage получают заголовок
     // от папки (navigation), истории — из title (Navigation)
     options: {
       storySort: {
-        order: ["navigation", "Navigation", "qr", "QR", "new", "New"],
+        order: [
+          "navigation",
+          "Navigation",
+          "qr",
+          "QR",
+          "basic",
+          "Basic",
+          "new",
+          "New",
+          "*",
+          "common",
+          "Common",
+          "docs",
+        ],
       },
     },
 

@@ -1,8 +1,8 @@
 import { Fragment } from "react"
 import cn from "classnames"
 
-import UiChips from "../../basic/UiChips"
-import UiTextGradient from "../../basic/UiTextGradient"
+import UiBadge from "../../basic/UiBadge"
+import UiTextGradient from "../../common/UiTextGradient"
 import UiLayoutPaper from "../../layout/UiLayoutPaper"
 import UiSocialLinks from "../UiSocialLinks"
 import type { IUiSocialLinksList } from "../UiSocialLinks"
@@ -55,7 +55,9 @@ const UiProfileCard: React.FC<IProps> = (props) => {
               <Fragment key={index}>
                 <div className={styles.stackTitle}>› {element.title}</div>
                 <div className={styles.stackItems}>
-                  <UiChips items={element.items} />
+                  {element.items.map((item, itemIndex) => (
+                    <UiBadge key={itemIndex}>{item}</UiBadge>
+                  ))}
                 </div>
               </Fragment>
             ))}

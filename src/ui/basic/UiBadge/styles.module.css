@@ -1,0 +1,82 @@
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Иконки Phosphor — 1em: размер задаёт font-size */
+.section {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/***************************************************
+VARIANT
+/***************************************************/
+
+/* Заливка: цвета — в THEME */
+.variant--filled {
+  gap: 6px;
+  padding: 2px 12px;
+  border-radius: var(--border-radius-chip);
+  font-size: 14px;
+  font-weight: 300;
+}
+
+/* Белый с рамкой */
+.variant--default,
+.variant--dot {
+  padding: 6px 14px;
+  border: 1px solid var(--color-gray-30);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-gray-80);
+  background-color: var(--color-white);
+}
+/* Точка акцентного цвета перед подписью */
+.variant--dot::before {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-violet-blue-light);
+}
+
+/* Белый с мягкой тенью */
+.variant--white {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--color-black-lighter);
+  background-color: var(--color-white);
+  box-shadow: var(--box-shadow-raised);
+}
+.variant--white .section {
+  font-size: 18px;
+  color: var(--color-violet-blue-light);
+}
+
+/***************************************************
+THEME
+/***************************************************/
+.item--light {
+  color: var(--color-black-lighter);
+  background-color: var(--color-gray-10);
+}
+.item--dark {
+  color: var(--color-gray-10);
+  background-color: var(--color-black-opacity-7);
+}
+.item--success {
+  color: #2b4131;
+  background-color: #c3f0ce;
+}
+.item--error {
+  color: #4a3131;
+  background-color: #efc3c3;
+}

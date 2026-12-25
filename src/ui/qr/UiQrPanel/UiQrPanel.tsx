@@ -16,24 +16,24 @@ import styles from "./styles.module.css"
 const MEDIA_ROW = "(max-width: 960px)"
 
 export interface IUiQrPanelItem {
-  title: string
+  label: string
   // Иконка в списке и в центре кода, например <GithubLogo />
   // из @phosphor-icons/react
   icon?: React.ReactNode
   // Адрес для QR-кода: код рисует UiQrCode
   value?: string
   // Или готовая картинка кода: импорт или адрес файла. Если задана, value не нужен
-  img?: IStaticImageData | string
-  // Описание кода для скринридера. Нет — «QR code: <title>»
+  src?: IStaticImageData | string
+  // Описание кода для скринридера. Нет — «QR code: <label>»
   alt?: string
-  // title — подпись под названием, href — куда ведёт кнопка
+  // label — подпись под названием, href — куда ведёт кнопка
   link?: IUiQrCardLink
 }
 
 interface IProps {
-  list: IUiQrPanelItem[]
+  data: IUiQrPanelItem[]
   // Текст кнопки-ссылки рядом с кодом
-  buttonTitle?: string
+  buttonLabel?: string
   // Наименьшая сетка кодов, нарисованных по value (см. UiQrCode)
   minModules?: number
   className?: string
@@ -42,7 +42,7 @@ interface IProps {
 // Панель с QR-кодами: слева список, справа код выбранного пункта.
 // Первый пункт выбран сразу
 const UiQrPanel: React.FC<IProps> = (props) => {
-  const { list, buttonTitle = "Open", minModules, className } = props
+  const { data, buttonLabel = "Open", minModules, className } = props
 
   const isRow = useMediaQuery(MEDIA_ROW)
 
@@ -65,22 +65,22 @@ const UiQrPanel: React.FC<IProps> = (props) => {
       }}
     >
       <Tabs.List>
-        {list.map((element, index) => (
+        {data.map((element, index) => (
           <Tabs.Tab
             key={index}
             value={String(index)}
             leftSection={element.icon}
           >
-            <span className={styles.tabTitle}>{element.title}</span>
+            <span className={styles.tabTitle}>{element.label}</span>
             {element.link && (
-              <span className={styles.tabText}>{element.link.title}</span>
+              <span className={styles.tabText}>{element.link.label}</span>
             )}
           </Tabs.Tab>
         ))}
       </Tabs.List>
 
-      {list.map((element, index) => {
-        const { title, icon, value, img, alt, link } = element
+      {data.map((element, index) => {
+        const { label, icon, value, src, alt, link } = element
 
         return (
           <Tabs.Panel key={index} value={String(index)}>
@@ -88,22 +88,22 @@ const UiQrPanel: React.FC<IProps> = (props) => {
               className={styles.card}
               icon={icon}
               value={value}
-              img={img}
+              src={src}
               minModules={minModules}
-              alt={alt ?? `QR code: ${title}`}
+              alt={alt ?? `QR code: ${label}`}
             />
 
             <div className={styles.details}>
-              <h3 className={styles.title}>{title}</h3>
+              <h3 className={styles.title}>{label}</h3>
               {link && (
                 <>
-                  <p className={styles.text}>{link.title}</p>
+                  <p className={styles.text}>{link.label}</p>
                   <UiLinkButton
                     className={styles.button}
                     href={link.href}
                     variant="outline"
                   >
-                    {buttonTitle}
+                    {buttonLabel}
                     <ArrowUpRight className={styles.arrow} aria-hidden="true" />
                   </UiLinkButton>
                 </>

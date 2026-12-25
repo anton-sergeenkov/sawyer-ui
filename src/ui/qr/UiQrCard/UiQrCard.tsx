@@ -7,7 +7,7 @@ import type { IStaticImageData } from "../../../types/common"
 import styles from "./styles.module.css"
 
 export interface IUiQrCardLink {
-  title: string
+  label: string
   href: string
 }
 
@@ -23,7 +23,7 @@ interface IProps {
   // у всех карточек ряда — точки и метки в углах одного размера
   minModules?: number
   // Или готовая картинка кода: импорт или адрес файла. Если задана, value не нужен
-  img?: IStaticImageData | string
+  src?: IStaticImageData | string
   // Описание кода для скринридера. Нет — «QR code: <title>», без title — <value>
   alt?: string
   // Ссылка под кодом, например на профиль
@@ -39,13 +39,13 @@ const UiQrCard: React.FC<IProps> = (props) => {
     icon,
     value,
     minModules,
-    img,
+    src,
     alt = ["QR code", title || value].filter(Boolean).join(": "),
     link,
     className,
   } = props
 
-  const src = typeof img === "string" ? img : img?.src
+  const image = typeof src === "string" ? src : src?.src
 
   return (
     <article className={cn(styles.container, className)}>
@@ -60,8 +60,8 @@ const UiQrCard: React.FC<IProps> = (props) => {
         </div>
       )}
 
-      {src ? (
-        <img className={styles.qr} src={src} alt={alt} />
+      {image ? (
+        <img className={styles.qr} src={image} alt={alt} />
       ) : (
         value && (
           <UiQrCode
@@ -81,7 +81,7 @@ const UiQrCard: React.FC<IProps> = (props) => {
           target="_blank"
           rel="noreferrer"
         >
-          <span className={styles.linkTitle}>{link.title}</span>
+          <span className={styles.linkTitle}>{link.label}</span>
           <ArrowUpRight className={styles.arrow} aria-hidden="true" />
         </a>
       )}

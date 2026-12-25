@@ -5,8 +5,8 @@ import UiNavDropdown, { options } from "./UiNavDropdown"
 import type { IUiNavDropdownItem } from "./UiNavDropdown"
 
 const items: IUiNavDropdownItem[] = [
-  { title: "English version", path: "/cv-en.pdf", endIcon: "pdf" },
-  { title: "Russian version", path: "/cv-ru.pdf", endIcon: "pdf" },
+  { label: "English version", href: "/cv-en.pdf", rightSection: "pdf" },
+  { label: "Russian version", href: "/cv-ru.pdf", rightSection: "pdf" },
 ]
 
 const meta: Meta<typeof UiNavDropdown> = {
@@ -34,13 +34,13 @@ const meta: Meta<typeof UiNavDropdown> = {
       options: options.position,
       control: { type: "radio" },
     },
-    icon: {
+    leftSection: {
       control: false,
     },
   },
   args: {
-    title: "Download CV",
-    list: items,
+    label: "Download CV",
+    data: items,
     type: "links",
     size: "md",
     variant: "filled",
@@ -73,18 +73,18 @@ export const Basic: Story = {
 
 export const WithIcon: Story = {
   args: {
-    icon: <DownloadSimple />,
+    leftSection: <DownloadSimple />,
   },
 }
 
 // Кнопка в шапке: маленькая, светлая, меню по правому краю
 export const LightFilledSmall: Story = {
   args: {
-    title: "CV",
+    label: "CV",
     size: "sm",
     variant: "filled",
     theme: "light",
-    icon: <DownloadSimple />,
+    leftSection: <DownloadSimple />,
     position: "bottom-end",
   },
   decorators: [
@@ -100,7 +100,7 @@ export const LightOutline: Story = {
   args: {
     variant: "outline",
     theme: "light",
-    icon: <DownloadSimple />,
+    leftSection: <DownloadSimple />,
   },
 }
 
@@ -108,14 +108,14 @@ export const DarkOutline: Story = {
   args: {
     variant: "outline",
     theme: "dark",
-    icon: <DownloadSimple />,
+    leftSection: <DownloadSimple />,
   },
 }
 
 // Синяя, акцентный цвет: например, кнопка в шапке
 export const BlueFilledSmall: Story = {
   args: {
-    title: "CV",
+    label: "CV",
     size: "sm",
     theme: "blue",
   },
@@ -125,21 +125,21 @@ export const BlueOutline: Story = {
   args: {
     variant: "outline",
     theme: "blue",
-    icon: <DownloadSimple />,
+    leftSection: <DownloadSimple />,
   },
 }
 
 // Меню страниц сайта: текущий путь (parameters.pathname) выделен цветом
 export const Routes: Story = {
   args: {
-    title: "Menu",
+    label: "Menu",
     type: "routes",
     size: "sm",
     variant: "text",
-    list: [
-      { title: "Profile", path: "/" },
-      { title: "Technologies Stack", path: "/stack/" },
-      { title: "QR", path: "/qr/" },
+    data: [
+      { label: "Profile", href: "/" },
+      { label: "Technologies Stack", href: "/stack/" },
+      { label: "QR", href: "/qr/" },
     ],
   },
   parameters: {
@@ -150,14 +150,14 @@ export const Routes: Story = {
 // Иконки слева от названий пунктов
 export const RoutesWithIcons: Story = {
   args: {
-    title: "Menu",
+    label: "Menu",
     type: "routes",
     size: "sm",
     variant: "text",
-    list: [
-      { title: "Profile", path: "/", startIcon: <User /> },
-      { title: "Technologies Stack", path: "/stack/", startIcon: <Stack /> },
-      { title: "QR", path: "/qr/", startIcon: <QrCode /> },
+    data: [
+      { label: "Profile", href: "/", leftSection: <User /> },
+      { label: "Technologies Stack", href: "/stack/", leftSection: <Stack /> },
+      { label: "QR", href: "/qr/", leftSection: <QrCode /> },
     ],
   },
   parameters: {
@@ -168,15 +168,15 @@ export const RoutesWithIcons: Story = {
 // Значки пунктов: pdf, doc и пункт без значка
 export const ItemIcons: Story = {
   args: {
-    title: "Documents",
-    list: [
-      { title: "Resume", path: "/resume.pdf", endIcon: "pdf" },
-      { title: "Cover letter", path: "/cover-letter.doc", endIcon: "doc" },
-      { title: "Portfolio", path: "https://example.com" },
+    label: "Documents",
+    data: [
+      { label: "Resume", href: "/resume.pdf", rightSection: "pdf" },
+      { label: "Cover letter", href: "/cover-letter.doc", rightSection: "doc" },
+      { label: "Portfolio", href: "https://example.com" },
       {
-        title: "Archive",
-        path: "/archive.pdf",
-        endIcon: "pdf",
+        label: "Archive",
+        href: "/archive.pdf",
+        rightSection: "pdf",
         disabled: true,
       },
     ],

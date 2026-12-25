@@ -4,5 +4,5 @@ export { default } from "./UiNavDropdown"
 export { options }
 export type {
   IUiNavDropdownItem,
-  TUiNavDropdownItemEndIcon,
+  TUiNavDropdownItemRightSection,
 } from "./UiNavDropdown"

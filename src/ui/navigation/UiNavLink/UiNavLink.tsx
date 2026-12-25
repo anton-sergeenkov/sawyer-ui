@@ -5,8 +5,7 @@ import type { IMenuItem } from "../../../types/common"
 
 import styles from "./styles.module.css"
 
-interface IProps {
-  item: IMenuItem
+interface IProps extends IMenuItem {
   // Открыть в новой вкладке. Нужен для файлов сайта, например /cv.pdf:
   // по адресу их не отличить от страниц
   target?: "_blank"
@@ -14,48 +13,43 @@ interface IProps {
 }
 
 // Адрес другого сайта: https://example.com или //example.com
-const checkIsExternal = (path: string) => /^(https?:)?\/\//i.test(path)
+const checkIsExternal = (href: string) => /^(https?:)?\/\//i.test(href)
 
 // Раздел страницы (#about) или адрес со схемой: mailto:, tel:
-const checkIsPlain = (path: string) => /^(#|[a-z][a-z\d+.-]*:)/i.test(path)
+const checkIsPlain = (href: string) => /^(#|[a-z][a-z\d+.-]*:)/i.test(href)
 
 // Пункт меню — ссылка. Вид ссылки определяется по адресу:
 // /stack/ — страница сайта, #about — раздел страницы, https://… — другой сайт
 const UiNavLink: React.FC<IProps> = (props) => {
-  const { item, target, className } = props
+  const { label, href, disabled, target, className } = props
 
   const { linkComponent: Link, pathname } = useNavigation()
 
   const classLink = cn(styles.link, className)
 
   // У отключённого пункта нет href, поэтому по нему нельзя перейти
-  if (item.disabled) {
+  if (disabled) {
     return (
       <a className={classLink} role="link" aria-disabled="true">
-        {item.title}
+        {label}
       </a>
     )
   }
 
   // Другой сайт или файл — в новой вкладке
-  if (target || checkIsExternal(item.path)) {
+  if (target || checkIsExternal(href)) {
     return (
-      <a
-        className={classLink}
-        href={item.path}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {item.title}
+      <a className={classLink} href={href} target="_blank" rel="noreferrer">
+        {label}
       </a>
     )
   }
 
   // Раздел страницы, mailto: и tel: — обычная ссылка, без роутера
-  if (checkIsPlain(item.path)) {
+  if (checkIsPlain(href)) {
     return (
-      <a className={classLink} href={item.path}>
-        {item.title}
+      <a className={classLink} href={href}>
+        {label}
       </a>
     )
   }
@@ -64,10 +58,10 @@ const UiNavLink: React.FC<IProps> = (props) => {
   return (
     <Link
       className={classLink}
-      href={item.path}
-      aria-current={pathname === item.path ? "page" : undefined}
+      href={href}
+      aria-current={pathname === href ? "page" : undefined}
     >
-      {item.title}
+      {label}
     </Link>
   )
 }

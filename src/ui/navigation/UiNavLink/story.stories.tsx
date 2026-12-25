@@ -13,7 +13,8 @@ const meta: Meta<typeof UiNavLink> = {
     },
   },
   args: {
-    item: { title: "Contacts", path: "/contacts" },
+    label: "Contacts",
+    href: "/contacts",
   },
   decorators: [
     (Story) => (
@@ -33,7 +34,7 @@ export const Basic: Story = {
   args: {},
 }
 
-// Текущая страница: путь (parameters.pathname) совпадает с item.path
+// Текущая страница: путь (parameters.pathname) совпадает с href
 export const Active: Story = {
   parameters: {
     pathname: "/contacts",
@@ -43,14 +44,17 @@ export const Active: Story = {
 // Отключённый пункт: без ссылки
 export const Disabled: Story = {
   args: {
-    item: { title: "Contacts", path: "/contacts", disabled: true },
+    label: "Contacts",
+    href: "/contacts",
+    disabled: true,
   },
 }
 
 // Раздел страницы
 export const Hash: Story = {
   args: {
-    item: { title: "About", path: "#about" },
+    label: "About",
+    href: "#about",
   },
   decorators: [
     (Story) => (
@@ -65,14 +69,16 @@ export const Hash: Story = {
 // Другой сайт: открывается в новой вкладке
 export const External: Story = {
   args: {
-    item: { title: "GitHub", path: "https://github.com/" },
+    label: "GitHub",
+    href: "https://github.com/",
   },
 }
 
 // Файл сайта: открывается в новой вкладке
 export const File: Story = {
   args: {
-    item: { title: "CV", path: "/cv.pdf" },
+    label: "CV",
+    href: "/cv.pdf",
     target: "_blank",
   },
 }

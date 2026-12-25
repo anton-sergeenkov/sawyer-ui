@@ -17,7 +17,7 @@ import type { IUiQrPanelItem } from "../../qr/UiQrPanel"
 ### Usage
 
 - Панель с несколькими QR-кодами: слева список, справа код выбранного пункта, его название и кнопка-ссылка
-- Первый пункт выбран сразу. Порядок в списке — порядок в `list`
+- Первый пункт выбран сразу. Порядок в списке — порядок в `data`
 - Собрана из `UiQrCard` и `UiLinkButton`, переключение — вкладки Mantine: пункты выбираются кликом и стрелками: вверх и вниз, а когда список стоит строкой — влево и вправо
 - Высота — четыре пункта списка (340px). Пунктов больше — панель растёт, код остаётся по центру высоты
 - Все коды сразу есть на странице, при выборе пункта ничего не загружается
@@ -25,39 +25,39 @@ import type { IUiQrPanelItem } from "../../qr/UiQrPanel"
 
 Пропсы:
 
-- `list` — `IUiQrPanelItem[]`: пункты
-- `buttonTitle` — текст кнопки, по умолчанию «Open»
-- `minModules` — `number`: одна сетка для всех кодов, нарисованных по `value`, подробнее — в `UiQrCode` (необязательна, на `img` не влияет)
+- `data` — `IUiQrPanelItem[]`: пункты
+- `buttonLabel` — текст кнопки, по умолчанию «Open»
+- `minModules` — `number`: одна сетка для всех кодов, нарисованных по `value`, подробнее — в `UiQrCode` (необязательна, на `src` не влияет)
 - `className` — дополнительный класс
 
 Пункт `IUiQrPanelItem`:
 
-- `title` — название
+- `label` — название
 - `icon` — `React.ReactNode`: иконка в списке и в центре кода, например из `@phosphor-icons/react`
 - `value` — адрес, который открывает код
-- `img` — `IStaticImageData` или `string`: готовая картинка кода вместо `value`
+- `src` — `IStaticImageData` или `string`: готовая картинка кода вместо `value`
 - `alt` — описание кода для скринридера, по умолчанию «QR code: название»
-- `link` — `IUiQrCardLink`: `title` — подпись под названием, `href` — адрес кнопки. Нет — пункт без подписи и кнопки
+- `link` — `IUiQrCardLink`: `label` — подпись под названием, `href` — адрес кнопки. Нет — пункт без подписи и кнопки
 
 ```tsx
 import { GithubLogo, TelegramLogo } from "@phosphor-icons/react"
 import { UiQrPanel } from "sawyer-ui"
 import type { IUiQrPanelItem } from "sawyer-ui"
 
-const list: IUiQrPanelItem[] = [
+const data: IUiQrPanelItem[] = [
   {
-    title: "Telegram",
+    label: "Telegram",
     icon: <TelegramLogo />,
     value: "https://t.me/",
-    link: { title: "t.me", href: "https://t.me/" },
+    link: { label: "t.me", href: "https://t.me/" },
   },
   {
-    title: "GitHub",
+    label: "GitHub",
     icon: <GithubLogo />,
     value: "https://github.com/",
-    link: { title: "github.com", href: "https://github.com/" },
+    link: { label: "github.com", href: "https://github.com/" },
   },
 ]
 
-const Contacts = () => <UiQrPanel list={list} minModules={37} />
+const Contacts = () => <UiQrPanel data={data} minModules={37} />
 ```

@@ -1,0 +1,32 @@
+# Component Rules
+
+Правила разработки ui-компонентов
+
+## 1. Основа — Mantine UI
+
+Структура и пропсы компонента — как у аналога в [Mantine UI](https://mantine.dev/core/package/). Перед созданием компонента найти похожий в Mantine и взять имена пропсов оттуда.
+
+Основные имена, в скобках — где они в Mantine:
+
+- `label` — текст кнопки, ссылки, пункта (`NavLink`)
+- `title` и `icon` — заголовок и иконка рядом с ним (`Alert`)
+- `href` — адрес ссылки (`NavLink`)
+- `data` — список элементов (`SegmentedControl`, `Select`)
+- `leftSection`, `rightSection` — иконка слева и справа от текста (`Button`, `Menu.Item`)
+- `src`, `alt` — картинка (`Image`)
+- `size`, `variant` — размер и вид (`Button`)
+- `disabled` — отключённое состояние (`Button`, `NavLink`)
+
+Если аналога нет, имя пропа придумываем сами в том же стиле.
+
+## 2. Проп `theme` — наш
+
+В Mantine у компонентов его нет. `theme` задаёт вариант стилизации компонента: цвета, фон, рамку.
+
+- Набор значений у каждого компонента свой, например `light`, `dark`, `blue`
+- Значения перечислены в `options` компонента — из них же строится переключатель в Storybook
+- Каждому значению соответствует класс `item--<значение>` в `styles.module.css`, его возвращает `checkTheme` из `src/utils.ts`
+
+```tsx
+<UiNavDropdown label="CV" theme="blue" data={data} />
+```

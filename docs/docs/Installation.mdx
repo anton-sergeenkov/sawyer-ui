@@ -39,7 +39,7 @@ const nextConfig = {
 Компоненты, хуки и типы импортируются из пакета по имени:
 
 ```tsx
-import { UiLayoutSection, UiHeaderSection, UiChips } from "sawyer-ui"
+import { UiLayoutSection, UiBadge } from "sawyer-ui"
 import type { IMenuItem, IStaticImageData } from "sawyer-ui"
 ```
 
@@ -125,5 +125,5 @@ const RouterLink = ({ href, ...props }: React.ComponentProps<"a">) => (
 ```
 
 ```tsx
-<UiNavLink item={{ title: "Stack", path: "/stack" }} />
+<UiNavLink label="Stack" href="/stack" />
 ```

@@ -11,13 +11,22 @@
 - ✅ UiQrCode
 - ✅ UiQrPanel
 
+## Basic
+
+- ✅ UiBadge
+
+---
+
+1. Провести ревью. Внести изменения если нужно
+2. Сравнить название пропсов с анаогичными компонентами в Mantine UI. Привести к стилю Mantine UI если нужно. Оставить наши пропсы theme
+
+Сделать для компонетов:
+
 ## New
 
 - 📌 UiAvatar
-- 📌 UiBadge
 - 📌 UiChipsCards
 - 📌 UiGradientPanel
-- 📌 UiIconBadge
 - 📌 UiLinkButton
 - 📌 UiListCards
 - 📌 UiProfile
@@ -25,21 +34,6 @@
 - 📌 UiSectionTitle
 - 📌 UiSocialLinks
 - 📌 UiStats
-
-## Basic
-
-- 📌 UiAlert
-- 📌 UiChips
-- 📌 UiDetails
-- 📌 UiHeaderSection
-- 📌 UiJsonFormatter
-- 📌 UiLink
-- 📌 UiList
-- 📌 UiModal
-- 📌 UiTable
-- 📌 UiTabs
-- 📌 UiTextGradient
-- 📌 UiTypography
 
 ## Form
 
@@ -61,3 +55,16 @@
 ## Provider
 
 - 📌 UiProvider
+
+## Common
+
+- 📌 UiAlert
+- 📌 UiDetails
+- 📌 UiJsonFormatter
+- 📌 UiLink
+- 📌 UiList
+- 📌 UiModal
+- 📌 UiTable
+- 📌 UiTabs
+- 📌 UiTextGradient
+- 📌 UiTypography

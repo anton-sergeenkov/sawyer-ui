@@ -11,28 +11,28 @@ import type { IUiQrPanelItem } from "./UiQrPanel"
 
 const items: IUiQrPanelItem[] = [
   {
-    title: "Telegram",
+    label: "Telegram",
     icon: <TelegramLogo />,
     value: "https://t.me/",
-    link: { title: "t.me", href: "https://t.me/" },
+    link: { label: "t.me", href: "https://t.me/" },
   },
   {
-    title: "Instagram",
+    label: "Instagram",
     icon: <InstagramLogo />,
     value: "https://www.instagram.com/",
-    link: { title: "instagram.com", href: "https://www.instagram.com/" },
+    link: { label: "instagram.com", href: "https://www.instagram.com/" },
   },
   {
-    title: "LinkedIn",
+    label: "LinkedIn",
     icon: <LinkedinLogo />,
     value: "https://www.linkedin.com/",
-    link: { title: "linkedin.com", href: "https://www.linkedin.com/" },
+    link: { label: "linkedin.com", href: "https://www.linkedin.com/" },
   },
   {
-    title: "GitHub",
+    label: "GitHub",
     icon: <GithubLogo />,
     value: "https://github.com/",
-    link: { title: "github.com", href: "https://github.com/" },
+    link: { label: "github.com", href: "https://github.com/" },
   },
 ]
 
@@ -41,7 +41,7 @@ const meta: Meta<typeof UiQrPanel> = {
   component: UiQrPanel,
   tags: ["autodocs"],
   argTypes: {
-    list: {
+    data: {
       control: false,
     },
     minModules: {
@@ -49,8 +49,8 @@ const meta: Meta<typeof UiQrPanel> = {
     },
   },
   args: {
-    list: items,
-    buttonTitle: "Open",
+    data: items,
+    buttonLabel: "Open",
     minModules: 37,
   },
   decorators: [
@@ -75,6 +75,6 @@ export const Basic: Story = {
 // Без link: ни подписи, ни кнопки
 export const WithoutLinks: Story = {
   args: {
-    list: items.map((item) => ({ ...item, link: undefined })),
+    data: items.map((item) => ({ ...item, link: undefined })),
   },
 }

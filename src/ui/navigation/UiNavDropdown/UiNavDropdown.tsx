@@ -22,7 +22,7 @@ export const options = {
   ...pillOptions,
   type: ["links", "routes"],
   position: ["bottom-start", "bottom-end"],
-  itemEndIcon: ["pdf", "doc"],
+  itemRightSection: ["pdf", "doc"],
 }
 
 // links — внешние ссылки и файлы, routes — страницы сайта
@@ -31,31 +31,31 @@ type TType = "links" | "routes"
 type TPosition = "bottom-start" | "bottom-end"
 
 // Значки пунктов: тип файла по ссылке. Новый вариант — новая строка здесь
-const ITEM_END_ICONS = {
+const ITEM_RIGHT_SECTIONS = {
   pdf: "PDF",
   doc: "DOC",
 } as const
 
-export type TUiNavDropdownItemEndIcon = keyof typeof ITEM_END_ICONS
+export type TUiNavDropdownItemRightSection = keyof typeof ITEM_RIGHT_SECTIONS
 
 export interface IUiNavDropdownItem extends IMenuItem {
   // Иконка слева от названия, например <User />
-  startIcon?: React.ReactNode
+  leftSection?: React.ReactNode
   // Значок типа файла справа
-  endIcon?: TUiNavDropdownItemEndIcon
+  rightSection?: TUiNavDropdownItemRightSection
 }
 
 interface IProps {
   className?: string
-  title: string
-  list: IUiNavDropdownItem[]
+  label: string
+  data: IUiNavDropdownItem[]
   type?: TType
   // Вид кнопки — общий с UiLinkButton (см. ui/shared/pill)
   size?: TPillSize
   variant?: TPillVariant
   theme?: TPillTheme
   // Иконка перед названием, например <DownloadSimple />
-  icon?: React.ReactNode
+  leftSection?: React.ReactNode
   // Выравнивание меню по левому или правому краю кнопки
   position?: TPosition
 }
@@ -63,13 +63,13 @@ interface IProps {
 const UiNavDropdown: React.FC<IProps> = (props) => {
   const {
     className,
-    title,
-    list,
+    label,
+    data,
     type = "links",
     size = PILL_DEFAULTS.size,
     variant = PILL_DEFAULTS.variant,
     theme = PILL_DEFAULTS.theme,
-    icon = null,
+    leftSection = null,
     position = "bottom-start",
   } = props
 
@@ -93,18 +93,20 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
           type="button"
           className={cn(getPillClassName({ size, variant, theme }), className)}
         >
-          {icon && <span className={pillIconClassName}>{icon}</span>}
-          {title}
+          {leftSection && (
+            <span className={pillIconClassName}>{leftSection}</span>
+          )}
+          {label}
           <CaretDown weight="bold" className={styles.chevron} />
         </button>
       </Menu.Target>
 
       <Menu.Dropdown>
-        {list.map((element, index) => {
+        {data.map((element, index) => {
           const isDisabled = !!element.disabled
-          const rightSection = element.endIcon ? (
+          const rightSection = element.rightSection ? (
             <span className={styles.badge}>
-              {ITEM_END_ICONS[element.endIcon]}
+              {ITEM_RIGHT_SECTIONS[element.rightSection]}
             </span>
           ) : undefined
 
@@ -114,12 +116,12 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
               <Menu.Item<TUiLinkComponent>
                 key={index}
                 component={linkComponent}
-                href={element.path}
-                aria-current={pathname === element.path ? "page" : undefined}
-                leftSection={element.startIcon}
+                href={element.href}
+                aria-current={pathname === element.href ? "page" : undefined}
+                leftSection={element.leftSection}
                 rightSection={rightSection}
               >
-                {element.title}
+                {element.label}
               </Menu.Item>
             )
           }
@@ -130,14 +132,14 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
             <Menu.Item
               key={index}
               component="a"
-              href={isDisabled ? undefined : element.path}
+              href={isDisabled ? undefined : element.href}
               target="_blank"
               rel="noreferrer"
               disabled={isDisabled}
-              leftSection={element.startIcon}
+              leftSection={element.leftSection}
               rightSection={rightSection}
             >
-              {element.title}
+              {element.label}
             </Menu.Item>
           )
         })}

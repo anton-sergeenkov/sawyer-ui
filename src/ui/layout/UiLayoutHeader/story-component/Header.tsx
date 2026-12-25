@@ -7,23 +7,23 @@ import styles from "./Header.module.css"
 
 const ROUTES = [
   {
-    title: "About",
-    path: "/about",
+    label: "About",
+    href: "/about",
   },
   {
-    title: "Contacts",
-    path: "/contacts",
+    label: "Contacts",
+    href: "/contacts",
   },
 ]
 
 const ROUTES_LINKS = [
   {
-    title: "Google",
-    path: "https://www.google.com/",
+    label: "Google",
+    href: "https://www.google.com/",
   },
   {
-    title: "Yandex",
-    path: "https://ya.ru/",
+    label: "Yandex",
+    href: "https://ya.ru/",
   },
 ]
 
@@ -36,8 +36,8 @@ const Header: React.FC = () => {
           type="links"
           size="sm"
           theme="blue"
-          list={ROUTES_LINKS}
-          title="Links"
+          data={ROUTES_LINKS}
+          label="Links"
         />
       </li>
 
@@ -48,21 +48,21 @@ const Header: React.FC = () => {
           size="sm"
           variant="text"
           theme="dark"
-          list={ROUTES}
-          title="Menu"
+          data={ROUTES}
+          label="Menu"
         />
       </li>
 
       {/* Routes (Desktop) */}
       {ROUTES.map((element, index) => (
         <li className={cn(styles.desktop)} key={index}>
-          <UiNavLink item={element} />
+          <UiNavLink label={element.label} href={element.href} />
         </li>
       ))}
 
       {/* Hash (Desktop) */}
       <li className={cn(styles.desktop)}>
-        <UiNavLink item={{ title: "Section", path: "#section" }} />
+        <UiNavLink label="Section" href="#section" />
       </li>
     </ul>
   )

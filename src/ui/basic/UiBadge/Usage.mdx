@@ -1,0 +1,57 @@
+# Usage
+
+### Public
+
+```ts
+import { UiBadge } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiBadge from "../../basic/UiBadge"
+```
+
+### Usage
+
+- Плашка с короткой подписью: технология, роль над заголовком, статус
+- Строчный элемент (`span`): встаёт в строку текста, отступы вокруг задаёт приложение
+- Размер и скругление зависят от `variant`
+
+Пропсы:
+
+- `children` — подпись
+- `variant` — `filled` | `default` | `dot` | `white`, по умолчанию `filled`:
+  - `filled` — заливка, цвет задаёт `theme`
+  - `default` — белый с серой рамкой
+  - `dot` — как `default`, с точкой акцентного цвета перед подписью
+  - `white` — белый с мягкой тенью, подпись не переносится. Так плашку у фото показывает `UiAvatar`
+- `theme` — `light` | `dark` | `success` | `error`, по умолчанию `light`: цвет заливки, только для `filled`
+- `leftSection` — `React.ReactNode`: иконка перед подписью, например из `@phosphor-icons/react`. Цвет — как у подписи, у `white` — акцентный
+- `className` — дополнительный класс
+
+```tsx
+import { Code } from "@phosphor-icons/react"
+import { UiBadge } from "sawyer-ui"
+
+const Badges = () => (
+  <>
+    <UiBadge>React</UiBadge>
+    <UiBadge theme="success">Done</UiBadge>
+    <UiBadge variant="dot">Frontend Developer</UiBadge>
+    <UiBadge variant="white" leftSection={<Code />}>
+      React · Vue · TypeScript
+    </UiBadge>
+  </>
+)
+```
+
+Несколько плашек — отступы и перенос задаёт контейнер:
+
+```tsx
+<div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
+  {["React", "Vue", "Svelte"].map((title) => (
+    <UiBadge key={title}>{title}</UiBadge>
+  ))}
+</div>
+```

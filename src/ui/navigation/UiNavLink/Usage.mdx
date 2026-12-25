@@ -15,20 +15,22 @@ import UiNavLink from "../../navigation/UiNavLink"
 ### Usage
 
 - Пункт меню — ссылка `a` на всю ширину контейнера
-- Вид ссылки определяется по адресу `item.path`:
+- Вид ссылки определяется по адресу `href`:
   - `/stack/` — страница сайта: ссылка — `linkComponent` из `UiProvider`, текущая страница (по `pathname` оттуда же) выделена акцентным цветом
   - `#about` — раздел страницы. Так же, обычной ссылкой, открываются `mailto:` и `tel:`
   - `https://…` — другой сайт, открывается в новой вкладке
 
 Пропсы:
 
-- `item` — `IMenuItem`: `title`, `path` и `disabled?` — пункт без ссылки
+- `label` — текст ссылки
+- `href` — адрес
+- `disabled` — пункт без ссылки (необязателен)
 - `target` — `_blank`: открыть в новой вкладке. Нужен для файлов сайта, например `/cv.pdf`: по адресу их не отличить от страниц
 - `className` — дополнительный класс
 
 ```tsx
-<UiNavLink item={{ title: "Stack", path: "/stack/" }} />
-<UiNavLink item={{ title: "About", path: "#about" }} />
-<UiNavLink item={{ title: "GitHub", path: "https://github.com/" }} />
-<UiNavLink item={{ title: "CV", path: "/cv.pdf" }} target="_blank" />
+<UiNavLink label="Stack" href="/stack/" />
+<UiNavLink label="About" href="#about" />
+<UiNavLink label="GitHub" href="https://github.com/" />
+<UiNavLink label="CV" href="/cv.pdf" target="_blank" />
 ```

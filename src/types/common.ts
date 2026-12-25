@@ -10,8 +10,8 @@ export interface IStaticImageData {
 }
 
 export interface IMenuItem {
-  title: string
-  path: string
+  label: string
+  href: string
   // FIXME: Not correct
   disabled?: boolean
 }

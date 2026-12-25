@@ -17,25 +17,25 @@ const CARDS = [
     title: "GitHub",
     icon: <GithubLogo />,
     value: "https://github.com/",
-    link: { title: "github.com", href: "https://github.com/" },
+    link: { label: "github.com", href: "https://github.com/" },
   },
   {
     title: "Telegram",
     icon: <TelegramLogo />,
     value: "https://t.me/",
-    link: { title: "t.me", href: "https://t.me/" },
+    link: { label: "t.me", href: "https://t.me/" },
   },
   {
     title: "LinkedIn",
     icon: <LinkedinLogo />,
     value: "https://www.linkedin.com/",
-    link: { title: "linkedin.com", href: "https://www.linkedin.com/" },
+    link: { label: "linkedin.com", href: "https://www.linkedin.com/" },
   },
   {
     title: "Instagram",
     icon: <InstagramLogo />,
     value: "https://www.instagram.com/",
-    link: { title: "instagram.com", href: "https://www.instagram.com/" },
+    link: { label: "instagram.com", href: "https://www.instagram.com/" },
   },
 ]
 
@@ -47,7 +47,7 @@ const meta: Meta<typeof UiQrCard> = {
     icon: {
       control: false,
     },
-    img: {
+    src: {
       control: false,
     },
     minModules: {
@@ -58,7 +58,7 @@ const meta: Meta<typeof UiQrCard> = {
     title: "GitHub",
     icon: <GithubLogo />,
     value: "https://github.com/",
-    link: { title: "github.com", href: "https://github.com/" },
+    link: { label: "github.com", href: "https://github.com/" },
   },
   decorators: [
     (Story, context) => (
@@ -84,7 +84,7 @@ export const Basic: Story = {
 export const WithImage: Story = {
   args: {
     value: undefined,
-    img: qrGithub,
+    src: qrGithub,
   },
 }
 
