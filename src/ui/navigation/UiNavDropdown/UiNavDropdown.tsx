@@ -9,6 +9,7 @@ import {
   getPillClassName,
   getPillFontClassName,
   pillIconClassName,
+  pillLabelClassName,
   pillOptions,
 } from "../../shared/pill"
 import type { TPillSize, TPillTheme, TPillVariant } from "../../shared/pill"
@@ -23,7 +24,6 @@ export const options = {
   ...pillOptions,
   type: ["links", "routes"],
   position: ["bottom-start", "bottom-end"],
-  itemRightSection: ["pdf", "doc"],
 }
 
 // links — внешние ссылки и файлы, routes — страницы сайта
@@ -99,16 +99,27 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
           className={cn(getPillClassName({ size, variant, theme }), className)}
         >
           {leftSection && (
-            <span className={pillIconClassName}>{leftSection}</span>
+            <span className={pillIconClassName} aria-hidden="true">
+              {leftSection}
+            </span>
           )}
-          {label}
-          <CaretDown weight="bold" className={styles.chevron} />
+          <span className={pillLabelClassName}>{label}</span>
+          <CaretDown
+            weight="bold"
+            className={styles.chevron}
+            aria-hidden="true"
+          />
         </button>
       </Menu.Target>
 
       <Menu.Dropdown>
         {data.map((element, index) => {
           const isDisabled = !!element.disabled
+          const leftSection = element.leftSection ? (
+            <span className={styles.icon} aria-hidden="true">
+              {element.leftSection}
+            </span>
+          ) : undefined
           const rightSection = element.rightSection ? (
             <span className={styles.badge}>
               {ITEM_RIGHT_SECTIONS[element.rightSection]}
@@ -123,7 +134,7 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
                 component={linkComponent}
                 href={element.href}
                 aria-current={pathname === element.href ? "page" : undefined}
-                leftSection={element.leftSection}
+                leftSection={leftSection}
                 rightSection={rightSection}
               >
                 {element.label}
@@ -141,7 +152,7 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
               target="_blank"
               rel="noreferrer"
               disabled={isDisabled}
-              leftSection={element.leftSection}
+              leftSection={leftSection}
               rightSection={rightSection}
             >
               {element.label}

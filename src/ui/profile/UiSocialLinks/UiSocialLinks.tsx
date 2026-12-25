@@ -54,7 +54,11 @@ const UiSocialLinks: React.FC<IProps> = (props) => {
             // Кавычки нужны для data:-адресов: Vite встраивает так маленькие SVG
             style={isImage ? { backgroundImage: `url("${src}")` } : undefined}
           >
-            {isIcon && element.icon}
+            {isIcon && (
+              <span className={styles.icon} aria-hidden="true">
+                {element.icon}
+              </span>
+            )}
           </a>
         )
       })}

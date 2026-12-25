@@ -7,7 +7,7 @@ export const options = {
   theme: ["blue-violet", "blue-violet-darker", "green-yellow"],
 }
 
-export type TTheme = "blue-violet" | "blue-violet-darker" | "green-yellow"
+type TTheme = "blue-violet" | "blue-violet-darker" | "green-yellow"
 
 // Остальные атрибуты <div> (id, ref, aria-* и т.п.) передаются панели
 interface IProps extends React.ComponentPropsWithRef<"div"> {

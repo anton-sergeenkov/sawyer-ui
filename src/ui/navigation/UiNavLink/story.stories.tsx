@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
+import UiTypography from "../../data-display/UiTypography"
 import UiNavLink from "./UiNavLink"
 
 const meta: Meta<typeof UiNavLink> = {
@@ -60,7 +61,9 @@ export const Hash: Story = {
     (Story) => (
       <>
         <Story />
-        <h3 id="about">About</h3>
+        <UiTypography component="h3" id="about">
+          About
+        </UiTypography>
       </>
     ),
   ],

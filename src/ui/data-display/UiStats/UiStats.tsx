@@ -2,11 +2,13 @@ import cn from "classnames"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/stat/
+
 export interface IUiStatsItem {
   // Число: строкой, чтобы можно было «7+» или «1.5»
   value: string
   // Единица после числа, мельче и серым: years, projects
-  unit?: string
+  suffix?: string
   // Подпись под числом
   label: string
 }
@@ -28,8 +30,8 @@ const UiStats: React.FC<IProps> = (props) => {
             {element.value}
             {/* Пробел — чтобы скринридер читал «7 years», а не «7years».
                 Неразрывный: единица остаётся в строке с числом */}
-            {element.unit && (
-              <span className={styles.unit}>&nbsp;{element.unit}</span>
+            {element.suffix && (
+              <span className={styles.suffix}>&nbsp;{element.suffix}</span>
             )}
           </dt>
           <dd className={styles.label}>{element.label}</dd>

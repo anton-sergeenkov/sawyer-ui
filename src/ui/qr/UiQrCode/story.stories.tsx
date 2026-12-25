@@ -10,8 +10,8 @@ import {
 import UiQrCode from "./UiQrCode"
 import QrDownload from "./story-component"
 
-// Иконки для выбора в панели Controls
-const ICONS = {
+// Логотипы для выбора в панели Controls
+const LOGOS = {
   None: undefined,
   GitHub: <GithubLogo />,
   Telegram: <TelegramLogo />,
@@ -28,9 +28,9 @@ const meta: Meta<typeof UiQrCode> = {
     value: {
       control: { type: "text" },
     },
-    icon: {
-      options: Object.keys(ICONS),
-      mapping: ICONS,
+    logo: {
+      options: Object.keys(LOGOS),
+      mapping: LOGOS,
       control: { type: "select" },
     },
     minModules: {
@@ -39,7 +39,7 @@ const meta: Meta<typeof UiQrCode> = {
   },
   args: {
     value: "https://github.com/",
-    icon: "GitHub",
+    logo: "GitHub",
   },
   decorators: [
     // Белое поле вокруг кода нужно камере
@@ -61,9 +61,9 @@ export const Basic: Story = {
   args: {},
 }
 
-export const WithoutIcon: Story = {
+export const WithoutLogo: Story = {
   args: {
-    icon: "None",
+    logo: "None",
   },
 }
 
@@ -74,7 +74,7 @@ export const MinModules: Story = {
   },
 }
 
-// Генератор: адрес, иконка и сетка меняются в панели Controls, код сохраняется в SVG
+// Генератор: адрес, логотип и сетка меняются в панели Controls, код сохраняется в SVG
 export const Download: Story = {
   render: (args) => <QrDownload {...args} />,
 }

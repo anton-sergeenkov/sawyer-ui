@@ -8,10 +8,10 @@ const meta: Meta<typeof UiStats> = {
   tags: ["autodocs"],
   args: {
     data: [
-      { value: "7", unit: "years", label: "in web development" },
-      { value: "6", unit: "years", label: "with React" },
-      { value: "4", unit: "years", label: "with TypeScript" },
-      { value: "6", unit: "projects", label: "of my own" },
+      { value: "7", suffix: "years", label: "in web development" },
+      { value: "6", suffix: "years", label: "with React" },
+      { value: "4", suffix: "years", label: "with TypeScript" },
+      { value: "6", suffix: "projects", label: "of my own" },
     ],
   },
   decorators: [
@@ -46,8 +46,8 @@ export const WithoutUnits: Story = {
 export const ThreeItems: Story = {
   args: {
     data: [
-      { value: "7", unit: "years", label: "in web development" },
-      { value: "40", unit: "projects", label: "in production" },
+      { value: "7", suffix: "years", label: "in web development" },
+      { value: "40", suffix: "projects", label: "in production" },
       { value: "120+", label: "students" },
     ],
   },

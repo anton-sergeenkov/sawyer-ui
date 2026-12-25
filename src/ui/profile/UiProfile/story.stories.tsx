@@ -19,8 +19,8 @@ const meta: Meta<typeof UiProfile> = {
   },
   args: {
     src: avatar,
-    title: "John Doe",
-    description: "React & Vue Frontend Developer",
+    name: "John Doe",
+    secondaryText: "React & Vue Frontend Developer",
     theme: "dark",
   },
   decorators: [

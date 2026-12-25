@@ -37,7 +37,7 @@ const UiAccordion: React.FC<IProps> = (props) => {
     <Accordion
       value={value}
       onChange={setValue}
-      chevron={<CaretDown weight="bold" />}
+      chevron={<CaretDown weight="bold" aria-hidden="true" />}
       className={cn(cardClassName, className)}
       classNames={{
         item: styles.item,

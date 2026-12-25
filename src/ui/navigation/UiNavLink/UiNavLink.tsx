@@ -6,6 +6,8 @@ import type { IMenuItem } from "../../../types/common"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/nav-link/
+
 interface IProps extends IMenuItem {
   // Открыть в новой вкладке. Нужен для файлов сайта, например /cv.pdf:
   // по адресу их не отличить от страниц

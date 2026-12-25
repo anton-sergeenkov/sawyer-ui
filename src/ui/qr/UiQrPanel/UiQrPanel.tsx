@@ -69,6 +69,8 @@ const UiQrPanel: React.FC<IProps> = (props) => {
         tabLabel: styles.tabLabel,
         panel: styles.panel,
       }}
+      // Иконка только украшает название: скринридер её пропускает
+      attributes={{ tabSection: { "aria-hidden": true } }}
     >
       <Tabs.List>
         {data.map((element, index) => (

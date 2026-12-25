@@ -8,7 +8,8 @@
 
 Основные имена, в скобках — где они в Mantine:
 
-- `label` — текст кнопки, ссылки, пункта (`NavLink`)
+- `children` — текст кнопки, ссылки, плашки, содержимое блока (`Button`, `Anchor`, `Paper`)
+- `label` — текст, который передаётся пропом: название пункта, вкладки, поля (`NavLink`, `Input`)
 - `title` и `icon` — заголовок и иконка рядом с ним (`Alert`)
 - `description` — текст под заголовком или подписью (`NavLink`)
 - `href` — адрес ссылки (`NavLink`)
@@ -20,7 +21,8 @@
 - `opened`, `onClose` — открыт ли элемент и что делать, когда его закрывают (`Modal`, `Menu`)
 - `component` — HTML-тег (`Text`)
 - `with…` — включить часть компонента: `withPadding`, `withOptions` (в Mantine — `withBorder`, `withArrow`)
-- `fluid` — на всю ширину (`Container`)
+- `fullWidth` — на всю ширину контейнера (`Button`)
+- `fluid` — содержимое на всю ширину экрана (`Container`)
 - `order` — уровень заголовка (`Title`)
 - `className` — класс самого компонента, `classNames` — классы его частей (есть у всех компонентов Mantine)
 

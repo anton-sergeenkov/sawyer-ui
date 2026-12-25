@@ -20,8 +20,8 @@ import UiProfile from "../../profile/UiProfile"
 Пропсы:
 
 - `src` — `IStaticImageData` или `string`: импорт картинки или адрес. Нет — без аватара
-- `title` — имя
-- `description` — подпись под именем, необязательна
+- `name` — имя
+- `secondaryText` — подпись под именем, например должность; необязательна
 - `theme` — цвет текста: `dark` (по умолчанию) — тёмный, `light` — белый, для тёмного фона
 - `className` — дополнительный класс
 
@@ -33,8 +33,8 @@ import avatar from "./img/avatar.png"
 const Author = () => (
   <UiProfile
     src={avatar}
-    title="Anton Sergeenkov"
-    description="React & Vue Frontend Developer"
+    name="Anton Sergeenkov"
+    secondaryText="React & Vue Frontend Developer"
     theme="light"
   />
 )

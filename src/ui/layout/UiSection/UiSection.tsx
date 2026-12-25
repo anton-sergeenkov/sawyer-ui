@@ -9,7 +9,7 @@ export const options = {
   theme: ["blue-white", "blue-violet", "blue-violet-darker", "green-yellow"],
 }
 
-export type TTheme =
+type TTheme =
   "blue-white" | "blue-violet" | "blue-violet-darker" | "green-yellow"
 
 // Остальные атрибуты <div> (id, ref, aria-* и т.п.) передаются секции

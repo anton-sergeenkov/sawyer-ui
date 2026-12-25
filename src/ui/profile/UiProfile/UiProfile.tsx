@@ -5,6 +5,8 @@ import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/persona/
+
 export const options = {
   theme: ["light", "dark"],
 }
@@ -15,16 +17,17 @@ type TTheme = "light" | "dark"
 interface IProps {
   // Аватар: импорт картинки или адрес. Нет — только текст
   src?: IStaticImageData | string
-  title: string
-  // Подпись под именем
-  description?: string
+  // Имя
+  name: string
+  // Подпись под именем, например должность
+  secondaryText?: string
   theme?: TTheme
   className?: string
 }
 
 // Аватар с именем и подписью, например автор сайта в футере
 const UiProfile: React.FC<IProps> = (props) => {
-  const { src, title, description, theme = "dark", className } = props
+  const { src, name, secondaryText, theme = "dark", className } = props
 
   return (
     <div className={cn(styles.container, checkTheme(theme, styles), className)}>
@@ -38,8 +41,10 @@ const UiProfile: React.FC<IProps> = (props) => {
         />
       )}
       <div className={styles.text}>
-        <div className={styles.title}>{title}</div>
-        {description && <div className={styles.description}>{description}</div>}
+        <div className={styles.name}>{name}</div>
+        {secondaryText && (
+          <div className={styles.secondaryText}>{secondaryText}</div>
+        )}
       </div>
     </div>
   )

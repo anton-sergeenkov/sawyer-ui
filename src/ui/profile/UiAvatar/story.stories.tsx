@@ -27,7 +27,7 @@ const meta: Meta<typeof UiAvatar> = {
     // Ширину фото задаёт обёртка; отступы — под кольцо и плашку, выступающие за фото
     (Story) => (
       <div style={{ backgroundColor: "#f3f7fd", padding: "40px 60px" }}>
-        <div style={{ width: "330px" }}>
+        <div style={{ maxWidth: "330px" }}>
           <Story />
         </div>
       </div>
@@ -48,7 +48,7 @@ export const Small: Story = {
   args: {},
   decorators: [
     (Story) => (
-      <div style={{ width: "240px" }}>
+      <div style={{ maxWidth: "240px" }}>
         <Story />
       </div>
     ),

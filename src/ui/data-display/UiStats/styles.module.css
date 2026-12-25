@@ -24,7 +24,7 @@
   line-height: 1.1;
 }
 /* Вместе с пробелом перед единицей — 8px */
-.unit {
+.suffix {
   margin-left: 4px;
   font-size: 16px;
   color: var(--color-gray-80);
@@ -50,6 +50,10 @@ ADAPTIVE
   .item:nth-child(odd) {
     padding-left: 0;
     border-left: 0;
+  }
+  /* Справа от второй колонки линии нет, место нужнее самим цифрам */
+  .item:nth-child(even) {
+    padding-right: 0;
   }
 }
 

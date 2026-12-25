@@ -5,6 +5,7 @@ import {
   Warning,
   WarningCircle,
 } from "@phosphor-icons/react"
+import type { Icon as TIcon } from "@phosphor-icons/react"
 
 // https://mantine.dev/core/alert/
 
@@ -21,26 +22,14 @@ interface IType {
   color: string
   // Заливка для filled: темнее, чтобы на ней читался белый текст
   filledColor: string
-  icon: React.ReactNode
+  icon: TIcon
 }
 
 const TYPES: Record<TType, IType> = {
-  success: {
-    color: "green",
-    filledColor: "#237a3b",
-    icon: <CheckCircle size={20} />,
-  },
-  info: { color: "blue", filledColor: "#1971c2", icon: <Info size={20} /> },
-  warning: {
-    color: "orange",
-    filledColor: "#c2410c",
-    icon: <Warning size={20} />,
-  },
-  error: {
-    color: "red",
-    filledColor: "#c92a2a",
-    icon: <WarningCircle size={20} />,
-  },
+  success: { color: "green", filledColor: "#237a3b", icon: CheckCircle },
+  info: { color: "blue", filledColor: "#1971c2", icon: Info },
+  warning: { color: "orange", filledColor: "#c2410c", icon: Warning },
+  error: { color: "red", filledColor: "#c92a2a", icon: WarningCircle },
 }
 
 interface IProps {
@@ -68,14 +57,14 @@ const UiAlert: React.FC<IProps> = (props) => {
     return null
   }
 
-  const { color, filledColor, icon } = TYPES[type]
+  const { color, filledColor, icon: Icon } = TYPES[type]
 
   return (
     <Alert
       className={className}
       color={variant === "filled" ? filledColor : color}
       variant={variant}
-      icon={icon}
+      icon={<Icon size={20} aria-hidden="true" />}
       withCloseButton={!!onClose}
       closeButtonLabel="Close"
       onClose={onClose}

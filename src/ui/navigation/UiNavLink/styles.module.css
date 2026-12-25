@@ -15,14 +15,14 @@
   text-align: center;
   text-decoration: none;
   color: var(--color-black-lighter);
-  transition: background-color 0.4s;
+  transition: background-color 0.15s;
 }
 .link:not([aria-disabled]):hover {
   background-color: var(--color-gray-30);
 }
 .link:focus-visible {
   outline: 2px solid var(--color-blue);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Стрелка ↗ у ссылки на другой сайт, как в UiAnchor. Размер — от шрифта пункта */

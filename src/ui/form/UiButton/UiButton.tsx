@@ -4,11 +4,10 @@ import {
   PILL_DEFAULTS,
   getPillClassName,
   pillIconClassName,
+  pillLabelClassName,
   pillOptions,
 } from "../../shared/pill"
 import type { TPillSize, TPillTheme, TPillVariant } from "../../shared/pill"
-
-import styles from "./styles.module.css"
 
 // Аналог в Mantine: https://mantine.dev/core/button/
 
@@ -62,10 +61,16 @@ const UiButton: React.FC<TProps> = (props) => {
 
   const content = (
     <>
-      {leftSection && <span className={pillIconClassName}>{leftSection}</span>}
-      <span className={styles.label}>{children}</span>
+      {leftSection && (
+        <span className={pillIconClassName} aria-hidden="true">
+          {leftSection}
+        </span>
+      )}
+      <span className={pillLabelClassName}>{children}</span>
       {rightSection && (
-        <span className={pillIconClassName}>{rightSection}</span>
+        <span className={pillIconClassName} aria-hidden="true">
+          {rightSection}
+        </span>
       )}
     </>
   )

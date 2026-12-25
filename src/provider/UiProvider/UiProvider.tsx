@@ -5,6 +5,8 @@ import { X } from "@phosphor-icons/react"
 import { NavigationContext } from "./NavigationContext"
 import type { TUiLinkComponent } from "./NavigationContext"
 
+import styles from "./styles.module.css"
+
 // https://mantine.dev/theming/mantine-provider/
 
 // Тема Mantine для компонентов sawyer-ui
@@ -13,11 +15,13 @@ const theme = createTheme({
   fontFamily: "Roboto, Helvetica, Arial, sans-serif",
   // Кнопки не сдвигаются вниз при нажатии
   activeClassName: "",
+  // Рамка фокуса — как у остальных компонентов, вместо синей рамки Mantine
+  focusClassName: styles.focus,
   components: {
     // Крестик закрытия во всех компонентах Mantine (например, в UiAlert) — иконка Phosphor
     CloseButton: CloseButton.extend({
       defaultProps: {
-        icon: <X weight="bold" />,
+        icon: <X weight="bold" aria-hidden="true" />,
       },
     }),
   },

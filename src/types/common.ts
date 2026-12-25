@@ -12,6 +12,6 @@ export interface IStaticImageData {
 export interface IMenuItem {
   label: string
   href: string
-  // FIXME: Not correct
+  // Отключённый пункт: серый, без ссылки
   disabled?: boolean
 }

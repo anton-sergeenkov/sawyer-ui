@@ -5,11 +5,13 @@ import { MODULE, getQrPaths } from "./utils/getQrPaths"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/qr-code/
+
 interface IProps {
   // Что записать в код: адрес страницы или любой текст
   value: string
-  // Иконка в центре, например <GithubLogo /> из @phosphor-icons/react
-  icon?: React.ReactNode
+  // Логотип в центре: иконка, например <GithubLogo /> из @phosphor-icons/react
+  logo?: React.ReactNode
   // Наименьшая сетка кода в модулях по стороне, например 37. Одинаковая
   // у нескольких кодов — точки и метки в углах одного размера
   minModules?: number
@@ -18,26 +20,26 @@ interface IProps {
   className?: string
 }
 
-// QR-код рисуется по адресу: точки, скруглённые метки в углах, иконка в центре.
+// QR-код рисуется по адресу: точки, скруглённые метки в углах, логотип в центре.
 // Кодирует пакет uqr, код работает без внешних сервисов и не истекает
 const UiQrCode: React.FC<IProps> = (props) => {
   const {
     value,
-    icon,
+    logo,
     minModules,
     alt = `QR code: ${value}`,
     className,
   } = props
 
-  const isIcon = !!icon
-  const { size, iconSize, dots, eyes } = useMemo(
-    () => getQrPaths(value, isIcon, minModules),
-    [value, isIcon, minModules],
+  const isLogo = !!logo
+  const { size, logoSize, dots, eyes } = useMemo(
+    () => getQrPaths(value, isLogo, minModules),
+    [value, isLogo, minModules],
   )
 
-  // Зазор между иконкой и точками — чуть больше половины модуля с каждой стороны
-  const iconFont = iconSize - MODULE * 1.2
-  const iconOffset = (size - iconFont) / 2
+  // Зазор между логотипом и точками — чуть больше половины модуля с каждой стороны
+  const logoFont = logoSize - MODULE * 1.2
+  const logoOffset = (size - logoFont) / 2
 
   return (
     <svg
@@ -49,13 +51,13 @@ const UiQrCode: React.FC<IProps> = (props) => {
     >
       <path d={dots} />
       <path d={eyes} fillRule="evenodd" />
-      {isIcon && (
+      {isLogo && (
         // Иконка Phosphor — 1em: размер задаёт fontSize в единицах viewBox
         <g
-          transform={`translate(${iconOffset} ${iconOffset})`}
-          style={{ fontSize: `${iconFont}px` }}
+          transform={`translate(${logoOffset} ${logoOffset})`}
+          style={{ fontSize: `${logoFont}px` }}
         >
-          {icon}
+          {logo}
         </g>
       )}
     </svg>

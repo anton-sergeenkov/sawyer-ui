@@ -46,7 +46,13 @@ const UiSelect: React.FC<IProps> = (props) => {
       allowDeselect={false}
       onChange={(newValue) => newValue !== null && onChange(newValue)}
       checkIconPosition="right"
-      rightSection={<CaretDown weight="bold" className={styles.chevron} />}
+      rightSection={
+        <CaretDown
+          weight="bold"
+          className={styles.chevron}
+          aria-hidden="true"
+        />
+      }
     />
   )
 }

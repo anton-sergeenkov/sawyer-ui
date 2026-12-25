@@ -18,13 +18,13 @@
   min-width: 0;
 }
 
-.title {
+.name {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
 }
 
-.description {
+.secondaryText {
   font-size: 14px;
   line-height: 1.4;
 }
@@ -33,16 +33,16 @@
 THEME
 /***************************************************/
 
-.item--light .title {
+.item--light .name {
   color: var(--color-white);
 }
-.item--light .description {
+.item--light .secondaryText {
   color: rgba(255, 255, 255, 0.48);
 }
 
-.item--dark .title {
+.item--dark .name {
   color: var(--color-black-lighter);
 }
-.item--dark .description {
+.item--dark .secondaryText {
   color: var(--color-gray-80);
 }

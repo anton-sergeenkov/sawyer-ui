@@ -51,3 +51,6 @@ export const getPillClassName = (props: IPillProps): string => {
 
 // Обёртка иконки: размер иконки зависит от размера кнопки
 export const pillIconClassName = styles.icon
+
+// Обёртка текста: длинный обрезается многоточием
+export const pillLabelClassName = styles.label

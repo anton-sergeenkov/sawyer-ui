@@ -42,7 +42,10 @@ const UiTable: React.FC<IProps> = (props) => {
     const observer = new ResizeObserver(() =>
       setIsScrollable(element.scrollWidth > element.clientWidth),
     )
-    observer.observe(element)
+    // Таблица внутри карточки — тоже: она может стать шире только от новых данных
+    for (const item of [element, ...element.children]) {
+      observer.observe(item)
+    }
 
     return () => observer.disconnect()
   }, [])

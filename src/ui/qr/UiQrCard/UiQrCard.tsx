@@ -14,8 +14,8 @@ export interface IUiQrCardLink {
 interface IProps {
   // Нет — карточка без верхней строки: ни заголовка, ни иконки рядом с ним
   title?: string
-  // Иконка у заголовка и в центре кода, например <GithubLogo />
-  // из @phosphor-icons/react
+  // Иконка у заголовка, она же — логотип в центре кода, например
+  // <GithubLogo /> из @phosphor-icons/react
   icon?: React.ReactNode
   // Адрес для QR-кода: код рисует UiQrCode, в центре — icon
   value?: string
@@ -67,7 +67,7 @@ const UiQrCard: React.FC<IProps> = (props) => {
           <UiQrCode
             className={styles.qr}
             value={value}
-            icon={icon}
+            logo={icon}
             minModules={minModules}
             alt={alt}
           />

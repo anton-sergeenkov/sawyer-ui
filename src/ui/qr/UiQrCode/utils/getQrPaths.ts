@@ -5,9 +5,9 @@ export const MODULE = 10
 // Угловые квадраты-метки, по которым камера находит код, — всегда 7×7 модулей
 const EYE = 7
 const DOT_RADIUS = 4
-// Доля стороны кода под иконку в центре. Уровень коррекции H восстанавливает
-// до 30% кода, иконка закрывает около 6–8%
-const ICON_PART = 0.24
+// Доля стороны кода под логотип в центре. Уровень коррекции H восстанавливает
+// до 30% кода, логотип закрывает около 6–8%
+const LOGO_PART = 0.24
 // Сетка кода растёт ступенями: 21, 25, 29 … 177 модулей — версии 1–40
 const MAX_VERSION = 40
 
@@ -18,8 +18,8 @@ const getMinVersion = (minModules: number): number =>
 export interface IQrPaths {
   // Сторона кода в единицах viewBox
   size: number
-  // Сторона пустого квадрата в центре: 0, если иконки нет
-  iconSize: number
+  // Сторона пустого квадрата в центре: 0, если логотипа нет
+  logoSize: number
   dots: string
   eyes: string
 }
@@ -58,10 +58,10 @@ const getEye = (x: number, y: number): string => {
   ].join("")
 }
 
-// Контуры QR-кода для SVG: точки, угловые метки и место под иконку
+// Контуры QR-кода для SVG: точки, угловые метки и место под логотип
 export const getQrPaths = (
   value: string,
-  isIcon: boolean,
+  isLogo: boolean,
   minModules = 0,
 ): IQrPaths => {
   const { data } = encode(value, {
@@ -72,22 +72,22 @@ export const getQrPaths = (
 
   const count = data.length
   // Сторона кода всегда нечётная: нечётный квадрат встаёт ровно по центру
-  const iconCount = isIcon ? 2 * Math.floor((count * ICON_PART) / 2) + 1 : 0
-  const iconStart = (count - iconCount) / 2
-  const iconEnd = iconStart + iconCount
+  const logoCount = isLogo ? 2 * Math.floor((count * LOGO_PART) / 2) + 1 : 0
+  const logoStart = (count - logoCount) / 2
+  const logoEnd = logoStart + logoCount
 
   const isEye = (x: number, y: number) =>
     (x < EYE && y < EYE) ||
     (x >= count - EYE && y < EYE) ||
     (x < EYE && y >= count - EYE)
 
-  const isUnderIcon = (x: number, y: number) =>
-    x >= iconStart && x < iconEnd && y >= iconStart && y < iconEnd
+  const isUnderLogo = (x: number, y: number) =>
+    x >= logoStart && x < logoEnd && y >= logoStart && y < logoEnd
 
   const dots = data
     .flatMap((row, y) =>
       row.map((isDark, x) =>
-        isDark && !isEye(x, y) && !isUnderIcon(x, y) ? getDot(x, y) : "",
+        isDark && !isEye(x, y) && !isUnderLogo(x, y) ? getDot(x, y) : "",
       ),
     )
     .join("")
@@ -98,5 +98,5 @@ export const getQrPaths = (
     getEye(0, count - EYE),
   ].join("")
 
-  return { size: count * MODULE, iconSize: iconCount * MODULE, dots, eyes }
+  return { size: count * MODULE, logoSize: logoCount * MODULE, dots, eyes }
 }
