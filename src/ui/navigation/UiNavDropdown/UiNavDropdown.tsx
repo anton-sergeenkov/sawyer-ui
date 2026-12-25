@@ -12,6 +12,7 @@ import {
   pillOptions,
 } from "../../shared/pill"
 import type { TPillSize, TPillTheme, TPillVariant } from "../../shared/pill"
+import { dropdownClassName, dropdownItemClassName } from "../../shared/dropdown"
 import type { IMenuItem } from "../../../types/common"
 
 import styles from "./styles.module.css"
@@ -82,9 +83,13 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
       position={position}
       offset={8}
       classNames={{
-        dropdown: styles.dropdown,
+        dropdown: cn(styles.dropdown, dropdownClassName),
         // Шрифт пунктов — того же размера, что у кнопки
-        item: cn(styles.item, getPillFontClassName(size)),
+        item: cn(
+          styles.item,
+          dropdownItemClassName,
+          getPillFontClassName(size),
+        ),
         itemSection: styles.itemSection,
       }}
     >

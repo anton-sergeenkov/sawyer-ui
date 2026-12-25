@@ -15,8 +15,24 @@ import UiSelect from "../../form/UiSelect"
 
 ### Usage
 
-- Поле управляемое: значение хранит родитель (`value` + `setValue`)
-- `label` — подсказка, пока ничего не выбрано, `title` — подпись над полем
+- Поле с выпадающим списком, выбирается одно значение
+- Поле управляемое: значение хранит родитель (`value` и `onChange`)
+- Выбранный пункт можно только заменить другим, снять выбор нельзя
+- Вид поля общий с `UiInput` (`ui/shared/field`), вид списка — с `UiNavDropdown` (`ui/shared/dropdown`)
+
+Пропсы:
+
+- `data` — `IUiSelectItem[]`: пункты списка, `value` и `label`
+- `value` — `string`: `value` выбранного пункта, пустая строка — ничего не выбрано
+- `onChange` — `(value: string) => void`: приходит `value` нового пункта
+- `label` — подпись над полем
+- `placeholder` — подсказка, пока ничего не выбрано. Если нет `label`, её же прочитает скринридер
+- `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px
+- `error` — `React.ReactNode`: текст ошибки под полем, рамка становится красной
+- `disabled` — `boolean`: поле неактивно
+- `name` — имя поля при отправке формы
+- `grow` — `boolean`: поле занимает свободное место в строке (`display: flex`)
+- `className` — дополнительный класс
 
 ```tsx
 import { useState } from "react"
@@ -28,16 +44,16 @@ const PLATFORMS: IUiSelectItem[] = [
   { value: "youtube", label: "YouTube" },
 ]
 
-const SectionPlatform: React.FC = () => {
-  const [platformValue, setPlatformValue] = useState<string>("")
+const Platform: React.FC = () => {
+  const [platform, setPlatform] = useState("")
 
   return (
     <UiSelect
-      label="Select platform"
-      title="Platform"
-      items={PLATFORMS}
-      value={platformValue}
-      setValue={setPlatformValue}
+      label="Platform"
+      placeholder="Select platform"
+      data={PLATFORMS}
+      value={platform}
+      onChange={setPlatform}
     />
   )
 }

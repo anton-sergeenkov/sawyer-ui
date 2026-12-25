@@ -1,60 +1,52 @@
+import cn from "classnames"
 import { Select } from "@mantine/core"
+import { CaretDown } from "@phosphor-icons/react"
+
+import { dropdownClassName, dropdownItemClassName } from "../../shared/dropdown"
+import { fieldOptions, getFieldProps } from "../../shared/field"
+import type { IFieldProps } from "../../shared/field"
+
+import styles from "./styles.module.css"
 
 // https://mantine.dev/core/select/
+
+export const options = {
+  ...fieldOptions,
+}
 
 export interface IUiSelectItem {
   value: string
   label: string
 }
 
-interface IProps {
-  items: IUiSelectItem[]
+// Общие пропсы с UiInput — в ui/shared/field
+interface IProps extends IFieldProps {
+  data: IUiSelectItem[]
+  // Пустая строка — ничего не выбрано
   value: string
-  setValue: (value: string) => void
-  // Подсказка, пока ничего не выбрано (placeholder)
-  label?: string
-  // Подпись над полем
-  title?: string
-  disabled?: boolean
-  // Поле растягивается во flex-контейнере (flex: 1)
-  styleGrow?: boolean
-  className?: string
+  onChange: (value: string) => void
 }
 
 const UiSelect: React.FC<IProps> = (props) => {
-  const {
-    items,
-    value,
-    setValue,
-    label,
-    title,
-    disabled = false,
-    styleGrow = false,
-    className,
-  } = props
+  const { data, value, onChange, ...common } = props
 
-  const onChange = (newValue: string | null): void => {
-    if (newValue !== null) {
-      setValue(newValue)
-    }
-  }
+  const { classNames, ...fieldProps } = getFieldProps(common)
 
   return (
-    // Выпадающий список в стандартном виде Mantine: title — подпись над полем (label),
-    // label — подсказка (placeholder)
     <Select
-      className={className}
-      label={title}
-      placeholder={label}
-      // Без подписи имя поля для скринридеров — подсказка
-      aria-label={title ? undefined : label}
-      data={items}
+      {...fieldProps}
+      classNames={{
+        ...classNames,
+        dropdown: cn(styles.dropdown, dropdownClassName),
+        option: cn(styles.option, dropdownItemClassName),
+      }}
+      data={data}
       value={value || null}
-      onChange={onChange}
-      disabled={disabled}
-      // Выбранный пункт не снимается повторным кликом: значение всегда задано
+      // Выбранный пункт не снимается повторным кликом, поэтому null не приходит
       allowDeselect={false}
-      flex={styleGrow ? 1 : undefined}
+      onChange={(newValue) => newValue !== null && onChange(newValue)}
+      checkIconPosition="right"
+      rightSection={<CaretDown weight="bold" className={styles.chevron} />}
     />
   )
 }

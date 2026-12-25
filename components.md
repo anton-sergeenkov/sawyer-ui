@@ -15,21 +15,11 @@
 
 - ✅ UiBadge
 
----
-
-Рездел Form поставь под Basic.
-
-Для компонентов UiInput и UiSelect
-
-1. Проверить стилищзацию, чтобы подходило под наш стиль
-2. Провести ревью. Внести изменения если нужно
-3. Сравнить название пропсов с анаогичными компонентами в Mantine UI. Привести к стилю Mantine UI если нужно. Оставить наши пропсы theme
-
 ## Form
 
 - ✅ UiButton
-- 📌 UiInput
-- 📌 UiSelect
+- ✅ UiInput
+- ✅ UiSelect
 
 ---
 
@@ -68,7 +58,6 @@
 - 📌 UiDetails
 - 📌 UiJsonFormatter
 - 📌 UiLink
-- 📌 UiList
 - 📌 UiModal
 - 📌 UiTable
 - 📌 UiTabs

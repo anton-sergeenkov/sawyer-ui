@@ -2,42 +2,58 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useArgs } from "storybook/preview-api"
 import { fn } from "storybook/test"
 
-import UiInput from "./UiInput"
+import UiButton from "../UiButton"
+import UiInput, { options } from "./UiInput"
 
 const meta: Meta<typeof UiInput> = {
   title: "Form/UiInput",
   component: UiInput,
   tags: ["autodocs"],
   argTypes: {
-    disabled: { control: { type: "boolean" } },
-    multiline: { control: { type: "boolean" } },
-    isClearButton: { control: { type: "boolean" } },
-    fullWidth: { control: { type: "boolean" } },
-    styleGrow: { control: { type: "boolean" } },
+    size: {
+      options: options.size,
+      control: { type: "radio" },
+    },
+    error: {
+      control: { type: "text" },
+    },
+    disabled: {
+      control: { type: "boolean" },
+    },
+    clearable: {
+      control: { type: "boolean" },
+    },
+    multiline: {
+      control: { type: "boolean" },
+    },
+    grow: {
+      control: { type: "boolean" },
+    },
   },
   args: {
-    label: "Insert your link here",
+    placeholder: "Insert your link here",
     value: "",
+    size: "md",
     disabled: false,
+    clearable: true,
     multiline: false,
-    isClearButton: true,
-    fullWidth: false,
-    setValue: fn(),
+    grow: false,
+    onChange: fn(),
   },
   // Поле управляемое: ввод и очистка обновляют аргумент value истории
   render: function Render(args) {
     const [, updateArgs] = useArgs()
 
-    const setValue = (value: string) => {
-      args.setValue(value)
+    const onChange = (value: string) => {
+      args.onChange(value)
       updateArgs({ value })
     }
 
-    return <UiInput {...args} setValue={setValue} />
+    return <UiInput {...args} onChange={onChange} />
   },
   decorators: [
     (Story) => (
-      <div style={{ backgroundColor: "#fff", padding: "10px" }}>
+      <div style={{ backgroundColor: "#fff", padding: "20px" }}>
         <Story />
       </div>
     ),
@@ -52,15 +68,32 @@ export const Basic: Story = {
   args: {},
 }
 
-export const WithTitle: Story = {
+export const Label: Story = {
   args: {
-    title: "Link",
+    label: "Link",
     value: "https://example.com",
+  },
+}
+
+export const Small: Story = {
+  args: {
+    label: "Link",
+    value: "https://example.com",
+    size: "sm",
+  },
+}
+
+export const Error: Story = {
+  args: {
+    label: "Link",
+    value: "example",
+    error: "Enter a full address, for example https://example.com",
   },
 }
 
 export const Disabled: Story = {
   args: {
+    label: "Link",
     value: "https://example.com",
     disabled: true,
   },
@@ -68,7 +101,24 @@ export const Disabled: Story = {
 
 export const Multiline: Story = {
   args: {
-    label: "Insert your text here",
+    label: "Message",
+    placeholder: "Insert your text here",
     multiline: true,
+    rows: 5,
   },
+}
+
+// Поле и кнопка в одной строке: grow — поле занимает свободное место
+export const Grow: Story = {
+  args: {
+    grow: true,
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ display: "flex", gap: "10px" }}>
+        <Story />
+        <UiButton>Send</UiButton>
+      </div>
+    ),
+  ],
 }

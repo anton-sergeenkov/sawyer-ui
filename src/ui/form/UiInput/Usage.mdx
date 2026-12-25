@@ -14,26 +14,44 @@ import UiInput from "../../form/UiInput"
 
 ### Usage
 
-- Поле управляемое: значение хранит родитель (`value` + `setValue`)
-- `label` — подсказка в пустом поле, `title` — подпись над полем
-- Кнопка очистки появляется, когда в поле есть текст (`isClearButton={false}` — без неё)
-- `multiline` — многострочное поле на 10 строк
+- Поле ввода, однострочное или многострочное (`multiline`)
+- Поле управляемое: значение хранит родитель (`value` и `onChange`)
+- Поле занимает всю ширину контейнера. В строке с другими элементами (`display: flex`) нужен `grow`
+- Высота та же, что у `UiButton` того же размера
+
+Пропсы:
+
+- `value` — `string`: текст в поле
+- `onChange` — `(value: string) => void`: приходит сам текст, а не событие
+- `label` — подпись над полем
+- `placeholder` — подсказка в пустом поле. Если нет `label`, её же прочитает скринридер
+- `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px
+- `error` — `React.ReactNode`: текст ошибки под полем, рамка становится красной
+- `disabled` — `boolean`: поле неактивно
+- `clearable` — `boolean`, по умолчанию `true`: крестик, который очищает поле. Виден, когда в поле есть текст
+- `multiline` — `boolean`: многострочное поле. `rows` — высота в строках, по умолчанию `10`
+- `type` — тип `<input>`, по умолчанию `text`
+- `name` — имя поля при отправке формы
+- `grow` — `boolean`: поле занимает свободное место в строке
+- `className` — дополнительный класс
 
 ```tsx
 import { useState } from "react"
-import { UiInput } from "sawyer-ui"
+import { UiButton, UiInput } from "sawyer-ui"
 
-const SectionLink: React.FC = () => {
-  const [linkValue, setLinkValue] = useState<string>("")
+const LinkForm: React.FC = () => {
+  const [link, setLink] = useState("")
 
   return (
-    <UiInput
-      label="Insert your link here"
-      title="Link"
-      value={linkValue}
-      setValue={setLinkValue}
-      styleGrow
-    />
+    <div style={{ display: "flex", gap: "10px" }}>
+      <UiInput
+        placeholder="Insert your link here"
+        value={link}
+        onChange={setLink}
+        grow
+      />
+      <UiButton>Send</UiButton>
+    </div>
   )
 }
 ```

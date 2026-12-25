@@ -1,0 +1,24 @@
+/***************************************************
+INPUT
+Вид поля — общий, в ui/shared/field
+/***************************************************/
+
+/* Круглая кнопка-крестик. Размеры — от шрифта поля:
+   кнопка 24px у sm и 28px у md, крестик 12 и 14px */
+.clear {
+  --cb-size: 1.75em;
+  border-radius: 50%;
+  font-size: inherit;
+  color: inherit;
+}
+.clear svg {
+  font-size: 0.875em;
+}
+.clear:hover {
+  color: var(--color-black-lighter);
+  background-color: var(--color-gray-30);
+}
+.clear:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 0;
+}

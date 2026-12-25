@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useArgs } from "storybook/preview-api"
 import { fn } from "storybook/test"
 
-import UiSelect from "./UiSelect"
+import UiSelect, { options } from "./UiSelect"
 
-const items = [
+const data = [
   { value: "instagram", label: "Instagram" },
   { value: "youtube", label: "YouTube" },
   { value: "tiktok", label: "TikTok" },
@@ -15,31 +15,44 @@ const meta: Meta<typeof UiSelect> = {
   component: UiSelect,
   tags: ["autodocs"],
   argTypes: {
-    disabled: { control: { type: "boolean" } },
-    styleGrow: { control: { type: "boolean" } },
+    size: {
+      options: options.size,
+      control: { type: "radio" },
+    },
+    error: {
+      control: { type: "text" },
+    },
+    disabled: {
+      control: { type: "boolean" },
+    },
+    grow: {
+      control: { type: "boolean" },
+    },
   },
   args: {
-    items,
+    data,
     value: "",
-    label: "Select platform",
+    placeholder: "Select platform",
+    size: "md",
     disabled: false,
-    setValue: fn(),
+    grow: false,
+    onChange: fn(),
   },
   // Поле управляемое: выбор пункта обновляет аргумент value истории
   render: function Render(args) {
     const [, updateArgs] = useArgs()
 
-    const setValue = (value: string) => {
-      args.setValue(value)
+    const onChange = (value: string) => {
+      args.onChange(value)
       updateArgs({ value })
     }
 
-    return <UiSelect {...args} setValue={setValue} />
+    return <UiSelect {...args} onChange={onChange} />
   },
   decorators: [
     (Story) => (
       <div
-        style={{ backgroundColor: "#fff", padding: "10px", height: "220px" }}
+        style={{ backgroundColor: "#fff", padding: "20px", height: "260px" }}
       >
         <Story />
       </div>
@@ -55,15 +68,31 @@ export const Basic: Story = {
   args: {},
 }
 
-export const WithTitle: Story = {
+export const Label: Story = {
   args: {
-    title: "Platform",
+    label: "Platform",
     value: "youtube",
+  },
+}
+
+export const Small: Story = {
+  args: {
+    label: "Platform",
+    value: "youtube",
+    size: "sm",
+  },
+}
+
+export const Error: Story = {
+  args: {
+    label: "Platform",
+    error: "Select a platform",
   },
 }
 
 export const Disabled: Story = {
   args: {
+    label: "Platform",
     value: "youtube",
     disabled: true,
   },

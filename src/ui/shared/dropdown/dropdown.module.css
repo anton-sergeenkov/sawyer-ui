@@ -1,0 +1,21 @@
+/***************************************************
+DROPDOWN
+Выпадающий список: меню UiNavDropdown (Mantine Menu) и UiSelect (Mantine Combobox).
+Отступ внутри списка и фон пунктов у них свои: Mantine задаёт их по-разному
+/***************************************************/
+.dropdown {
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow:
+    0 0 0 1px rgba(11, 13, 34, 0.06),
+    0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-black-lighter);
+}

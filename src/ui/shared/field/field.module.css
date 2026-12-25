@@ -1,0 +1,85 @@
+/***************************************************
+FIELD
+Поле формы: UiInput и UiSelect. Классы Mantine Input (root, label, wrapper,
+input, section, error), цвета и размеры — через его переменные
+/***************************************************/
+.root {
+  --mantine-color-error: #cf3b3b;
+}
+
+/* Подпись над полем */
+.label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Высота sm у Mantine — 36px, md — 42px. Здесь md — 48px, как у UiButton */
+.wrapper {
+  --input-height-md: 48px;
+  /* С рамкой 1px — 18px, как у текста пунктов в списке UiSelect */
+  --input-padding: 17px;
+  --input-radius: 12px;
+  --input-color: var(--color-black-lighter);
+  --input-placeholder-color: var(--color-gray-80);
+  --input-section-color: var(--color-gray-80);
+  --input-bd: #d1d1d1;
+  --input-bd-focus: var(--color-blue);
+}
+.wrapper[data-error] {
+  --input-bd: var(--mantine-color-error);
+}
+
+.input {
+  /* Шрифт приложения, как у остальных компонентов */
+  font-family: inherit;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.wrapper:not([data-error]) .input:hover:not(:focus, :disabled) {
+  --input-bd: var(--color-gray-60);
+}
+/* Вместе с рамкой — линия 2px, как у фокуса кнопок */
+.input:focus {
+  box-shadow: 0 0 0 1px var(--input-bd);
+}
+.input:disabled {
+  opacity: 1;
+  border-color: var(--color-gray-30);
+  color: var(--color-gray-60);
+  background-color: var(--color-gray-10);
+}
+.input:disabled::placeholder {
+  color: var(--color-gray-60);
+}
+
+/* Иконка справа: размер — от шрифта поля */
+.section {
+  font-size: var(--input-fz);
+}
+.input:disabled ~ .section {
+  color: var(--color-gray-60);
+}
+
+/***************************************************
+MULTILINE
+/***************************************************/
+.wrapper[data-multiline] {
+  --input-padding-y-sm: 8px;
+  --input-padding-y-md: 12px;
+}
+/* Иконка — в первой строке, а не посередине поля */
+.wrapper[data-multiline] .section {
+  bottom: auto;
+  height: var(--input-right-section-size);
+}
+
+/***************************************************
+ERROR
+/***************************************************/
+.error {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}

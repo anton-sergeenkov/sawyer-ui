@@ -1,78 +1,73 @@
+import { useRef } from "react"
 import { CloseButton, TextInput, Textarea } from "@mantine/core"
+
+import { fieldOptions, getFieldProps } from "../../shared/field"
+import type { IFieldProps } from "../../shared/field"
+
+import styles from "./styles.module.css"
 
 // https://mantine.dev/core/text-input/
 // https://mantine.dev/core/textarea/
 
-interface IProps {
-  // Подсказка в пустом поле (placeholder)
-  label: string
+export const options = {
+  ...fieldOptions,
+}
+
+// Общие пропсы с UiSelect — в ui/shared/field
+interface IProps extends IFieldProps {
   value: string
-  setValue: (value: string) => void
-  // Подпись над полем
-  title?: string
+  // Приходит само значение, а не событие: так же у onChange в UiSelect
+  onChange: (value: string) => void
   type?: React.HTMLInputTypeAttribute
-  disabled?: boolean
-  // Многострочное поле (10 строк)
+  // Крестик, который очищает поле. Виден, когда в поле есть текст
+  clearable?: boolean
+  // Многострочное поле, rows — высота в строках
   multiline?: boolean
-  isClearButton?: boolean
-  // Поле на всю ширину контейнера
-  fullWidth?: boolean
-  // Поле растягивается во flex-контейнере (flex: 1)
-  styleGrow?: boolean
-  className?: string
+  rows?: number
 }
 
 const UiInput: React.FC<IProps> = (props) => {
   const {
-    label,
-    value,
-    setValue,
-    title,
-    type = "text",
-    disabled = false,
-    multiline = false,
-    isClearButton = true,
-    fullWidth = false,
-    styleGrow = false,
-    className,
-  } = props
-
-  const onChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ): void => {
-    setValue(event.target.value)
-  }
-
-  const onClear = (): void => {
-    setValue("")
-  }
-
-  // Кнопка очистки — когда в поле есть текст.
-  // Иконка-крестик Phosphor задана в теме UiProvider (CloseButton)
-  const rightSection =
-    Boolean(value) && isClearButton ? (
-      <CloseButton aria-label="Clear" disabled={disabled} onClick={onClear} />
-    ) : null
-
-  // Поле в стандартном виде Mantine: title — подпись над полем (label),
-  // label — подсказка (placeholder)
-  const fieldProps = {
-    className,
-    label: title,
-    placeholder: label,
-    // Без подписи имя поля для скринридеров — подсказка
-    "aria-label": title ? undefined : label,
     value,
     onChange,
-    disabled,
-    w: fullWidth ? "100%" : undefined,
-    flex: styleGrow ? 1 : undefined,
+    type = "text",
+    clearable = true,
+    multiline = false,
+    rows = 10,
+    ...common
+  } = props
+
+  const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null)
+
+  // Крестик после очистки исчезает, поэтому фокус возвращается в поле
+  const onClear = (): void => {
+    onChange("")
+    ref.current?.focus()
+  }
+
+  // Иконка-крестик Phosphor задана в теме UiProvider (CloseButton)
+  const rightSection =
+    clearable && value && !common.disabled ? (
+      <CloseButton
+        className={styles.clear}
+        aria-label="Clear"
+        onClick={onClear}
+      />
+    ) : null
+
+  const fieldProps = {
+    ...getFieldProps(common),
+    ref,
+    value,
+    onChange: (
+      event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ) => onChange(event.currentTarget.value),
     rightSection,
     rightSectionPointerEvents: "all" as const,
   }
 
   return multiline ? (
-    <Textarea {...fieldProps} rows={10} />
+    <Textarea {...fieldProps} rows={rows} />
   ) : (
     <TextInput {...fieldProps} type={type} />
   )

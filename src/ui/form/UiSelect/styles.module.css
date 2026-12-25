@@ -1,0 +1,36 @@
+/***************************************************
+SELECT
+Вид поля — общий, в ui/shared/field, список — в ui/shared/dropdown
+/***************************************************/
+
+/* 0.875em от шрифта поля: 12px у sm, 14px у md */
+.chevron {
+  font-size: 0.875em;
+  transition: transform 0.15s;
+}
+/* data-expanded ставит Mantine на поле, пока список открыт */
+[data-expanded] ~ * > .chevron {
+  transform: rotate(180deg);
+}
+
+/***************************************************
+DROPDOWN
+Классы Mantine Combobox (dropdown, option)
+/***************************************************/
+
+/* Отступ внутри списка — переменной: от неё зависит и полоса прокрутки */
+.dropdown {
+  --combobox-padding: 6px;
+}
+
+/* data-combobox-selected — выбор стрелками */
+.option:hover,
+.option[data-combobox-selected] {
+  background-color: var(--color-gray-10);
+}
+
+/* Галочка у текущего значения */
+.option svg {
+  color: var(--color-violet-blue-light);
+  opacity: 1;
+}

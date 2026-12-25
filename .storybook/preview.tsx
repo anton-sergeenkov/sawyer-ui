@@ -40,6 +40,8 @@ const preview: Preview = {
           "QR",
           "basic",
           "Basic",
+          "form",
+          "Form",
           "new",
           "New",
           "*",

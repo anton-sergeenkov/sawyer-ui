@@ -47,7 +47,6 @@ export { default as UiTextGradient } from "./ui/common/UiTextGradient"
 export { default as UiDetails } from "./ui/common/UiDetails"
 export { default as UiJsonFormatter } from "./ui/common/UiJsonFormatter"
 export { default as UiAlert } from "./ui/common/UiAlert"
-export { default as UiList } from "./ui/common/UiList"
 export { default as UiTable } from "./ui/common/UiTable"
 export { default as UiTabs } from "./ui/common/UiTabs"
 
