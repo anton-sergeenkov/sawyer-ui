@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiAnchor, { options } from "./UiAnchor"
 
 const meta: Meta<typeof UiAnchor> = {
-  title: "Common/UiAnchor",
+  title: "Form/UiAnchor",
   component: UiAnchor,
   tags: ["autodocs"],
   argTypes: {

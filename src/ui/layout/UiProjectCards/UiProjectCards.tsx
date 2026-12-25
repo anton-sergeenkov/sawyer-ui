@@ -1,7 +1,7 @@
 import cn from "classnames"
 import { checkTheme } from "../../../utils"
-import UiAnchor from "../../common/UiAnchor"
-import type { TTheme as TThemeUiAnchor } from "../../common/UiAnchor"
+import UiAnchor from "../../form/UiAnchor"
+import type { TTheme as TThemeUiAnchor } from "../../form/UiAnchor"
 import UiOptions from "../../surfaces/UiOptions"
 import type { IStaticImageData } from "../../../types/common"
 
