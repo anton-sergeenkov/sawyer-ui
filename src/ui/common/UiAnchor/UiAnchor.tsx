@@ -12,29 +12,39 @@ export const options = {
 
 export type TTheme = "blue-underlined" | "dark-underlined" | "dark-arrow"
 
-interface IProps {
-  theme?: TTheme
-  className?: string
+// Остальные атрибуты <a> (onClick, ref, id, aria-* и т.п.) передаются ссылке
+interface IProps extends React.ComponentPropsWithRef<"a"> {
   children: React.ReactNode
   href: string
-  target?: string
+  theme?: TTheme
 }
 
+// Ссылка внутри текста. Ссылка в виде кнопки — UiButton с href
 const UiAnchor: React.FC<IProps> = (props) => {
-  const { theme, className, href, target = "_blank", children } = props
-
-  const stylesTheme = checkTheme(theme, styles)
+  const {
+    className,
+    children,
+    theme = "blue-underlined",
+    // По умолчанию открывается в новой вкладке, как у UiButton
+    target = "_blank",
+    ...attributes
+  } = props
 
   return (
     <a
-      className={cn(styles.item, stylesTheme, className)}
-      href={href}
+      rel={target === "_blank" ? "noreferrer" : undefined}
+      {...attributes}
       target={target}
+      className={cn(styles.item, checkTheme(theme, styles), className)}
     >
       {children}
-      {/* Стрелка ↗ после текста: ссылка ведёт на другой сайт */}
+      {/* Стрелка ↗ после текста. Неразрывный пробел и обёртка без переноса:
+          стрелка не уходит на новую строку без последнего слова */}
       {theme === "dark-arrow" && (
-        <ArrowUpRight className={styles.icon} aria-hidden="true" />
+        <span className={styles.arrow}>
+          &nbsp;
+          <ArrowUpRight aria-hidden="true" />
+        </span>
       )}
     </a>
   )

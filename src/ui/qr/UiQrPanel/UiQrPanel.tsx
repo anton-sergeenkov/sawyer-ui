@@ -101,6 +101,7 @@ const UiQrPanel: React.FC<IProps> = (props) => {
                   <UiButton
                     className={styles.button}
                     href={link.href}
+                    size="sm"
                     variant="outline"
                     rightSection={<ArrowUpRight aria-hidden="true" />}
                   >

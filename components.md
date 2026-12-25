@@ -23,7 +23,7 @@
 ---
 
 - ✅ UiButton
-- 📌 UiAnchor
+- ✅ UiAnchor
 
 ---
 

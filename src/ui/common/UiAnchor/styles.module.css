@@ -1,58 +1,46 @@
 /***************************************************
-THEME
+ITEM
+Ссылка внутри текста: размер шрифта — как у текста вокруг, черта снизу —
+рамка, чтобы была под каждой строкой длинной ссылки
 /***************************************************/
-.item--blue-underlined {
-  --color: var(--color-violet-blue);
-  color: var(--color);
-  background: linear-gradient(to bottom, var(--color) 50%, var(--color) 50%);
-}
-.item--dark-underlined {
-  --color: var(--color-black-lighter);
-  color: var(--color);
-  background: linear-gradient(to bottom, var(--color) 50%, var(--color) 50%);
-}
-/* Тёмная, серая черта снизу и стрелка ↗; при наведении — акцентный цвет */
-.item--dark-arrow {
-  display: inline-flex;
-  gap: 4px;
-  color: var(--color-black-lighter);
-  border-bottom: 1px solid var(--color-gray-30);
+.item {
+  border-bottom: 1px solid currentColor;
+  text-decoration: none;
   transition:
     color 0.15s,
     border-color 0.15s;
 }
-.item--dark-arrow:hover {
-  color: var(--color-violet-blue-light);
-  border-color: currentColor;
-}
-.item--dark-arrow:focus-visible {
-  outline: 2px solid var(--color-violet-blue-light);
+.item:focus-visible {
+  outline: 2px solid var(--color-blue);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/***************************************************
-ITEM
-/***************************************************/
-
-/* Should be after Theme */
-.item {
-  justify-content: flex-start;
-  align-items: flex-start;
-  font-size: 14px;
-  text-decoration: none;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  background-size: 0.5px 0.5px;
+/* Стрелка ↗ темы dark-arrow, по центру строки */
+.arrow {
+  white-space: nowrap;
+}
+.arrow svg {
+  vertical-align: -0.21em;
 }
 
 /***************************************************
-ICON
+THEME
 /***************************************************/
+.item--blue-underlined {
+  color: var(--color-violet-blue);
+}
+.item--dark-underlined {
+  color: var(--color-black-lighter);
+}
+/* Черта серая, после текста стрелка ↗ */
+.item--dark-arrow {
+  border-color: var(--color-gray-30);
+  color: var(--color-black-lighter);
+}
 
-/* Стрелка темы dark-arrow: по центру строки (у .item выравнивание по верху) */
-.icon {
-  flex-shrink: 0;
-  align-self: center;
-  font-size: 14px;
+/* После тем: при наведении у всех — акцентный цвет */
+.item:hover {
+  border-color: currentColor;
+  color: var(--color-violet-blue-light);
 }

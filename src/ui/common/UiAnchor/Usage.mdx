@@ -12,3 +12,28 @@ import { UiAnchor } from "sawyer-ui"
 import UiAnchor from "../../common/UiAnchor"
 import type { TTheme } from "../../common/UiAnchor"
 ```
+
+### Usage
+
+- Подчёркнутая ссылка `<a>` внутри текста. Размер шрифта — как у текста вокруг, длинная ссылка переносится по словам
+- Ссылка в виде кнопки — `UiButton` с `href`, пункт меню — `UiNavLink`
+- При наведении у всех тем — акцентный цвет
+
+Пропсы:
+
+- `children` — текст ссылки
+- `href` — адрес
+- `theme` — `blue-underlined` | `dark-underlined` | `dark-arrow`, по умолчанию `blue-underlined`:
+  - `blue-underlined` — синяя
+  - `dark-underlined` — тёмная
+  - `dark-arrow` — тёмная с серой чертой и стрелкой ↗ после текста
+- `target` — где открыть ссылку, по умолчанию `_blank`: в новой вкладке. В этой же вкладке — `_self`
+- `className` — дополнительный класс
+- Остальные атрибуты `<a>` (`onClick`, `ref`, `id`, `aria-*`) передаются ссылке
+
+```tsx
+<p>
+  Google Fonts is a library of open source{" "}
+  <UiAnchor href="https://fonts.google.com/">fonts</UiAnchor>.
+</p>
+```
