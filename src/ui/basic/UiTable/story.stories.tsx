@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiTable from "./UiTable"
 
 const meta: Meta<typeof UiTable> = {
-  title: "Common/UiTable",
+  title: "Basic/UiTable",
   component: UiTable,
   tags: ["autodocs"],
   argTypes: {

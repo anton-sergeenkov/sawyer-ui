@@ -51,8 +51,6 @@ const preview: Preview = {
           "new",
           "New",
           "*",
-          "common",
-          "Common",
           "docs",
         ],
       },

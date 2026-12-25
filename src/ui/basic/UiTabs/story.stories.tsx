@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiTabs from "./UiTabs"
 
 const meta: Meta<typeof UiTabs> = {
-  title: "Common/UiTabs",
+  title: "Basic/UiTabs",
   component: UiTabs,
   tags: ["autodocs"],
   args: {

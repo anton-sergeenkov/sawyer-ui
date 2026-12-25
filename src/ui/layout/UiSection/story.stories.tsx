@@ -8,7 +8,7 @@ const meta: Meta<typeof UiSection> = {
   tags: ["autodocs"],
   argTypes: {
     theme: {
-      options: [undefined, ...options.theme],
+      options: options.theme,
       control: { type: "radio" },
     },
     fluid: { control: { type: "boolean" } },

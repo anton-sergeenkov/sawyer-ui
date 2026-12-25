@@ -4,7 +4,7 @@ import { fn } from "storybook/test"
 import UiAlert, { options } from "./UiAlert"
 
 const meta: Meta<typeof UiAlert> = {
-  title: "Common/UiAlert",
+  title: "Basic/UiAlert",
   component: UiAlert,
   tags: ["autodocs"],
   argTypes: {

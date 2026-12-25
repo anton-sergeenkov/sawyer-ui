@@ -2,7 +2,7 @@ import { Fragment } from "react"
 import cn from "classnames"
 
 import UiBadge from "../../basic/UiBadge"
-import UiTextGradient from "../../common/UiTextGradient"
+import UiTypography from "../../basic/UiTypography"
 import UiPaper from "../../layout/UiPaper"
 import UiSocialLinks from "../UiSocialLinks"
 import type { IUiSocialLinksList } from "../UiSocialLinks"
@@ -41,9 +41,13 @@ const UiProfileCard: React.FC<IProps> = (props) => {
         <h1 className={cn(styles.heading, styles.title)}>{title}</h1>
 
         {subtitle && (
-          <UiTextGradient theme="blue-lightblue">
-            <h2 className={cn(styles.heading, styles.subtitle)}>{subtitle}</h2>
-          </UiTextGradient>
+          <UiTypography
+            className={styles.heading}
+            component="h2"
+            theme="blue-lightblue"
+          >
+            {subtitle}
+          </UiTypography>
         )}
 
         {stack && stack.length > 0 && (

@@ -8,7 +8,7 @@ import UiTypography from "../UiTypography"
 import UiModal from "./UiModal"
 
 const meta: Meta<typeof UiModal> = {
-  title: "Common/UiModal",
+  title: "Basic/UiModal",
   component: UiModal,
   tags: ["autodocs"],
   // Без отступов у body, как в приложении: контейнер окна Mantine (position: fixed

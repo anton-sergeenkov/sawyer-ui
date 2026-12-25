@@ -11,7 +11,12 @@ import "./styles/globals.css"
 export { default as UiProvider } from "./provider/UiProvider"
 // Basic
 export { default as UiAccordion } from "./ui/basic/UiAccordion"
+export { default as UiAlert } from "./ui/basic/UiAlert"
 export { default as UiBadge } from "./ui/basic/UiBadge"
+export { default as UiModal } from "./ui/basic/UiModal"
+export { default as UiTable } from "./ui/basic/UiTable"
+export { default as UiTabs } from "./ui/basic/UiTabs"
+export { default as UiTypography } from "./ui/basic/UiTypography"
 export { default as UiStats } from "./ui/new/UiStats"
 // Form
 export { default as UiAnchor } from "./ui/form/UiAnchor"
@@ -41,13 +46,6 @@ export { default as UiOptions } from "./ui/surfaces/UiOptions"
 export { default as UiProfile } from "./ui/new/UiProfile"
 export { default as UiProfileCard } from "./ui/new/UiProfileCard"
 export { default as UiSocialLinks } from "./ui/new/UiSocialLinks"
-// Common
-export { default as UiModal } from "./ui/common/UiModal"
-export { default as UiTypography } from "./ui/common/UiTypography"
-export { default as UiTextGradient } from "./ui/common/UiTextGradient"
-export { default as UiAlert } from "./ui/common/UiAlert"
-export { default as UiTable } from "./ui/common/UiTable"
-export { default as UiTabs } from "./ui/common/UiTabs"
 
 // Hooks
 export { useMobile } from "./hooks"
@@ -59,12 +57,12 @@ export type { IUiQrPanelItem } from "./ui/qr/UiQrPanel"
 export type { IUiSocialLinksList } from "./ui/new/UiSocialLinks"
 export type { IUiSelectItem } from "./ui/form/UiSelect"
 export type { IUiOptionsItem } from "./ui/surfaces/UiOptions"
-export type { IUiTableData } from "./ui/common/UiTable"
+export type { IUiTableData } from "./ui/basic/UiTable"
 export type { IUiStatsItem } from "./ui/new/UiStats"
 export type { IUiChipsCardsItem } from "./ui/cards/UiChipsCards"
 export type { IUiListCardsItem } from "./ui/cards/UiListCards"
 export type { IUiSectionTitleAction } from "./ui/layout/UiSectionTitle"
-export type { IUiTabsItem } from "./ui/common/UiTabs"
+export type { IUiTabsItem } from "./ui/basic/UiTabs"
 export type {
   IUiNavDropdownItem,
   TUiNavDropdownItemRightSection,

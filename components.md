@@ -14,7 +14,12 @@
 ## Basic
 
 - ✅ UiAccordion
+- ✅ UiAlert
 - ✅ UiBadge
+- ✅ UiModal
+- ✅ UiTable
+- ✅ UiTabs
+- ✅ UiTypography
 
 ## Form
 
@@ -50,15 +55,6 @@
 - 📌 UiProfileCard
 - 📌 UiSocialLinks
 - 📌 UiStats
-
-## Common
-
-- ✅ UiAlert
-- ✅ UiModal
-- ✅ UiTable
-- ✅ UiTabs
-- ✅ UiTextGradient
-- ✅ UiTypography
 
 ---
 

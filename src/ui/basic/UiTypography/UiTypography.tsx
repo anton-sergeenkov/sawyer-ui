@@ -7,19 +7,20 @@ import styles from "./styles.module.css"
 
 export const options = {
   component: ["h1", "h2", "h3", "p", "span"],
-  theme: ["gray"],
+  theme: ["dark", "gray", "blue-lightblue", "green-blue", "darkblue-violet"],
 }
 
 type TComponent = "h1" | "h2" | "h3" | "p" | "span"
 
-type TTheme = "gray"
+type TTheme =
+  "dark" | "gray" | "blue-lightblue" | "green-blue" | "darkblue-violet"
 
 // Остальные атрибуты (id, aria-* и т.п.) передаются тегу
 interface IProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode
   // HTML-тег: от него зависят размер шрифта и отступы
   component?: TComponent
-  // Цвет текста; без темы — как у текста вокруг
+  // Цвет текста: dark — тёмный, gray — серый, остальные — градиент
   theme?: TTheme
   // Отступ снизу у заголовков, сверху и снизу — у абзаца
   withSpacing?: boolean
@@ -30,7 +31,7 @@ const UiTypography: React.FC<IProps> = (props) => {
   const {
     children,
     component: Component = "span",
-    theme,
+    theme = "dark",
     withSpacing = true,
     className,
     ...attributes

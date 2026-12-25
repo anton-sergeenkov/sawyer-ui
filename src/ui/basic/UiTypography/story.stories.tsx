@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiTypography, { options } from "./UiTypography"
 
 const meta: Meta<typeof UiTypography> = {
-  title: "Common/UiTypography",
+  title: "Basic/UiTypography",
   component: UiTypography,
   tags: ["autodocs"],
   argTypes: {
@@ -12,7 +12,7 @@ const meta: Meta<typeof UiTypography> = {
       control: { type: "radio" },
     },
     theme: {
-      options: [undefined, ...options.theme],
+      options: options.theme,
       control: { type: "radio" },
     },
     withSpacing: {
@@ -21,6 +21,7 @@ const meta: Meta<typeof UiTypography> = {
   },
   args: {
     component: "h1",
+    theme: "dark",
     withSpacing: true,
     children: "Typography",
   },
@@ -54,6 +55,27 @@ export const Tags: Story = {
       </UiTypography>
       <UiTypography component="p" theme="gray">
         A gray paragraph, for example a comment
+      </UiTypography>
+    </>
+  ),
+}
+
+// Градиент на весь заголовок и на одно слово в нём
+export const Gradient: Story = {
+  render: () => (
+    <>
+      <UiTypography component="h2" theme="blue-lightblue">
+        Senior Frontend Developer: blue-lightblue
+      </UiTypography>
+      <UiTypography component="h2" theme="green-blue">
+        Senior Frontend Developer: green-blue
+      </UiTypography>
+      <UiTypography component="h2" theme="darkblue-violet">
+        Senior Frontend Developer: darkblue-violet
+      </UiTypography>
+      <UiTypography component="h2">
+        Senior <UiTypography theme="green-blue">Frontend</UiTypography>{" "}
+        Developer
       </UiTypography>
     </>
   ),

@@ -1,0 +1,54 @@
+# Usage
+
+### Public
+
+```ts
+import { UiTypography } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiTypography from "../../basic/UiTypography"
+```
+
+### Usage
+
+- Заголовки и текст с размерами и отступами ui-kit
+- Без `component` — обычный `<span>`: размер шрифта — как у текста вокруг, отступов нет
+- Градиент идёт слева направо на всю ширину тега: у заголовка и абзаца — на ширину строки, у `span` — только на сам текст. Так можно выделить одно слово
+
+Пропсы:
+
+- `children` — текст
+- `component` — HTML-тег, по умолчанию `span`:
+  - `h1` — 25px, тонкий
+  - `h2` — 22px, тонкий
+  - `h3` — 18px
+  - `p` — абзац
+  - `span` — текст в строке
+- `theme` — цвет текста:
+  - `dark` (по умолчанию) — тёмный
+  - `gray` — серый, например для комментария
+  - `blue-lightblue` — градиент, голубой в синий
+  - `green-blue` — градиент: зелёный, голубой, синий
+  - `darkblue-violet` — градиент: фиолетовый, голубой, тёмно-синий
+- `withSpacing` — отступы: у заголовков 25px снизу, у абзаца 6px сверху и снизу. По умолчанию `true`
+- `className` — дополнительный класс
+- Остальные атрибуты (`id`, `aria-*`) передаются тегу
+
+```tsx
+import { UiTypography } from "sawyer-ui"
+
+const About = () => (
+  <>
+    <UiTypography component="h2">
+      About <UiTypography theme="green-blue">me</UiTypography>
+    </UiTypography>
+    <UiTypography component="p">Frontend developer</UiTypography>
+    <UiTypography component="p" theme="gray">
+      Updated in December
+    </UiTypography>
+  </>
+)
+```
