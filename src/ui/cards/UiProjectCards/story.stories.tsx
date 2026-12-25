@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiProjectCards, { options } from "./UiProjectCards"
-import { options as optionsUiAnchor } from "../../form/UiAnchor"
+import { options as optionsUiAnchor } from "../../navigation/UiAnchor"
 
 import coverImage from "../../../../resources/img/card.svg"
 

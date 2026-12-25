@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiAccordion from "./UiAccordion"
 
 const meta: Meta<typeof UiAccordion> = {
-  title: "Basic/UiAccordion",
+  title: "Data Display/UiAccordion",
   component: UiAccordion,
   tags: ["autodocs"],
   argTypes: {

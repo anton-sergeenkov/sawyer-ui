@@ -1,6 +1,6 @@
 import cn from "classnames"
 
-import UiBadge from "../../basic/UiBadge"
+import UiBadge from "../../data-display/UiBadge"
 import { CardHead, cardClassName } from "../../shared/card"
 
 import styles from "./styles.module.css"

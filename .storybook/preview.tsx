@@ -34,20 +34,38 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
+          // Navigation
           "navigation",
           "Navigation",
-          "qr",
-          "QR",
-          "basic",
-          "Basic",
+
+          // Data Display
+          "data-display",
+          "Data Display",
+
+          // Feedback
+          "feedback",
+          "Feedback",
+
+          // Form
           "form",
           "Form",
+
+          // Layout
           "layout",
           "Layout",
+
+          // Cards
           "cards",
           "Cards",
+
+          // Profile
           "profile",
           "Profile",
+
+          // QR
+          "qr",
+          "QR",
+
           "*",
           "docs",
         ],

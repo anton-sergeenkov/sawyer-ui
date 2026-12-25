@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiTypography, { options } from "./UiTypography"
 
 const meta: Meta<typeof UiTypography> = {
-  title: "Basic/UiTypography",
+  title: "Data Display/UiTypography",
   component: UiTypography,
   tags: ["autodocs"],
   argTypes: {

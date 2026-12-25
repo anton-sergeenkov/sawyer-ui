@@ -4,7 +4,7 @@ import { Code } from "@phosphor-icons/react"
 import UiBadge, { options } from "./UiBadge"
 
 const meta: Meta<typeof UiBadge> = {
-  title: "Basic/UiBadge",
+  title: "Data Display/UiBadge",
   component: UiBadge,
   tags: ["autodocs"],
   argTypes: {

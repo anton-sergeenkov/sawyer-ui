@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiStats from "./UiStats"
 
 const meta: Meta<typeof UiStats> = {
-  title: "Basic/UiStats",
+  title: "Data Display/UiStats",
   component: UiStats,
   tags: ["autodocs"],
   args: {

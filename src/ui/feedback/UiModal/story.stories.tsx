@@ -3,12 +3,12 @@ import { useArgs } from "storybook/preview-api"
 import { fn } from "storybook/test"
 
 import UiButton from "../../form/UiButton"
-import UiTypography from "../UiTypography"
+import UiTypography from "../../data-display/UiTypography"
 
 import UiModal from "./UiModal"
 
 const meta: Meta<typeof UiModal> = {
-  title: "Basic/UiModal",
+  title: "Feedback/UiModal",
   component: UiModal,
   tags: ["autodocs"],
   // Без отступов у body, как в приложении: контейнер окна Mantine (position: fixed

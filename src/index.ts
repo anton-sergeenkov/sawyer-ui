@@ -9,17 +9,16 @@ import "./styles/globals.css"
 
 // Provider
 export { default as UiProvider } from "./provider/UiProvider"
-// Basic
-export { default as UiAccordion } from "./ui/basic/UiAccordion"
-export { default as UiAlert } from "./ui/basic/UiAlert"
-export { default as UiBadge } from "./ui/basic/UiBadge"
-export { default as UiModal } from "./ui/basic/UiModal"
-export { default as UiStats } from "./ui/basic/UiStats"
-export { default as UiTable } from "./ui/basic/UiTable"
-export { default as UiTabs } from "./ui/basic/UiTabs"
-export { default as UiTypography } from "./ui/basic/UiTypography"
+// Data Display
+export { default as UiAccordion } from "./ui/data-display/UiAccordion"
+export { default as UiBadge } from "./ui/data-display/UiBadge"
+export { default as UiStats } from "./ui/data-display/UiStats"
+export { default as UiTable } from "./ui/data-display/UiTable"
+export { default as UiTypography } from "./ui/data-display/UiTypography"
+// Feedback
+export { default as UiAlert } from "./ui/feedback/UiAlert"
+export { default as UiModal } from "./ui/feedback/UiModal"
 // Form
-export { default as UiAnchor } from "./ui/form/UiAnchor"
 export { default as UiButton } from "./ui/form/UiButton"
 export { default as UiInput } from "./ui/form/UiInput"
 export { default as UiSelect } from "./ui/form/UiSelect"
@@ -39,9 +38,11 @@ export { default as UiProfile } from "./ui/profile/UiProfile"
 export { default as UiProfileCard } from "./ui/profile/UiProfileCard"
 export { default as UiSocialLinks } from "./ui/profile/UiSocialLinks"
 // Navigation
+export { default as UiAnchor } from "./ui/navigation/UiAnchor"
 export { default as UiNavDropdown } from "./ui/navigation/UiNavDropdown"
 export { default as UiNavLink } from "./ui/navigation/UiNavLink"
 export { default as UiOptions } from "./ui/navigation/UiOptions"
+export { default as UiTabs } from "./ui/navigation/UiTabs"
 // QR
 export { default as UiQrCard } from "./ui/qr/UiQrCard"
 export { default as UiQrCode } from "./ui/qr/UiQrCode"
@@ -58,12 +59,12 @@ export type { IUiProfileCardStackItem } from "./ui/profile/UiProfileCard"
 export type { IUiSocialLinksItem } from "./ui/profile/UiSocialLinks"
 export type { IUiSelectItem } from "./ui/form/UiSelect"
 export type { IUiOptionsItem } from "./ui/navigation/UiOptions"
-export type { IUiTableData } from "./ui/basic/UiTable"
-export type { IUiStatsItem } from "./ui/basic/UiStats"
+export type { IUiTableData } from "./ui/data-display/UiTable"
+export type { IUiStatsItem } from "./ui/data-display/UiStats"
 export type { IUiChipsCardsItem } from "./ui/cards/UiChipsCards"
 export type { IUiListCardsItem } from "./ui/cards/UiListCards"
 export type { IUiSectionTitleAction } from "./ui/layout/UiSectionTitle"
-export type { IUiTabsItem } from "./ui/basic/UiTabs"
+export type { IUiTabsItem } from "./ui/navigation/UiTabs"
 export type {
   IUiNavDropdownItem,
   TUiNavDropdownItemRightSection,

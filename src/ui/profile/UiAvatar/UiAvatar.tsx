@@ -1,5 +1,5 @@
 import cn from "classnames"
-import UiBadge from "../../basic/UiBadge"
+import UiBadge from "../../data-display/UiBadge"
 import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
