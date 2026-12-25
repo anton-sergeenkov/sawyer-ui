@@ -78,14 +78,14 @@ html {
 
 ## Иконки
 
-Компоненты используют иконки [Phosphor](https://phosphoricons.com/) (`@phosphor-icons/react`). Иконку можно передать и в проп компонента, например `endIcon` у `UiButton`: для этого приложению нужно установить `@phosphor-icons/react` (или другой набор иконок).
+Компоненты используют иконки [Phosphor](https://phosphoricons.com/) (`@phosphor-icons/react`). Иконку можно передать и в проп компонента, например `rightSection` у `UiButton`: для этого приложению нужно установить `@phosphor-icons/react` (или другой набор иконок).
 
 ```ts
-import { ArrowCircleDown } from "@phosphor-icons/react"
+import { DownloadSimple } from "@phosphor-icons/react"
 ```
 
 ```tsx
-<UiButton endIcon={<ArrowCircleDown weight="bold" />} onClick={onClick}>
+<UiButton rightSection={<DownloadSimple />} onClick={onClick}>
   Download
 </UiButton>
 ```

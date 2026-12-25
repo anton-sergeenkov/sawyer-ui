@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { fn } from "storybook/test"
-import { ArrowCircleDown } from "@phosphor-icons/react"
+import { ArrowRight, DownloadSimple } from "@phosphor-icons/react"
 
 import UiButton, { options } from "./UiButton"
 
@@ -9,38 +9,34 @@ const meta: Meta<typeof UiButton> = {
   component: UiButton,
   tags: ["autodocs"],
   argTypes: {
-    theme: {
-      options: options.theme,
+    size: {
+      options: options.size,
       control: { type: "radio" },
     },
     variant: {
       options: options.variant,
       control: { type: "radio" },
     },
-    color: {
-      options: options.color,
-      control: { type: "radio" },
-    },
-    size: {
-      options: options.size,
-      control: { type: "radio" },
-    },
     disabled: {
       control: { type: "boolean" },
     },
+    leftSection: {
+      control: false,
+    },
+    rightSection: {
+      control: false,
+    },
   },
   args: {
-    theme: "basic",
-    children: "Button Content",
-    variant: "contained",
-    color: "primary",
-    size: "small",
+    children: "Send message",
+    size: "md",
+    variant: "filled",
     disabled: false,
     onClick: fn(),
   },
   decorators: [
     (Story) => (
-      <div style={{ backgroundColor: "#fff", padding: "10px" }}>
+      <div style={{ backgroundColor: "#fff", padding: "20px" }}>
         <Story />
       </div>
     ),
@@ -55,8 +51,42 @@ export const Basic: Story = {
   args: {},
 }
 
-export const EndIcon: Story = {
+export const Outline: Story = {
   args: {
-    endIcon: <ArrowCircleDown weight="bold" />,
+    variant: "outline",
+  },
+}
+
+export const Small: Story = {
+  args: {
+    size: "sm",
+  },
+}
+
+export const LeftSection: Story = {
+  args: {
+    children: "Download CV",
+    variant: "outline",
+    leftSection: <DownloadSimple />,
+  },
+}
+
+export const RightSection: Story = {
+  args: {
+    children: "Next step",
+    rightSection: <ArrowRight />,
+  },
+}
+
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+  },
+}
+
+export const DisabledOutline: Story = {
+  args: {
+    variant: "outline",
+    disabled: true,
   },
 }

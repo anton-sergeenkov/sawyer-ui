@@ -1,11 +1,12 @@
 /***************************************************
 BUTTON
-Вид кнопки задаёт Mantine Button (варианты, размеры, цвета — через пропы),
-здесь — только отличия от Mantine
+Вид кнопки — общий, в ui/shared/pill
 /***************************************************/
 
-/* Неактивная кнопка — серые цвета sawyer-ui вместо цветов Mantine */
-.button {
-  --mantine-color-disabled: var(--color-gray-35);
-  --mantine-color-disabled-color: var(--color-gray-60);
+/* Длинный текст обрезается многоточием, если кнопке не хватает места.
+   padding — чтобы overflow не срезал нижние части букв: line-height у кнопки 1 */
+.label {
+  padding: 3px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

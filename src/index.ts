@@ -71,9 +71,4 @@ export type {
   TUiNavDropdownItemRightSection,
 } from "./ui/navigation/UiNavDropdown"
 export type { TUiLinkComponent } from "./provider/UiProvider"
-export type {
-  IStaticImageData,
-  IMenuItem,
-  IListCommon,
-  TOnClick,
-} from "./types/common"
+export type { IStaticImageData, IMenuItem, IListCommon } from "./types/common"

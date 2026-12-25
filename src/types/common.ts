@@ -16,8 +16,6 @@ export interface IMenuItem {
   disabled?: boolean
 }
 
-export type TOnClick = (event: React.SyntheticEvent) => void | null
-
 export interface IListCommon {
   title: string
   items: string[]

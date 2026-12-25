@@ -11,3 +11,40 @@ import { UiButton } from "sawyer-ui"
 ```ts
 import UiButton from "../../form/UiButton"
 ```
+
+### Usage
+
+- Кнопка `<button>` для действий на странице: открыть окно, отправить форму, скачать файл. Для перехода по ссылке — `UiLinkButton`, для выпадающего меню — `UiNavDropdown`
+- Вид у всех трёх общий (`ui/shared/pill`)
+- Длинный текст обрезается многоточием, если кнопке не хватает места
+
+Пропсы:
+
+- `children` — текст кнопки
+- `size` — `sm` | `md`, по умолчанию `md`: высота 36 / 48px
+- `variant` — `filled` | `outline`, по умолчанию `filled`: тёмная заливка или тёмная рамка
+- `leftSection`, `rightSection` — `React.ReactNode`: иконка слева и справа от текста. Размер иконки зависит от `size`
+- `disabled` — `boolean`: кнопка неактивна
+- `className` — дополнительный класс
+- Остальные атрибуты `<button>` (`onClick`, `type`, `ref`, `id`, `aria-*`) передаются кнопке. `type` по умолчанию `button`: в форме для отправки нужен `type="submit"`
+
+```tsx
+import { DownloadSimple } from "@phosphor-icons/react"
+import { UiButton } from "sawyer-ui"
+
+const Buttons = () => (
+  <>
+    <UiButton onClick={onOpen}>Open modal</UiButton>
+    <UiButton
+      variant="outline"
+      leftSection={<DownloadSimple />}
+      onClick={onDownload}
+    >
+      Download
+    </UiButton>
+    <UiButton type="submit" size="sm" disabled={isSending}>
+      Send
+    </UiButton>
+  </>
+)
+```

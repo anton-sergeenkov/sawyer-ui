@@ -1,6 +1,6 @@
 /***************************************************
 PILL
-Кнопка-пилюля: <a> в UiLinkButton, <button> в UiNavDropdown
+Кнопка-пилюля: <a> в UiLinkButton, <button> в UiButton и UiNavDropdown
 /***************************************************/
 .pill {
   display: inline-flex;
@@ -154,4 +154,20 @@ blue — синяя кнопка для светлого фона, при нав
 .item--blue.variant--text:hover,
 .item--blue.variant--text[data-expanded] {
   background-color: var(--color-violet-blue-lighter);
+}
+
+/***************************************************
+DISABLED
+Стоит после тем: перекрывает их цвета, в том числе при наведении
+/***************************************************/
+.pill:disabled,
+.pill:disabled:hover {
+  border-color: var(--color-gray-35);
+  color: var(--color-gray-60);
+  background-color: var(--color-gray-35);
+  cursor: not-allowed;
+}
+.variant--outline:disabled,
+.variant--outline:disabled:hover {
+  background-color: transparent;
 }

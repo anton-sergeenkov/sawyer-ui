@@ -4,7 +4,7 @@ import { checkTheme } from "../../../utils"
 
 import styles from "./pill.module.css"
 
-// Общий вид кнопки-пилюли: UiLinkButton и кнопка UiNavDropdown.
+// Общий вид кнопки-пилюли: UiButton, UiLinkButton и кнопка UiNavDropdown.
 // Размеры, варианты и темы задаются здесь, чтобы компоненты выглядели одинаково
 
 export const pillOptions = {
