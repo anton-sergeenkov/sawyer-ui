@@ -1,0 +1,44 @@
+# Usage
+
+### Public
+
+```ts
+import { UiStats } from "sawyer-ui"
+import type { IUiStatsItem } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiStats from "../../basic/UiStats"
+import type { IUiStatsItem } from "../../basic/UiStats"
+```
+
+### Usage
+
+- Ряд цифр с подписями, колонки разделены вертикальными линиями
+- Все цифры в один ряд, лучше 3–4. При ширине экрана до 860px — по две в ряд, до 600px цифры мельче
+- Разметка — список определений: цифра в `dt`, подпись в `dd`
+- Отступы и линию сверху задаёт приложение через `className`
+
+Пропсы:
+
+- `data` — `IUiStatsItem[]`:
+  - `value` — число, строкой: можно `7+` или `1.5`
+  - `unit` — единица после числа, мельче и серым; необязательна
+  - `label` — подпись под числом
+- `className` — дополнительный класс
+
+```tsx
+import { UiStats } from "sawyer-ui"
+import type { IUiStatsItem } from "sawyer-ui"
+
+const LIST_STATS: IUiStatsItem[] = [
+  { value: "7", unit: "years", label: "in web development" },
+  { value: "6", unit: "years", label: "with React" },
+  { value: "4", unit: "years", label: "with TypeScript" },
+  { value: "6", unit: "projects", label: "of my own" },
+]
+
+const Stats = () => <UiStats data={LIST_STATS} />
+```

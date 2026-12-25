@@ -1,0 +1,61 @@
+# Usage
+
+### Public
+
+```ts
+import { UiProfileCard } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiProfileCard from "../../profile/UiProfileCard"
+```
+
+### Usage
+
+- Плашка автора для первого экрана сайта-портфолио: фото, имя, должность, стек и соцсети
+- На десктопе фото — колонка 300px слева на всю высоту плашки, при ширине до 930px — круг 200px над текстом
+- Имя — заголовок `h1`: плашка рассчитана на начало страницы. Если `h1` на странице уже есть, задайте `order={2}`
+- Отступы вокруг плашки задаёт приложение, например `UiSection`
+
+Пропсы:
+
+- `src` — `IStaticImageData` или `string`: импорт картинки или адрес. Нет — без фото
+- `title` — имя
+- `description` — должность, градиентом; необязательна
+- `order` — уровень заголовка с именем, от 1 до 6, по умолчанию 1. На размер шрифта не влияет
+- `stack` — `IUiProfileCardStackItem[]`: строки «› Frontend» с плашками `UiBadge`; необязателен
+  - `title` — название группы
+  - `items` — технологии
+- `links` — `IUiSocialLinksItem[]`: соцсети, `data` для `UiSocialLinks`; необязательны
+- `className` — дополнительный класс
+
+```tsx
+import { UiProfileCard, UiSection } from "sawyer-ui"
+import type { IUiProfileCardStackItem, IUiSocialLinksItem } from "sawyer-ui"
+
+import avatar from "./img/avatar.png"
+import coverTelegram from "./img/telegram.svg"
+
+const STACK: IUiProfileCardStackItem[] = [
+  { title: "Frontend", items: ["React.js", "Vue.js", "Next.js"] },
+  { title: "Backend", items: ["Node.js"] },
+]
+
+const LINKS: IUiSocialLinksItem[] = [
+  { src: coverTelegram, label: "Telegram", href: "https://t.me/..." },
+]
+
+const SectionStarter = () => (
+  <UiSection>
+    <UiProfileCard
+      src={avatar}
+      title="Anton Sergeenkov"
+      description="Senior Frontend Developer"
+      stack={STACK}
+      links={LINKS}
+    />
+  </UiSection>
+)
+```

@@ -4,8 +4,11 @@ import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
 
+// Аналог в Mantine: https://mantine.dev/core/avatar/
+
 interface IProps {
-  img: IStaticImageData | string
+  // Фото: импорт картинки или адрес
+  src: IStaticImageData | string
   alt?: string
   // Подпись плашки у фото (UiBadge). Нет — фото без плашки
   badge?: React.ReactNode
@@ -16,13 +19,15 @@ interface IProps {
 
 // Круглое фото в пунктирном кольце, с плашкой у нижнего края
 const UiAvatar: React.FC<IProps> = (props) => {
-  const { img, alt = "", badge, badgeIcon, className } = props
-
-  const src = typeof img === "string" ? img : img.src
+  const { src, alt = "", badge, badgeIcon, className } = props
 
   return (
     <div className={cn(styles.container, className)}>
-      <img className={styles.img} src={src} alt={alt} />
+      <img
+        className={styles.img}
+        src={typeof src === "string" ? src : src.src}
+        alt={alt}
+      />
 
       {badge && (
         <UiBadge

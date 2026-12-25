@@ -9,7 +9,7 @@ import { UiProfile } from "sawyer-ui"
 ### Internal
 
 ```ts
-import UiProfile from "../../new/UiProfile"
+import UiProfile from "../../profile/UiProfile"
 ```
 
 ### Usage
@@ -19,10 +19,11 @@ import UiProfile from "../../new/UiProfile"
 
 Пропсы:
 
-- `img` — `IStaticImageData` или `string`: импорт картинки или адрес. Нет — без аватара
+- `src` — `IStaticImageData` или `string`: импорт картинки или адрес. Нет — без аватара
 - `title` — имя
-- `subtitle` — подпись под именем, необязательна
-- `theme` — `light` | `dark`, по умолчанию `dark`: белый текст (для тёмного фона) или тёмный
+- `description` — подпись под именем, необязательна
+- `theme` — цвет текста: `dark` (по умолчанию) — тёмный, `light` — белый, для тёмного фона
+- `className` — дополнительный класс
 
 ```tsx
 import { UiProfile } from "sawyer-ui"
@@ -31,9 +32,9 @@ import avatar from "./img/avatar.png"
 
 const Author = () => (
   <UiProfile
-    img={avatar}
+    src={avatar}
     title="Anton Sergeenkov"
-    subtitle="React & Vue Frontend Developer"
+    description="React & Vue Frontend Developer"
     theme="light"
   />
 )

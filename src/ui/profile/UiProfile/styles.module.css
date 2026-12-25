@@ -24,23 +24,25 @@
   line-height: 1.5;
 }
 
-.subtitle {
+.description {
   font-size: 14px;
   line-height: 1.4;
 }
 
-/* THEME */
+/***************************************************
+THEME
+/***************************************************/
 
 .item--light .title {
   color: var(--color-white);
 }
-.item--light .subtitle {
+.item--light .description {
   color: rgba(255, 255, 255, 0.48);
 }
 
 .item--dark .title {
   color: var(--color-black-lighter);
 }
-.item--dark .subtitle {
+.item--dark .description {
   color: var(--color-gray-80);
 }

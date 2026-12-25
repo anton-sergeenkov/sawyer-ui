@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiOptions from "./UiOptions"
 
 const meta: Meta<typeof UiOptions> = {
-  title: "Surfaces/UiOptions",
+  title: "Navigation/UiOptions",
   component: UiOptions,
   tags: ["autodocs"],
   args: {

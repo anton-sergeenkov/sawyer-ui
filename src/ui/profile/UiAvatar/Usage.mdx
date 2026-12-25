@@ -9,7 +9,7 @@ import { UiAvatar } from "sawyer-ui"
 ### Internal
 
 ```ts
-import UiAvatar from "../../new/UiAvatar"
+import UiAvatar from "../../profile/UiAvatar"
 ```
 
 ### Usage
@@ -21,7 +21,7 @@ import UiAvatar from "../../new/UiAvatar"
 
 Пропсы:
 
-- `img` — `IStaticImageData` или `string`: импорт картинки или адрес
+- `src` — `IStaticImageData` или `string`: импорт картинки или адрес
 - `alt` — описание фото
 - `badge` — подпись плашки; нет — фото без плашки
 - `badgeIcon` — иконка плашки, например из `@phosphor-icons/react`
@@ -37,7 +37,7 @@ import styles from "./Hero.module.css"
 const Photo = () => (
   <UiAvatar
     className={styles.photo}
-    img={avatar}
+    src={avatar}
     alt="Anton Sergeenkov"
     badge="React · Vue · TypeScript"
     badgeIcon={<Code />}

@@ -5,7 +5,7 @@ import UiProfile, { options } from "./UiProfile"
 import avatar from "../../../../resources/img/avatar.svg"
 
 const meta: Meta<typeof UiProfile> = {
-  title: "New/UiProfile",
+  title: "Profile/UiProfile",
   component: UiProfile,
   tags: ["autodocs"],
   argTypes: {
@@ -13,14 +13,14 @@ const meta: Meta<typeof UiProfile> = {
       options: options.theme,
       control: { type: "radio" },
     },
-    img: {
+    src: {
       control: false,
     },
   },
   args: {
-    img: avatar,
+    src: avatar,
     title: "John Doe",
-    subtitle: "React & Vue Frontend Developer",
+    description: "React & Vue Frontend Developer",
     theme: "dark",
   },
   decorators: [
@@ -55,6 +55,6 @@ export const Light: Story = {
 
 export const WithoutAvatar: Story = {
   args: {
-    img: undefined,
+    src: undefined,
   },
 }

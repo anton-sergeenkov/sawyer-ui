@@ -14,25 +14,24 @@ type TTheme = "light" | "dark"
 
 interface IProps {
   // Аватар: импорт картинки или адрес. Нет — только текст
-  img?: IStaticImageData | string
+  src?: IStaticImageData | string
   title: string
-  subtitle?: string
+  // Подпись под именем
+  description?: string
   theme?: TTheme
   className?: string
 }
 
 // Аватар с именем и подписью, например автор сайта в футере
 const UiProfile: React.FC<IProps> = (props) => {
-  const { img, title, subtitle, theme = "dark", className } = props
-
-  const src = typeof img === "string" ? img : img?.src
+  const { src, title, description, theme = "dark", className } = props
 
   return (
     <div className={cn(styles.container, checkTheme(theme, styles), className)}>
       {src && (
         <img
           className={styles.avatar}
-          src={src}
+          src={typeof src === "string" ? src : src.src}
           alt=""
           width={48}
           height={48}
@@ -40,7 +39,7 @@ const UiProfile: React.FC<IProps> = (props) => {
       )}
       <div className={styles.text}>
         <div className={styles.title}>{title}</div>
-        {subtitle && <div className={styles.subtitle}>{subtitle}</div>}
+        {description && <div className={styles.description}>{description}</div>}
       </div>
     </div>
   )

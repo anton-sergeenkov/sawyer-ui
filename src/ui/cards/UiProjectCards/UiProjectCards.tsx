@@ -2,7 +2,7 @@ import cn from "classnames"
 import { checkTheme } from "../../../utils"
 import UiAnchor from "../../form/UiAnchor"
 import type { TTheme as TThemeUiAnchor } from "../../form/UiAnchor"
-import UiOptions from "../../surfaces/UiOptions"
+import UiOptions from "../../navigation/UiOptions"
 import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"

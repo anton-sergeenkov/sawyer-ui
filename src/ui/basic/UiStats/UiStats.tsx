@@ -7,29 +7,32 @@ export interface IUiStatsItem {
   value: string
   // Единица после числа, мельче и серым: years, projects
   unit?: string
-  title: string
+  // Подпись под числом
+  label: string
 }
 
 interface IProps {
-  list: IUiStatsItem[]
+  data: IUiStatsItem[]
   className?: string
 }
 
 // Ряд цифр с подписями, разделённых вертикальными линиями
 const UiStats: React.FC<IProps> = (props) => {
-  const { list, className } = props
+  const { data, className } = props
 
   return (
     <dl className={cn(styles.container, className)}>
-      {list.map((element, index) => (
+      {data.map((element, index) => (
         <div className={styles.item} key={index}>
           <dt className={styles.value}>
             {element.value}
+            {/* Пробел — чтобы скринридер читал «7 years», а не «7years».
+                Неразрывный: единица остаётся в строке с числом */}
             {element.unit && (
-              <span className={styles.unit}>{element.unit}</span>
+              <span className={styles.unit}>&nbsp;{element.unit}</span>
             )}
           </dt>
-          <dd className={styles.title}>{element.title}</dd>
+          <dd className={styles.label}>{element.label}</dd>
         </div>
       ))}
     </dl>

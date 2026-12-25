@@ -1,6 +1,8 @@
+/* Все цифры в один ряд: колонок столько, сколько пунктов */
 .container {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   margin: 0;
   color: var(--color-black-lighter);
 }
@@ -21,16 +23,17 @@
   font-weight: 300;
   line-height: 1.1;
 }
+/* Вместе с пробелом перед единицей — 8px */
 .unit {
-  margin-left: 8px;
+  margin-left: 4px;
   font-size: 16px;
   color: var(--color-gray-80);
 }
 
-.title {
+.label {
   margin: 6px 0 0;
   font-size: 14px;
-  color: var(--color-gray-70);
+  color: var(--color-gray-80);
 }
 
 /***************************************************
@@ -40,6 +43,7 @@ ADAPTIVE
 /* Две колонки: линия только между ними */
 @media screen and (max-width: 860px) {
   .container {
+    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 24px;
   }

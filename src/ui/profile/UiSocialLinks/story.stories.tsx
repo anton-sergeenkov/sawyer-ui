@@ -12,30 +12,30 @@ import coverInstagram from "../../../../resources/img/social/instagram.svg"
 import coverLinkedin from "../../../../resources/img/social/linkedin.svg"
 import coverTelegram from "../../../../resources/img/social/telegram.svg"
 
-// У пунктов и img, и icon: тема basic показывает img, тема light — icon
+// У пунктов и src, и icon: тема basic показывает src, тема light — icon
 const items = [
   {
-    img: coverInstagram,
+    src: coverInstagram,
     icon: <InstagramLogo weight="fill" />,
-    title: "Instagram",
-    link: "https://www.instagram.com/",
+    label: "Instagram",
+    href: "https://www.instagram.com/",
   },
   {
-    img: coverLinkedin,
+    src: coverLinkedin,
     icon: <LinkedinLogo weight="fill" />,
-    title: "Linkedin",
-    link: "https://www.linkedin.com/",
+    label: "Linkedin",
+    href: "https://www.linkedin.com/",
   },
   {
-    img: coverTelegram,
+    src: coverTelegram,
     icon: <TelegramLogo weight="fill" />,
-    title: "Telegram",
-    link: "https://web.telegram.org/",
+    label: "Telegram",
+    href: "https://web.telegram.org/",
   },
 ]
 
 const meta: Meta<typeof UiSocialLinks> = {
-  title: "New/UiSocialLinks",
+  title: "Profile/UiSocialLinks",
   component: UiSocialLinks,
   tags: ["autodocs"],
   argTypes: {
@@ -45,7 +45,7 @@ const meta: Meta<typeof UiSocialLinks> = {
     },
   },
   args: {
-    list: items,
+    data: items,
     theme: "basic",
   },
   decorators: [
@@ -71,25 +71,25 @@ export const Basic: Story = {
   args: {},
 }
 
-// Тёмные иконки в белых кругах — пункты задают icon вместо img
+// Тёмные иконки в белых кругах — пункты задают icon вместо src
 export const BasicIcons: Story = {
   args: {
-    list: [
+    data: [
       {
         icon: <TelegramLogo />,
-        title: "Telegram",
-        link: "https://web.telegram.org/",
+        label: "Telegram",
+        href: "https://web.telegram.org/",
       },
       {
         icon: <LinkedinLogo />,
-        title: "LinkedIn",
-        link: "https://www.linkedin.com/",
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/",
       },
-      { icon: <GithubLogo />, title: "GitHub", link: "https://github.com/" },
+      { icon: <GithubLogo />, label: "GitHub", href: "https://github.com/" },
       {
         icon: <InstagramLogo />,
-        title: "Instagram",
-        link: "https://www.instagram.com/",
+        label: "Instagram",
+        href: "https://www.instagram.com/",
       },
     ],
   },
@@ -99,26 +99,26 @@ export const BasicIcons: Story = {
 export const Light: Story = {
   args: {
     theme: "light",
-    list: [
+    data: [
       {
         icon: <LinkedinLogo weight="fill" />,
-        title: "LinkedIn",
-        link: "https://www.linkedin.com/",
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/",
       },
       {
         icon: <TelegramLogo weight="fill" />,
-        title: "Telegram",
-        link: "https://web.telegram.org/",
+        label: "Telegram",
+        href: "https://web.telegram.org/",
       },
       {
         icon: <GithubLogo weight="fill" />,
-        title: "GitHub",
-        link: "https://github.com/",
+        label: "GitHub",
+        href: "https://github.com/",
       },
       {
         icon: <InstagramLogo weight="fill" />,
-        title: "Instagram",
-        link: "https://www.instagram.com/",
+        label: "Instagram",
+        href: "https://www.instagram.com/",
       },
     ],
   },

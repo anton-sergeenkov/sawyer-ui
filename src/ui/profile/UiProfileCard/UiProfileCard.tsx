@@ -1,52 +1,67 @@
 import { Fragment } from "react"
 import cn from "classnames"
+import type { TitleOrder } from "@mantine/core"
 
 import UiBadge from "../../basic/UiBadge"
 import UiTypography from "../../basic/UiTypography"
 import UiPaper from "../../layout/UiPaper"
 import UiSocialLinks from "../UiSocialLinks"
-import type { IUiSocialLinksList } from "../UiSocialLinks"
-import type { IListCommon, IStaticImageData } from "../../../types/common"
+import type { IUiSocialLinksItem } from "../UiSocialLinks"
+import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
 
+export interface IUiProfileCardStackItem {
+  // Группа технологий: Frontend, Backend
+  title: string
+  // Технологии, каждая — плашка UiBadge
+  items: string[]
+}
+
 interface IProps {
   // Фото: импорт картинки или адрес. На десктопе — колонка слева, на мобильных — круг
-  img?: IStaticImageData | string
-  // Имя (h1) и должность (h2, градиентом)
+  src?: IStaticImageData | string
+  // Имя
   title: string
-  subtitle?: string
+  // Должность, градиентом
+  description?: string
+  // Уровень заголовка с именем: 1 — h1, 2 — h2 и т.д. На размер шрифта не влияет
+  order?: TitleOrder
   // Стек: строки «› Frontend» с плашками технологий
-  stack?: IListCommon[]
+  stack?: IUiProfileCardStackItem[]
   // Соцсети: UiSocialLinks
-  links?: IUiSocialLinksList[]
+  links?: IUiSocialLinksItem[]
   className?: string
 }
 
 // Плашка автора: фото, имя, должность, стек и соцсети — первый экран сайта-портфолио
 const UiProfileCard: React.FC<IProps> = (props) => {
-  const { img, title, subtitle, stack, links, className } = props
+  const { src, title, description, order = 1, stack, links, className } = props
 
-  const src = typeof img === "string" ? img : img?.src
+  const Heading = `h${order}` as const
 
   return (
     <UiPaper className={cn(styles.container, className)} withPadding={false}>
       {src && (
         <div className={styles.photo}>
-          <img className={styles.photoImg} src={src} alt="" />
+          <img
+            className={styles.photoImg}
+            src={typeof src === "string" ? src : src.src}
+            alt=""
+          />
         </div>
       )}
 
       <div className={styles.content}>
-        <h1 className={cn(styles.heading, styles.title)}>{title}</h1>
+        <Heading className={styles.heading}>{title}</Heading>
 
-        {subtitle && (
+        {description && (
           <UiTypography
             className={styles.heading}
-            component="h2"
+            component="p"
             theme="blue-lightblue"
           >
-            {subtitle}
+            {description}
           </UiTypography>
         )}
 
@@ -65,7 +80,7 @@ const UiProfileCard: React.FC<IProps> = (props) => {
           </div>
         )}
 
-        {links && links.length > 0 && <UiSocialLinks list={links} />}
+        {links && links.length > 0 && <UiSocialLinks data={links} />}
       </div>
     </UiPaper>
   )

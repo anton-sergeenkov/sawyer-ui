@@ -1,0 +1,53 @@
+# Usage
+
+### Public
+
+```ts
+import { UiSocialLinks } from "sawyer-ui"
+import type { IUiSocialLinksItem } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiSocialLinks from "../../profile/UiSocialLinks"
+import type { IUiSocialLinksItem } from "../../profile/UiSocialLinks"
+```
+
+### Usage
+
+- Ряд круглых ссылок на соцсети, открываются в новой вкладке
+- Если ссылки не помещаются в ряд, они переносятся на следующую строку
+- Пункт задаёт иконку `icon` или картинку `src`. Если заданы обе, `theme="basic"` показывает картинку, `theme="light"` — иконку
+- Для `theme="light"` нужна `icon`: цвет картинки не меняется
+
+Пропсы:
+
+- `data` — `IUiSocialLinksItem[]`:
+  - `label` — название соцсети: подсказка при наведении и текст для скринридера
+  - `href` — адрес ссылки
+  - `icon` — иконка React, например из `@phosphor-icons/react`
+  - `src` — картинка во весь круг: импорт картинки или адрес
+- `theme` — `basic` (по умолчанию) — тёмные иконки в белых кругах, `light` — белые иконки в тонких светлых кругах, для тёмного фона
+- `className` — дополнительный класс
+
+```tsx
+import { UiSocialLinks } from "sawyer-ui"
+import type { IUiSocialLinksItem } from "sawyer-ui"
+import { GithubLogo, TelegramLogo } from "@phosphor-icons/react"
+
+const LIST_SOCIALS: IUiSocialLinksItem[] = [
+  {
+    label: "Telegram",
+    href: "https://t.me/...",
+    icon: <TelegramLogo weight="fill" />,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/...",
+    icon: <GithubLogo weight="fill" />,
+  },
+]
+
+const Socials = () => <UiSocialLinks data={LIST_SOCIALS} theme="light" />
+```

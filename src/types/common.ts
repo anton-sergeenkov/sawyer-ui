@@ -15,8 +15,3 @@ export interface IMenuItem {
   // FIXME: Not correct
   disabled?: boolean
 }
-
-export interface IListCommon {
-  title: string
-  items: string[]
-}

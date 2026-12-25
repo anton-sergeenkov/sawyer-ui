@@ -6,11 +6,11 @@ import UiAvatar from "./UiAvatar"
 import avatar from "../../../../resources/img/avatar-ai.jpg"
 
 const meta: Meta<typeof UiAvatar> = {
-  title: "New/UiAvatar",
+  title: "Profile/UiAvatar",
   component: UiAvatar,
   tags: ["autodocs"],
   argTypes: {
-    img: {
+    src: {
       control: false,
     },
     badgeIcon: {
@@ -18,7 +18,7 @@ const meta: Meta<typeof UiAvatar> = {
     },
   },
   args: {
-    img: avatar,
+    src: avatar,
     alt: "John Doe",
     badge: "React · Vue · TypeScript",
     badgeIcon: <Code />,

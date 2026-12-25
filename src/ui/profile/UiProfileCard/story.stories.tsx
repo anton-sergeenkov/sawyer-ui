@@ -28,35 +28,39 @@ const stack = [
 
 const links = [
   {
-    img: coverLinkedin,
-    title: "Linkedin",
-    link: "https://www.linkedin.com/",
+    src: coverLinkedin,
+    label: "Linkedin",
+    href: "https://www.linkedin.com/",
   },
   {
-    img: coverTelegram,
-    title: "Telegram",
-    link: "https://web.telegram.org/",
+    src: coverTelegram,
+    label: "Telegram",
+    href: "https://web.telegram.org/",
   },
   {
-    img: coverInstagram,
-    title: "Instagram",
-    link: "https://www.instagram.com/",
+    src: coverInstagram,
+    label: "Instagram",
+    href: "https://www.instagram.com/",
   },
 ]
 
 const meta: Meta<typeof UiProfileCard> = {
-  title: "New/UiProfileCard",
+  title: "Profile/UiProfileCard",
   component: UiProfileCard,
   tags: ["autodocs"],
   argTypes: {
-    img: {
+    src: {
       control: false,
+    },
+    order: {
+      options: [1, 2, 3, 4, 5, 6],
+      control: { type: "radio" },
     },
   },
   args: {
-    img: avatar,
+    src: avatar,
     title: "John Doe",
-    subtitle: "Senior Frontend Developer",
+    description: "Senior Frontend Developer",
     stack,
     links,
   },
@@ -79,7 +83,7 @@ export const Basic: Story = {
 
 export const WithoutPhoto: Story = {
   args: {
-    img: undefined,
+    src: undefined,
   },
 }
 
