@@ -1,0 +1,54 @@
+/* Классы Mantine Accordion (item, control, label, chevron, content).
+   Вид карточки — общий (ui/shared/card) */
+
+/* Рамка — у карточки, у пункта её нет */
+.item {
+  border: 0;
+}
+
+/***************************************************
+CONTROL
+Кнопка-заголовок на всю ширину карточки
+/***************************************************/
+.control {
+  gap: 16px;
+  padding: 18px 24px;
+  /* Радиус карточки минус её рамка */
+  border-radius: calc(var(--border-radius-card) - 1px);
+  color: var(--color-black-lighter);
+  transition: color 0.15s;
+}
+.control:hover {
+  color: var(--color-violet-blue-light);
+  background-color: transparent;
+}
+/* Рамка фокуса внутри заголовка: снаружи она задела бы текст открытого блока */
+.control:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.label {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Поворот при открытии делает Mantine */
+.chevron {
+  width: auto;
+  min-width: 0;
+  font-size: 14px;
+}
+
+/***************************************************
+CONTENT
+/***************************************************/
+.content {
+  padding: 0 24px 22px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-black-lighter);
+}

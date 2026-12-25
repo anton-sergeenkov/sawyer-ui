@@ -10,6 +10,7 @@ import "./styles/globals.css"
 // Provider
 export { default as UiProvider } from "./provider/UiProvider"
 // Basic
+export { default as UiAccordion } from "./ui/basic/UiAccordion"
 export { default as UiBadge } from "./ui/basic/UiBadge"
 export { default as UiStats } from "./ui/new/UiStats"
 // Form
@@ -44,7 +45,6 @@ export { default as UiSocialLinks } from "./ui/new/UiSocialLinks"
 export { default as UiModal } from "./ui/common/UiModal"
 export { default as UiTypography } from "./ui/common/UiTypography"
 export { default as UiTextGradient } from "./ui/common/UiTextGradient"
-export { default as UiDetails } from "./ui/common/UiDetails"
 export { default as UiJsonFormatter } from "./ui/common/UiJsonFormatter"
 export { default as UiAlert } from "./ui/common/UiAlert"
 export { default as UiTable } from "./ui/common/UiTable"

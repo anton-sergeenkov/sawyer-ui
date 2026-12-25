@@ -13,6 +13,7 @@
 
 ## Basic
 
+- ✅ UiAccordion
 - ✅ UiBadge
 
 ## Form
@@ -58,7 +59,6 @@
 ## Common
 
 - 📌 UiAlert
-- 📌 UiDetails
 - 📌 UiJsonFormatter
 - 📌 UiModal
 - 📌 UiTable

@@ -1,0 +1,37 @@
+# Usage
+
+### Public
+
+```ts
+import { UiAccordion } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiAccordion from "../../basic/UiAccordion"
+```
+
+### Usage
+
+- Раскрывающийся блок: по клику на заголовок содержимое открывается с анимацией, стрелка справа поворачивается
+- Вид — как у карточек `UiChipsCards` и `UiListCards`: белый фон, тонкая рамка, скругление 16px и едва заметная тень
+- При наведении заголовок и стрелка — акцентного цвета
+- Каждый блок открывается отдельно. Отступ между несколькими блоками задаёт приложение
+
+Пропсы:
+
+- `title` — заголовок
+- `children` — содержимое
+- `opened` — открыт ли блок, по умолчанию `false`. Пользователь может открыть и закрыть его сам, а при изменении `opened` состояние берётся из пропа
+- `className` — дополнительный класс
+
+```tsx
+import { UiAccordion } from "sawyer-ui"
+
+const Faq = () => (
+  <UiAccordion title="How do you work with a team?">
+    Agile, Scrum and Kanban, code review and mentoring
+  </UiAccordion>
+)
+```
