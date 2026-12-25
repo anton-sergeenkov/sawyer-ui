@@ -4,7 +4,7 @@ import { Lightning, Target, UsersThree, Wrench } from "@phosphor-icons/react"
 import UiListCards from "./UiListCards"
 
 const meta: Meta<typeof UiListCards> = {
-  title: "New/UiListCards",
+  title: "Cards/UiListCards",
   component: UiListCards,
   tags: ["autodocs"],
   argTypes: {

@@ -4,7 +4,7 @@ import { Browser, HardDrives, Kanban, Sparkle } from "@phosphor-icons/react"
 import UiChipsCards from "./UiChipsCards"
 
 const meta: Meta<typeof UiChipsCards> = {
-  title: "New/UiChipsCards",
+  title: "Cards/UiChipsCards",
   component: UiChipsCards,
   tags: ["autodocs"],
   argTypes: {

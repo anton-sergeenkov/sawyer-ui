@@ -8,7 +8,7 @@ import UiSectionTitle from "../UiSectionTitle"
 import styles from "./story.module.css"
 
 const meta: Meta<typeof UiGradientPanel> = {
-  title: "New/UiGradientPanel",
+  title: "Layout/UiGradientPanel",
   component: UiGradientPanel,
   tags: ["autodocs"],
   argTypes: {

@@ -17,10 +17,10 @@
 
 ## Form
 
+- ✅ UiAnchor
 - ✅ UiButton
 - ✅ UiInput
 - ✅ UiSelect
-- ✅ UiAnchor
 
 ---
 
@@ -29,24 +29,27 @@
 
 Сделать для компонетов:
 
+## Layout
+
+- 📌 UiGradientPanel
+- 📌 UiHeader
+- 📌 UiPaper
+- 📌 UiSection
+- 📌 UiSectionTitle
+
+## Cards
+
+- 📌 UiChipsCards
+- 📌 UiListCards
+- 📌 UiProjectCards
+
 ## New
 
 - 📌 UiAvatar
-- 📌 UiChipsCards
-- 📌 UiGradientPanel
-- 📌 UiListCards
 - 📌 UiProfile
 - 📌 UiProfileCard
-- 📌 UiSectionTitle
 - 📌 UiSocialLinks
 - 📌 UiStats
-
-## Layout
-
-- 📌 UiHeader
-- 📌 UiPaper
-- 📌 UiProjectCards
-- 📌 UiSection
 
 ## Surfaces
 

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import UiSectionTitle from "./UiSectionTitle"
 
 const meta: Meta<typeof UiSectionTitle> = {
-  title: "New/UiSectionTitle",
+  title: "Layout/UiSectionTitle",
   component: UiSectionTitle,
   tags: ["autodocs"],
   args: {

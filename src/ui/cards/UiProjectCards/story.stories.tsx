@@ -38,7 +38,7 @@ const items = [
 ]
 
 const meta: Meta<typeof UiProjectCards> = {
-  title: "Layout/UiProjectCards",
+  title: "Cards/UiProjectCards",
   component: UiProjectCards,
   tags: ["autodocs"],
   argTypes: {
