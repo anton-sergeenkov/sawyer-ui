@@ -1,0 +1,53 @@
+# Usage
+
+### Public
+
+```ts
+import { UiFooter } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiFooter from "../../layout/UiFooter"
+```
+
+### Usage
+
+- Футер сайта `<footer>`: серо-голубой фон, тонкая линия сверху, отступы сверху и снизу 24px
+- Элементы внутри встают в ряд: первый слева, последний справа. Если не помещаются, переносятся на следующую строку
+- Содержимое — по ширине контента, как в `UiSection`
+
+Пропсы:
+
+- `children` — содержимое, например `UiProfile` и `UiSocialLinks`
+- `fluid` — содержимое на всю ширину экрана, по умолчанию `false`
+- `className` — дополнительный класс
+- Остальные атрибуты `<footer>` (`id`, `ref`, `aria-*`) передаются футеру
+
+```tsx
+import { UiFooter, UiProfile, UiSocialLinks } from "sawyer-ui"
+import { GithubLogo, LinkedinLogo } from "@phosphor-icons/react"
+
+import avatar from "./img/avatar.png"
+
+const LIST_SOCIALS = [
+  {
+    icon: <LinkedinLogo />,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+  },
+  { icon: <GithubLogo />, label: "GitHub", href: "https://github.com/" },
+]
+
+const Footer = () => (
+  <UiFooter>
+    <UiProfile
+      src={avatar}
+      name="John Doe"
+      secondaryText="React & Vue Frontend Developer"
+    />
+    <UiSocialLinks data={LIST_SOCIALS} />
+  </UiFooter>
+)
+```

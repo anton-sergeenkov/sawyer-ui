@@ -92,7 +92,7 @@ PANEL
   min-width: 0;
   padding: 24px;
   border-left: 1px solid var(--color-gray-30);
-  background-color: #f6f8fc;
+  background-color: var(--color-blue-gray-lighter);
 }
 
 .card {

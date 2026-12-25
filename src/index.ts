@@ -26,6 +26,7 @@ export { default as UiSelect } from "./ui/form/UiSelect"
 export { default as UiSection } from "./ui/layout/UiSection"
 export { default as UiPaper } from "./ui/layout/UiPaper"
 export { default as UiHeader } from "./ui/layout/UiHeader"
+export { default as UiFooter } from "./ui/layout/UiFooter"
 export { default as UiSectionTitle } from "./ui/layout/UiSectionTitle"
 export { default as UiGradientPanel } from "./ui/layout/UiGradientPanel"
 // Cards

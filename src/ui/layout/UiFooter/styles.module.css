@@ -1,0 +1,13 @@
+.wrapper {
+  border-top: 1px solid var(--color-gray-30);
+  background-color: var(--color-blue-gray-lighter);
+}
+/* Если элементы не помещаются в ряд, они переносятся на следующую строку */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 24px 0;
+}

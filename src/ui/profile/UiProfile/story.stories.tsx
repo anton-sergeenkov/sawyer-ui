@@ -46,7 +46,7 @@ export const Basic: Story = {
   args: {},
 }
 
-// Как в футере сайта: белый текст на тёмном фоне
+// Белый текст, для тёмного фона
 export const Light: Story = {
   args: {
     theme: "light",
