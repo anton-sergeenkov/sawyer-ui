@@ -66,7 +66,7 @@ export const Hash: Story = {
   ],
 }
 
-// Другой сайт: открывается в новой вкладке
+// Другой сайт: открывается в новой вкладке, справа стрелка ↗
 export const External: Story = {
   args: {
     label: "GitHub",

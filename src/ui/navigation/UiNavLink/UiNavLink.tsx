@@ -1,4 +1,5 @@
 import cn from "classnames"
+import { ArrowUpRight } from "@phosphor-icons/react"
 
 import { useNavigation } from "../../../provider/UiProvider"
 import type { IMenuItem } from "../../../types/common"
@@ -36,11 +37,16 @@ const UiNavLink: React.FC<IProps> = (props) => {
     )
   }
 
-  // Другой сайт или файл — в новой вкладке
-  if (target || checkIsExternal(href)) {
+  const isExternal = checkIsExternal(href)
+
+  // Другой сайт или файл — в новой вкладке. Стрелка ↗ — только у другого сайта
+  if (target || isExternal) {
     return (
       <a className={classLink} href={href} target="_blank" rel="noreferrer">
         {label}
+        {isExternal && (
+          <ArrowUpRight className={styles.icon} aria-hidden="true" />
+        )}
       </a>
     )
   }
