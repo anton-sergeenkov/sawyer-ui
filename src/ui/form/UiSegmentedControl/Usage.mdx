@@ -1,0 +1,59 @@
+# Usage
+
+### Public
+
+```ts
+import { UiSegmentedControl } from "sawyer-ui"
+import type { IUiSegmentedControlItem } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiSegmentedControl from "../../form/UiSegmentedControl"
+```
+
+### Usage
+
+- Переключатель между несколькими короткими вариантами, например между группами проектов. Все варианты видны сразу, выбранный — на тёмной плашке
+- Переключатель управляемый: значение хранит родитель (`value` и `onChange`), он же меняет содержимое страницы. Вкладки вместе с содержимым — `UiTabs`
+- Вариант выбирается мышью или стрелками ← →
+- Ширина — по содержимому, отступы вокруг задаёт приложение через `className`
+
+Пропсы:
+
+- `data` — `IUiSegmentedControlItem[]`: варианты, `value` и `label`
+- `value` — `string`: `value` выбранного варианта
+- `onChange` — `(value: string) => void`: приходит `value` нового варианта
+- `size` — `xs` | `sm` | `md` | `lg` | `xl`, по умолчанию `sm`: шрифт и отступы как в Mantine, высота 28 / 33 / 38 / 47 / 56px, шрифт 12 / 14 / 16 / 18 / 20px
+- `aria-label` — название переключателя для скринридера
+- `className` — дополнительный класс
+
+```tsx
+import { useState } from "react"
+import { UiSegmentedControl } from "sawyer-ui"
+import type { IUiSegmentedControlItem } from "sawyer-ui"
+
+const LIST_GROUPS: IUiSegmentedControlItem[] = [
+  { value: "dev", label: "Dev" },
+  { value: "fun", label: "Fun" },
+]
+
+const Projects: React.FC = () => {
+  const [group, setGroup] = useState("dev")
+
+  return (
+    <>
+      <UiSegmentedControl
+        aria-label="Projects"
+        size="md"
+        data={LIST_GROUPS}
+        value={group}
+        onChange={setGroup}
+      />
+
+      {group === "dev" ? <p>Dev projects</p> : <p>Fun projects</p>}
+    </>
+  )
+}
+```
