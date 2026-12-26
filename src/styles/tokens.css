@@ -40,7 +40,8 @@
 
   --spacing-small: 6px;
   --spacing-blocks: 25px;
-  --spacing-section: 40px;
+  /* Отступы секции сверху и снизу */
+  --spacing-section: 48px;
   /* Боковой отступ страницы: 25px на телефоне, от 960px — 48px */
   --spacing-page: clamp(25px, 5vw, 48px);
 

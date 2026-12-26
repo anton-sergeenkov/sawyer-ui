@@ -5,7 +5,7 @@
 }
 
 .containerPadding {
-  padding: var(--spacing-section);
+  padding: 40px;
 }
 .containerShadow {
   box-shadow: var(--box-shadow);

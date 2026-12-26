@@ -6,8 +6,8 @@ SECTION
   margin: auto;
 }
 .sectionPaddingY {
-  padding-top: var(--spacing-blocks);
-  padding-bottom: var(--spacing-blocks);
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
 }
 .sectionPaddingX {
   padding-left: var(--spacing-page);
