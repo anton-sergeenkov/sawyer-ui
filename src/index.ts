@@ -43,6 +43,7 @@ export { default as UiSocialLinks } from "./ui/profile/UiSocialLinks"
 export { default as UiAnchor } from "./ui/navigation/UiAnchor"
 export { default as UiNavDropdown } from "./ui/navigation/UiNavDropdown"
 export { default as UiNavLink } from "./ui/navigation/UiNavLink"
+export { default as UiNavMenu } from "./ui/navigation/UiNavMenu"
 export { default as UiOptions } from "./ui/navigation/UiOptions"
 export { default as UiTabs } from "./ui/navigation/UiTabs"
 // QR
@@ -71,5 +72,6 @@ export type {
   IUiNavDropdownItem,
   TUiNavDropdownItemRightSection,
 } from "./ui/navigation/UiNavDropdown"
+export type { IUiNavMenuItem } from "./ui/navigation/UiNavMenu"
 export type { TUiLinkComponent } from "./provider/UiProvider"
 export type { IStaticImageData, IMenuItem } from "./types/common"

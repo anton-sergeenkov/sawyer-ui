@@ -112,11 +112,11 @@ export const DarkOutline: Story = {
   },
 }
 
-// Синяя, акцентный цвет: например, кнопка в шапке
-export const BlueFilledSmall: Story = {
+// Самая маленькая, акцентный цвет: например, кнопка в шапке
+export const BlueFilledExtraSmall: Story = {
   args: {
     label: "CV",
-    size: "sm",
+    size: "xs",
     theme: "blue",
   },
 }

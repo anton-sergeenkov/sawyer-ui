@@ -1,0 +1,43 @@
+# Usage
+
+### Public
+
+```ts
+import { UiNavMenu } from "sawyer-ui"
+import type { IUiNavMenuItem } from "sawyer-ui"
+```
+
+### Internal
+
+```ts
+import UiNavMenu from "../../navigation/UiNavMenu"
+```
+
+### Usage
+
+- Меню сайта `<nav>`, обычно внутри `UiHeader`: ссылки на страницы в ряд с отступом 15px
+- На экране до 600px вместо ссылок — кнопка с теми же пунктами в выпадающем списке
+- Ссылки — `UiNavLink`, кнопка — `UiNavDropdown`. Текущая страница (по `pathname` из `UiProvider`) выделена акцентным цветом
+
+Пропсы:
+
+- `data` — `IUiNavMenuItem[]`: пункты с полями `label`, `href`, `leftSection?`, `disabled?`
+  - `leftSection` — `React.ReactNode`: иконка слева от названия, видна только в списке кнопки. Чтобы названия стояли на одной линии, задавайте её всем пунктам или никому
+- `label` — текст кнопки, по умолчанию `Menu`
+- `className` — дополнительный класс
+
+```tsx
+import { UiHeader, UiNavMenu } from "sawyer-ui"
+import { Stack, User } from "@phosphor-icons/react"
+
+const LIST_PAGES = [
+  { label: "Profile", href: "/", leftSection: <User /> },
+  { label: "Technologies Stack", href: "/stack/", leftSection: <Stack /> },
+]
+
+const Header = () => (
+  <UiHeader>
+    <UiNavMenu data={LIST_PAGES} />
+  </UiHeader>
+)
+```

@@ -15,29 +15,33 @@ import UiHeader from "../../layout/UiHeader"
 ### Usage
 
 - Шапка сайта `<header>`: белая, высотой 70px, с тонкой линией снизу
-- Внутри — список `ul`: пункты встают в ряд с отступом 15px и выравниваются по центру
+- Элементы внутри встают в ряд с отступом 15px и выравниваются по центру
 - Содержимое — по ширине контента, как в `UiSection`
 
 Пропсы:
 
-- `children` — содержимое, например список с `UiNavLink` и `UiNavDropdown`
+- `children` — содержимое, например `UiNavDropdown` и меню сайта `UiNavMenu`
 - `fluid` — содержимое на всю ширину экрана, по умолчанию `false`
 - `className` — дополнительный класс
 - Остальные атрибуты `<header>` (`id`, `ref`, `aria-*`) передаются шапке
 
 ```tsx
-import { UiHeader, UiNavLink } from "sawyer-ui"
+import { UiHeader, UiNavDropdown, UiNavMenu } from "sawyer-ui"
+
+const LIST_CV = [
+  { label: "English version", href: "/cv-en.pdf" },
+  { label: "Russian version", href: "/cv-ru.pdf" },
+]
+
+const LIST_PAGES = [
+  { label: "Home", href: "/" },
+  { label: "Stack", href: "/stack/" },
+]
 
 const Header = () => (
   <UiHeader>
-    <ul>
-      <li>
-        <UiNavLink label="Home" href="/" />
-      </li>
-      <li>
-        <UiNavLink label="Stack" href="/stack/" />
-      </li>
-    </ul>
+    <UiNavDropdown label="CV" size="xs" theme="blue" data={LIST_CV} />
+    <UiNavMenu data={LIST_PAGES} />
   </UiHeader>
 )
 ```

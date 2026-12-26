@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiHeader from "./UiHeader"
-
-import Header from "./story-component"
+import UiNavDropdown from "../../navigation/UiNavDropdown"
+import UiNavMenu from "../../navigation/UiNavMenu"
 
 const meta: Meta<typeof UiHeader> = {
   title: "Layout/UiHeader",
@@ -10,9 +10,29 @@ const meta: Meta<typeof UiHeader> = {
   tags: ["autodocs"],
   argTypes: {
     fluid: { control: { type: "boolean" } },
+    children: { control: false },
   },
   args: {
-    children: <Header />,
+    children: (
+      <>
+        <UiNavDropdown
+          label="Links"
+          size="xs"
+          theme="blue"
+          data={[
+            { label: "Google", href: "https://www.google.com/" },
+            { label: "Yandex", href: "https://ya.ru/" },
+          ]}
+        />
+        <UiNavMenu
+          data={[
+            { label: "About", href: "/about" },
+            { label: "Contacts", href: "/contacts" },
+            { label: "Section", href: "#section" },
+          ]}
+        />
+      </>
+    ),
     fluid: false,
   },
   decorators: [

@@ -2,27 +2,10 @@
   border-bottom: 1px solid var(--color-gray-30);
   background-color: var(--color-white);
 }
+/* Элементы бывают разной высоты (кнопка, ссылка) — выравниваем по центру */
 .container {
-  height: var(--height-header);
-  display: flex;
-  align-items: center;
-}
-
-/***************************************************
-COMMON
-/***************************************************/
-/* Пункты бывают разной высоты (кнопка, ссылка) — выравниваем по центру */
-.container ul {
   display: flex;
   align-items: center;
   gap: 15px;
-  margin: 0;
-  padding: 0;
-  font-size: 14px;
-}
-.container ul li {
-  list-style-type: none;
-}
-.container ul li a {
-  text-decoration: none;
+  height: var(--height-header);
 }

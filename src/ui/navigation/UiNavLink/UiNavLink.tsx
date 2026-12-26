@@ -3,6 +3,7 @@ import { ArrowUpRight } from "@phosphor-icons/react"
 
 import { useNavigation } from "../../../provider/UiProvider"
 import type { IMenuItem } from "../../../types/common"
+import { checkIsExternal } from "../../../utils"
 
 import styles from "./styles.module.css"
 
@@ -14,9 +15,6 @@ interface IProps extends IMenuItem {
   target?: "_blank"
   className?: string
 }
-
-// Адрес другого сайта: https://example.com или //example.com
-const checkIsExternal = (href: string) => /^(https?:)?\/\//i.test(href)
 
 // Раздел страницы (#about) или адрес со схемой: mailto:, tel:
 const checkIsPlain = (href: string) => /^(#|[a-z][a-z\d+.-]*:)/i.test(href)

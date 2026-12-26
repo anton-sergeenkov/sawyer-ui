@@ -13,7 +13,7 @@ interface IProps extends React.ComponentPropsWithRef<"header"> {
   fluid?: boolean
 }
 
-// Шапка сайта: пункты меню (список ul) в ряд, по ширине контента
+// Шапка сайта: элементы в ряд, по ширине контента
 const UiHeader: React.FC<IProps> = (props) => {
   const { children, fluid = false, className, ...attributes } = props
 

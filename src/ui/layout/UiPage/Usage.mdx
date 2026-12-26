@@ -30,20 +30,21 @@ import UiPage from "../../layout/UiPage"
 import {
   UiFooter,
   UiHeader,
-  UiNavLink,
+  UiNavMenu,
   UiPage,
   UiProfile,
   UiSection,
   UiSectionTitle,
 } from "sawyer-ui"
 
+const LIST_PAGES = [
+  { label: "Home", href: "/" },
+  { label: "Stack", href: "/stack/" },
+]
+
 const Header = () => (
   <UiHeader>
-    <ul>
-      <li>
-        <UiNavLink label="Home" href="/" />
-      </li>
-    </ul>
+    <UiNavMenu data={LIST_PAGES} />
   </UiHeader>
 )
 

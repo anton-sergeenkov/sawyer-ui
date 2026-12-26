@@ -15,6 +15,7 @@ import {
 import type { TPillSize, TPillTheme, TPillVariant } from "../../shared/pill"
 import { dropdownClassName, dropdownItemClassName } from "../../shared/dropdown"
 import type { IMenuItem } from "../../../types/common"
+import { checkIsExternal } from "../../../utils"
 
 import styles from "./styles.module.css"
 
@@ -127,7 +128,11 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
           ) : undefined
 
           // Страница сайта: ссылка роутера приложения, текущая выделена цветом
-          if (type === "routes" && !isDisabled) {
+          if (
+            type === "routes" &&
+            !isDisabled &&
+            !checkIsExternal(element.href)
+          ) {
             return (
               <Menu.Item<TUiLinkComponent>
                 key={index}
@@ -142,7 +147,7 @@ const UiNavDropdown: React.FC<IProps> = (props) => {
             )
           }
 
-          // Внешняя ссылка: открывается в новой вкладке.
+          // Другой сайт или файл: открывается в новой вкладке.
           // У отключённого пункта нет href, поэтому по нему нельзя перейти
           return (
             <Menu.Item

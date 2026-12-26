@@ -1,0 +1,25 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Кнопка со списком — только на узком экране */
+.dropdown {
+  display: none;
+}
+
+/***************************************************
+ADAPTIVE
+/***************************************************/
+@media screen and (max-width: 600px) {
+  .list {
+    display: none;
+  }
+  .dropdown {
+    display: flex;
+  }
+}

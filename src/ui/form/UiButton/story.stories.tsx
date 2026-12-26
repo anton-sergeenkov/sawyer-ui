@@ -104,6 +104,12 @@ export const Small: Story = {
   },
 }
 
+export const ExtraSmall: Story = {
+  args: {
+    size: "xs",
+  },
+}
+
 export const LeftSection: Story = {
   args: {
     children: "Download CV",

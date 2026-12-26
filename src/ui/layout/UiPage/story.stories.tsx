@@ -5,7 +5,7 @@ import UiFooter from "../UiFooter"
 import UiHeader from "../UiHeader"
 import UiSection from "../UiSection"
 import UiSectionTitle from "../UiSectionTitle"
-import UiNavLink from "../../navigation/UiNavLink"
+import UiNavMenu from "../../navigation/UiNavMenu"
 import UiProfile from "../../profile/UiProfile"
 
 import avatar from "../../../../resources/img/avatar.svg"
@@ -30,14 +30,12 @@ const meta: Meta<typeof UiPage> = {
   args: {
     header: (
       <UiHeader>
-        <ul>
-          <li>
-            <UiNavLink label="About" href="/about" />
-          </li>
-          <li>
-            <UiNavLink label="Contacts" href="/contacts" />
-          </li>
-        </ul>
+        <UiNavMenu
+          data={[
+            { label: "About", href: "/about" },
+            { label: "Contacts", href: "/contacts" },
+          ]}
+        />
       </UiHeader>
     ),
     children: (
